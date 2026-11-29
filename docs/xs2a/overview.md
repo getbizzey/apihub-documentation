@@ -63,9 +63,9 @@ Isabel API Hub development assets:
 The next drawing depicts Isabel API Hub’s primary assets as they are used in the development of your multi-banking application.
 
 1.  Your application’s testers and customers are the data consumers. They use your application to initiate payments or retrieve their account information.
-2.  Financial institutions are the source of the account data, either in real life or in the sandbox. There is no difference in terms of coding your application, [the syntax of your requests](/xs2a/api/xs-2-a) is the same in both cases so you can easily move your application from sandbox to production when it is ready.
+2.  Financial institutions are the source of the account data, either in real life or in the sandbox. There is no difference in terms of coding your application, [the syntax of your requests](/xs2a/api/xs2a) is the same in both cases so you can easily move your application from sandbox to production when it is ready.
 3.  The credentials used by your application to authenticate to Isabel API Hub will determine whether you connect to real financial institutions or those in your sandbox.
-4.  You can manage your Isabel API Hub sandbox data (financial institutions, users, accounts and transactions) through the [developer portal](https://developer.isabel.eu) and/or by leveraging our dedicated [configuration API](/xs2a/api/xs-2-a).
+4.  You can manage your Isabel API Hub sandbox data (financial institutions, users, accounts and transactions) through the [developer portal](https://developer.isabel.eu) and/or by leveraging our dedicated [configuration API](/xs2a/api/xs2a).
 
 ![Diagram of Isabel API Hub developer assets from data consumers, through the aggregation layer, to the data sources](/img/docs/assets-D-oozEAf.svg)
 
@@ -81,9 +81,9 @@ The next drawing depicts Isabel API Hub’s primary assets as they are used in t
 
 - **Isabel API Hub live application**: An object that contains the characteristics of your multi-banking live application in Isabel API Hub(name, team id, certificates…).
 
-- **Isabel API Hub configuration API**: The interface you use to configure your personalized test data sources in the sandbox. [See docs](/xs2a/api/xs-2-a).
+- **Isabel API Hub configuration API**: The interface you use to configure your personalized test data sources in the sandbox. [See docs](/xs2a/api/xs2a).
 
-- **XS2A API**: The interface you use to collect account information or initiate payments. It is the same interface for addressing both sandbox and live data sources. [See docs](/xs2a/api/xs-2-a).
+- **XS2A API**: The interface you use to collect account information or initiate payments. It is the same interface for addressing both sandbox and live data sources. [See docs](/xs2a/api/xs2a).
 
 - **Isabel API Hub developer portal**: Console to view and administrate your Isabel API Hub resources, including your personalized test data sources in the sandbox. [Sign in](https://developer.isabel.eu/sign-in).
 
@@ -103,9 +103,9 @@ When you create your own test data sources in your sandbox, you are managing a f
 
 Because your test application uses sandbox credentials, the API calls it makes will be redirected by Isabel API Hub to your fake financial institution and test data.
 
-You can create fake financial institutions in two different ways: via the [developer portal](https://developer.isabel.eu) or via the [Isabel API Hub configuration API](/xs2a/api/xs-2-a). In all your fake financial institutions, you can create users, accounts and transactions to interact with in your test application.
+You can create fake financial institutions in two different ways: via the [developer portal](https://developer.isabel.eu) or via the [Isabel API Hub configuration API](/xs2a/api/xs2a). In all your fake financial institutions, you can create users, accounts and transactions to interact with in your test application.
 
 In the sandbox environment:
 
-- ­A **user** is personified by your tester with fake credentials created in the sandbox (e.g. login, password, challenge…). You can create test users in your sandbox either through the Isabel API Hub[developer portal](https://developer.isabel.eu) or through the [Isabel API Hub configuration API](/xs2a/api/xs-2-a). To make your life easier, Isabel API Hub automatically links each user you create with every financial institution in your sandbox. The same security credentials will work for any financial institution during the SCA step of a sandbox use case. Of course, you can create and use several test users.
-- ­You can create test **accounts** and **transactions** for your users either through the [developer portal](https://developer.isabel.eu) or through the [configuration API](/xs2a/api/xs-2-a). If you choose the ‘seed’ option in the developer portal, Isabel API Hub automatically creates five accounts for the user in each financial institution in your sandbox and fills each account with five transactions. Using this method, you can start testing your application very quickly, as you immediately have a pool of accounts and transactions at your disposal, all ready to be accessed through your connected multi-banking application. To prepare test cases that require specific values for the financial institution account and transaction data attributes, you may want to use the configuration API option.
+- ­A **user** is personified by your tester with fake credentials created in the sandbox (e.g. login, password, challenge…). You can create test users in your sandbox either through the Isabel API Hub[developer portal](https://developer.isabel.eu) or through the [Isabel API Hub configuration API](/xs2a/api/xs2a). To make your life easier, Isabel API Hub automatically links each user you create with every financial institution in your sandbox. The same security credentials will work for any financial institution during the SCA step of a sandbox use case. Of course, you can create and use several test users.
+- ­You can create test **accounts** and **transactions** for your users either through the [developer portal](https://developer.isabel.eu) or through the [configuration API](/xs2a/api/xs2a). If you choose the ‘seed’ option in the developer portal, Isabel API Hub automatically creates five accounts for the user in each financial institution in your sandbox and fills each account with five transactions. Using this method, you can start testing your application very quickly, as you immediately have a pool of accounts and transactions at your disposal, all ready to be accessed through your connected multi-banking application. To prepare test cases that require specific values for the financial institution account and transaction data attributes, you may want to use the configuration API option.

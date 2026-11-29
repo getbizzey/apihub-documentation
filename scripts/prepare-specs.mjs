@@ -52,7 +52,7 @@ function buildIndex(spec, product) {
       if (op.summary) anchors.set(kebabCase(op.summary), id);
     }
   }
-  const infoId = kebabCase(spec.info.title);
+  const infoId = product === "xs2a" ? "xs2a" : kebabCase(spec.info.title);
   return { anchors, infoId };
 }
 

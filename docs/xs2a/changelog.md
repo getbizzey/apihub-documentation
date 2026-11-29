@@ -11,7 +11,7 @@ sidebar_label: "Changelog"
   - [All accounts of one of your customer](/xs2a/api/create-transaction-delete-request-for-customer).
   - [A specific account](/xs2a/api/create-transaction-delete-request-for-account).
 
-- Add support for new webhook [events](/xs2a/api/xs-2-a):
+- Add support for new webhook [events](/xs2a/api/xs2a):
 
   - `xs2a.account.transactionsDeleted`
   - `xs2a.paymentInitiationRequest.authorizationCompleted`
@@ -32,13 +32,13 @@ sidebar_label: "Changelog"
 - Add a new `pendingTransactions` relationship on [accounts](/xs2a/api/account). This relationship is only available if the financial instituion supports pending transactions.
 - Add a new `accountTransactionsWithUnsettled` value as [synchronizations](/xs2a/api/synchronization) `subtype`. When an `accountTransactionsWithUnsettled` synchronization is created, it will synchronize **both** the transactions and pending transactions of an account.
 - Add a new `accountTransactionsWithUnsettled` value as [batch synchronizations](/xs2a/api/create-batch-synchronization) `subtype`. When an `accountTransactionsWithUnsettled` batch synchronization is created, it will synchronize **both** the transactions and pending transactions of all your accounts. In the case a financial institution would not support pending transaction, only settled transaction will then be synchronized.
-- Add support for new webhook [events](/xs2a/api/xs-2-a):
+- Add support for new webhook [events](/xs2a/api/xs2a):
   - `xs2a.account.pendingTransactionsCreated`
   - `xs2a.account.pendingTransactionsUpdated`
 
 ## `2022-11-25` {#rel-2022-11-25}
 
-- Add a new `batchSynchronization` relationship on [webhook resources](/xs2a/api/xs-2-a) when the event was triggered by a batch synchronization. You might want to use this to decide with which priority incoming webhooks should be processed. This applies to the following events:
+- Add a new `batchSynchronization` relationship on [webhook resources](/xs2a/api/xs2a) when the event was triggered by a batch synchronization. You might want to use this to decide with which priority incoming webhooks should be processed. This applies to the following events:
   - `xs2a.account.transactionsCreated`
   - `xs2a.account.transactionsUpdated`
   - `xs2a.account.detailsUpdated`
@@ -49,7 +49,7 @@ sidebar_label: "Changelog"
 
 - Add support for [bulk payments](/xs2a/api/bulk-payment-initiation-request).
 - Add support for [periodic payments](/xs2a/api/periodic-payment-initiation-request).
-- Add support for [batch synchronizations](/xs2a/api/batch-synchronization). When you create a batch synchronization, it will start an **unattended** synchronization of all your account information in the background. You can then use our [webhooks](/xs2a/api/xs-2-a) feature to be notified of the results.
+- Add support for [batch synchronizations](/xs2a/api/batch-synchronization). When you create a batch synchronization, it will start an **unattended** synchronization of all your account information in the background. You can then use our [webhooks](/xs2a/api/xs2a) feature to be notified of the results.
 
 ## `2022-03-01` {#rel-2022-03-01}
 
@@ -58,7 +58,7 @@ sidebar_label: "Changelog"
 
 ## `2022-01-03` {#rel-2022-01-03}
 
-- Add support for [Webhooks](/fundamentals/webhooks). Webhooks allow you to subscribe to [events](/xs2a/api/xs-2-a) happening on the XS2A side and be notified via HTTP instead of polling our API. In this first version we support the following events:
+- Add support for [Webhooks](/fundamentals/webhooks). Webhooks allow you to subscribe to [events](/xs2a/api/xs2a) happening on the XS2A side and be notified via HTTP instead of polling our API. In this first version we support the following events:
 
   - `xs2a.account.transactionsCreated`
   - `xs2a.account.transactionsUpdated`
@@ -109,10 +109,10 @@ sidebar_label: "Changelog"
 - Related to the maintenance status of the financial institutions, added an `availability` [meta attribute](/xs2a/api/account). It will be set to `'readonly'` during a financialInstitution maintenance and to `'available'` otherwise.
 - Added a new `financialInstitutionCustomerReferenceRequired` attribute on the [financial institutions](/xs2a/api/financial-institution). When set to `true`, it means that you have to fill the new `financialInstitutionCustomerReference` attribute when [creating an account information access request](/xs2a/api/create-account-information-access-request) to the PSU login on the financial institution interface. (Only required by Deutsche Bank and MeDirect at the moment).
 - The `country` attribute on the financial institutions might now be `null`, in this case in means the financial institution isn’t specific to a country. (e.g. Paypal and international corporate channels like ING InsideBusiness).
-- You can now paginate the financial institutions using a [paged based pagination strategy](/xs2a/api/xs-2-a) in addition to the default cursor based strategy. It might be useful when presenting the financial institution list in your frontend. To use this pagination strategy you should use the new `page[number]` and `page[size]` query parameters.
+- You can now paginate the financial institutions using a [paged based pagination strategy](/xs2a/api/xs2a) in addition to the default cursor based strategy. It might be useful when presenting the financial institution list in your frontend. To use this pagination strategy you should use the new `page[number]` and `page[size]` query parameters.
 - **\[Deprecation Warning\]** The pagination query parameters `before`, `after` and `limit` are now deprecated and should be replaced by `page[before]`, `page[after]` and `page[limit]`.
 - Added the `sharedBrandName` and `sharedBrandReference` attributes on the [financial institutions](/xs2a/api/financial-institution). When set it contains the name and reference of a brand shared by multiple banks (e.g. the “Caisses régionales” of the Crédit Agricole in France, or the ~400 Sparkassen in Germany). You can fetch all financial institutions sharing a brand whith the filter query parameter: e.g. `?filter[sharedBrandReference][eq]='creditagricole-fr'`.
-- Added a new `like` [filter query parameter](/xs2a/api/xs-2-a) on the financial institution name. Allowing you to find financial institutions based on user input containing typos.
+- Added a new `like` [filter query parameter](/xs2a/api/xs2a) on the financial institution name. Allowing you to find financial institutions based on user input containing typos.
 - Added a new [financial institution country](/xs2a/api/financial-institution-country) resource. It provides a list of the unique countries for which there are financial institutions available in the [list financial institutions endpoint](/xs2a/api/list-financial-institutions). These can be used to filter the financial institutions by country.
 
 ## `2020-09-23` {#rel-2020-09-23}
@@ -192,8 +192,8 @@ sidebar_label: "Changelog"
 ## `2019-07-09` {#rel-2019-07-09}
 
 - Allow to [fetch more than 90 days](/xs2a/api/create-account-information-access-request) of transactions in the past during enrollment (for the financial institutions allowing it.
-- Release of our [Java client library](https://github.com/ibanity/ibanity-java) and adding it in our [documentation](/xs2a/api/xs-2-a).
-- Release of our [Elixir client library](https://github.com/ibanity/ibanity-elixir) and adding it in our [documentation](/xs2a/api/xs-2-a).
+- Release of our [Java client library](https://github.com/ibanity/ibanity-java) and adding it in our [documentation](/xs2a/api/xs2a).
+- Release of our [Elixir client library](https://github.com/ibanity/ibanity-elixir) and adding it in our [documentation](/xs2a/api/xs2a).
 - Add a `country` attribute on the [financial institution](/xs2a/api/financial-institution).
 - Add a `status` attribute, defining the level of maturity of our connector on the [financial institution](/xs2a/api/financial-institution).
 - Parse credit cards debit transaction properly on ING BE Reverse connector.

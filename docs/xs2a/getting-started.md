@@ -159,6 +159,6 @@ At the end of the sandbox authorization process, you’ll be redirected back to 
 
 ![Screenshot of Successfully Accessed Accounts Page](/img/docs/accessed-accounts.png)
 
-That’s it. You can now explore the [API documentation](/xs2a/api/xs-2-a) and start building the future of financial services!
+That’s it. You can now explore the [API documentation](/xs2a/api/xs2a) and start building the future of financial services!
 
 Should you have any problems, do not hesitate to contact our [Service Desk](/support/service-desk).

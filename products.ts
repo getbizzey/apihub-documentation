@@ -6,14 +6,17 @@ export type Product = {
   description: string;
   /** Doc id of the generated API info page (kebab-cased spec title, e.g. "Xs2a" -> "xs-2-a"). */
   apiInfoId: string;
+  /** Optional URL slug when it differs from the generated doc id. */
+  apiInfoSlug?: string;
 };
 
-export const apiReferencePath = (p: Product) => `/${p.id}/api/${p.apiInfoId}`;
+export const apiReferencePath = (p: Product) => `/${p.id}/api/${p.apiInfoSlug ?? p.apiInfoId}`;
 
 export const products: Product[] = [
   {
     id: "xs2a",
     apiInfoId: "xs-2-a",
+    apiInfoSlug: "xs2a",
     name: "XS2A",
     description:
       "Connect to any bank and access account information or initiate payment orders directly from users' bank accounts.",

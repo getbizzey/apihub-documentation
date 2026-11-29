@@ -18,6 +18,7 @@ const openApiConfig = Object.fromEntries(
       specPath: `.openapi/${p.id}.json`, // prepared copy, see scripts/prepare-specs.mjs
       outputDir: `docs/${p.id}/api`,
       downloadUrl: `/openapi/${p.id}.json`,
+      ...(p.apiInfoSlug ? { infoTemplate: `scripts/templates/${p.id}-info.mdx` } : {}),
       hideSendButton: true, // API Hub requires mTLS + HTTP signatures; browser calls cannot work
       showSchemas: true,
       sidebarOptions: {

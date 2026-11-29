@@ -183,7 +183,7 @@ Pay attention to the fact that it is your responsibility, as a regulated entity,
 
 ## Webhooks
 
-Don’t forget to check [our webhooks functionality](/fundamentals/webhooks) and have a look, in [your developer portal](https://developer.isabel.eu), at the [available events for XS2A](/xs2a/api/xs-2-a). As depicted in the below diagram, you may decide for example to set up webhooks for your application and let XS2A inform you about the outcome of your `accountTransactions` [synchronization](/xs2a/api/create-synchronization), instead of polling our API multiple times as described in our [unitary synchronization process](#unitary-synchronizations).
+Don’t forget to check [our webhooks functionality](/fundamentals/webhooks) and have a look, in [your developer portal](https://developer.isabel.eu), at the [available events for XS2A](/xs2a/api/xs2a). As depicted in the below diagram, you may decide for example to set up webhooks for your application and let XS2A inform you about the outcome of your `accountTransactions` [synchronization](/xs2a/api/create-synchronization), instead of polling our API multiple times as described in our [unitary synchronization process](#unitary-synchronizations).
 
 ![Diagram of webhooks usage to be notified of newly created transactions](/img/docs/webhooks_newly_created_transactions.svg)
 

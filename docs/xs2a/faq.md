@@ -5,7 +5,7 @@ sidebar_label: "FAQ"
 
 ## What is PSD2 XS2A?
 
-As you may know, the [PSD2 regulation](https://ec.europa.eu/info/law/payment-services-psd-2-directive-eu-2015-2366_en) formalizes and regulates a number of payment services (namely Payment Initiation Services (PIS) and Account Information Services (AIS)), provided by third party payment service providers (TPPs) to banks’ customers.
+As you may know, the PSD2 regulation formalizes and regulates a number of payment services (namely Payment Initiation Services (PIS) and Account Information Services (AIS)), provided by third party payment service providers (TPPs) to banks’ customers.
 
 One of the reasons put forward by the European Commission for regulating these existing services is customer protection. In the sense that PIS and AIS used to be provided by the TPPs sometimes in an unsecured way (no strong customer authentication, sharing of customers’ credentials with unregulated actors).
 
@@ -58,8 +58,6 @@ For additional information please refer to [our go-live documentation page](/xs2
 
 ## Which financial institutions can I access through XS2A?
 
-Please refer to [our reach page](https://apihub.isabel.eu/products/ibanity-xs2a/reach).
-
 We are continuously working on adding new financial institution connectors to our portfolio.
 
 At run time, your application can fetch the list of financial institutions connected to XS2A and their details via [our financial institutions endpoint](/xs2a/api/list-financial-institutions).
@@ -69,8 +67,6 @@ At run time, your application can fetch the list of financial institutions conne
 Under certain conditions, we can create new connectors on demand if this demand is popular across our customers. However, it is likely that your favorite financial institution is already on our roadmap. The pace at which XS2A extends its reach is obviously highly dependent on the availability of the API interfaces of the EU financial institutions.
 
 For more information, please get in touch with our [Service Desk](/support/service-desk).
-
-Please also refer to [our reach page](https://apihub.isabel.eu/products/ibanity-xs2a/reach) for our list of financial institutions.
 
 ## Does XS2A expose a specific PSD2 XS2A API standard (Berlin Group, STET…)?
 

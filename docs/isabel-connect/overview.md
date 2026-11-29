@@ -29,8 +29,6 @@ The following payment instruments are supported by Isabel Connect. More formats 
 - Customer Credit Transfer Initiation (pain.001.001.03, pain.001.001.02, pain.001.001.09)
 - ­Customer Direct Debit Initiation (pain.008.001.02, pain.008.001.01, pain.008.001.08)
 
-Additional details on these formats can be found on Isabel 6 web page: [supported banking file formats and their corresponding specifications](https://www.isabel.eu/knowledge_base_ibs6/en/03_client_solutions/04_ebanking/02_transactions/01_creating_transactions/isabel-6-supported-banking-file-formats.html).
-
 You can upload payment files of up to 100 MB through Isabel Connect. Tip: we recommend flattening large XML files by removing all whitespaces and carriage returns between tags, to produce a document on a single line. This should reduce the file size up to about 30% without any loss of payment data.
 
 For a more detailed description of the payment initiation services of Isabel Connect, please refer to the [workflow documentation](/isabel-connect/workflows/payment-initiation).
@@ -55,8 +53,6 @@ The reporting files are provided by Isabel Connect in the same formats as in Isa
 - MT941 (intraday balance statement)
 - MT942 (intraday transaction report)
 - UNKNOWN: Files which are not one of the “known” formats (usually country specific formats or bank specific files). Contact your bank for a list of available options.
-
-Additional details on these formats can be found on Isabel 6 web page: [supported banking file formats and their corresponding specifications](https://www.isabel.eu/knowledge_base_ibs6/en/03_client_solutions/04_ebanking/02_transactions/01_creating_transactions/isabel-6-supported-banking-file-formats.html).
 
 You can download reporting files of up to 200 MB through Isabel Connect.
 
