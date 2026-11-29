@@ -20,6 +20,7 @@
   --ifm-color-primary-lightest: #b48aff;
   --ifm-code-font-size: 95%;
   --ifm-navbar-background-color: var(--isabel-navy);
+  --ifm-navbar-height: 4.5rem;
   --ifm-footer-background-color: var(--isabel-navy);
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
@@ -104,9 +105,9 @@
   background-color: var(--openapi-code-orange);
 }
 
-/* Keep the trimmed logo within the navbar's available height. */
+/* Give the larger logo room while preserving the navbar's vertical padding. */
 .navbar__logo {
-  height: 2.5rem;
+  height: 3rem;
   margin-right: 1.25rem;
 }
 
