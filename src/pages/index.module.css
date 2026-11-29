@@ -47,9 +47,54 @@
   padding: 0;
   margin: 0;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  font-size: 0.9rem;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cardLinks li {
+  margin: 0;
+}
+
+.cardLink {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0.5rem;
+  border-radius: 0.25rem;
+  color: var(--isabel-navy);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+[data-theme="dark"] .cardLink {
+  color: var(--ifm-font-color-base);
+}
+
+.cardLink:hover,
+.cardLink:focus-visible {
+  color: var(--ifm-color-primary);
+  background: var(--ifm-color-emphasis-100);
+  text-decoration: none;
+}
+
+.cardLink:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.cardLinkIcon,
+.cardLinkArrow {
+  flex-shrink: 0;
+}
+
+.cardLinkArrow {
+  margin-left: auto;
+  opacity: 0.25;
+}
+
+.cardLink:hover .cardLinkArrow,
+.cardLink:focus-visible .cardLinkArrow {
+  opacity: 1;
 }
 
 .support {
