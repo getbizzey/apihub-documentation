@@ -76,6 +76,7 @@ const config: Config = {
   themeConfig: {
     image: "img/social-card.png",
     colorMode: {
+      disableSwitch: true,
       respectPrefersColorScheme: true,
     },
     docs: {
@@ -127,6 +128,11 @@ const config: Config = {
         {
           type: "custom-mcpInstall",
           label: "Install MCP",
+          position: "right",
+        },
+        {
+          href: "https://developer.isabel.eu/sign-up",
+          label: "Create account",
           position: "right",
         },
         {

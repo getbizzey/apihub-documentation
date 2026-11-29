@@ -111,6 +111,12 @@
   margin-right: 1.25rem;
 }
 
+/* Keep account links free of Docusaurus's external-link SVG indicator. */
+.navbar__item[href="https://developer.isabel.eu"] svg,
+.navbar__item[href="https://developer.isabel.eu/sign-up"] svg {
+  display: none;
+}
+
 .navbar-mcp-install .mcp-install-dropdown__menu {
   /* Reset the dark navbar's white text inside the theme-colored dropdown. */
   --ifm-pre-color: var(--ifm-font-color-base);
