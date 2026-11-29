@@ -1,0 +1,1073 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Isabel Connect",
+    "version": "2",
+    "description": "For more info, please refer to the documentation: https://documentation.isabel.eu/isabel-connect/"
+  },
+  "servers": [
+    {
+      "url": "https://api.ibanity.com/isabel-connect"
+    }
+  ],
+  "paths": {
+    "/account-reports": {
+      "parameters": [],
+      "get": {
+        "tags": [
+          "Account Report"
+        ],
+        "operationId": "listAccountReports",
+        "summary": "List Account Reports",
+        "responses": {
+          "200": {
+            "description": "accountReport",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/accountReport_collection"
+                },
+                "example": "{\"data\":[{\"attributes\":{\"fileBankFormatType\":\"DIVXML\",\"accountReferences\":[\"BE46153123456736\",\"BE56153987654388EUR\",\"BE56153987654388USD\"],\"accountReferencesAndCurrencies\":[{\"currency\":\"EUR\",\"accountReference\":\"BE46153123456736\"},{\"currency\":\"EUR\",\"accountReference\":\"BE56153987654388EUR\"},{\"currency\":\"USD\",\"accountReference\":\"BE56153987654388USD\"}],\"fileFormat\":\"CODA\",\"fileName\":\"CODA_20242309_3accounts\",\"fileSize\":29680,\"financialInstitutionName\":\"GringotBank\",\"receivedAt\":\"2018-10-09T03:55:00.710\"},\"id\":\"1234001\",\"links\":{\"self\":{\"meta\":{\"contentType\":\"text/plain\"},\"href\":\"https://api.development.ibanity.net/isabel-connect/account-reports/1234001\"}},\"type\":\"accountReport\"},{\"attributes\":{\"fileBankFormatType\":\"DIVXML\",\"accountReferences\":[\"BE46153123456736\"],\"accountReferencesAndCurrencies\":[{\"currency\":\"EUR\",\"accountReference\":\"BE46153123456736\"}],\"fileFormat\":\"CODA\",\"fileName\":\"CODA_20181010_BE46153123456736\",\"fileSize\":17546,\"financialInstitutionName\":\"MetaBank\",\"receivedAt\":\"2018-10-10T04:05:00.710\"},\"id\":\"12345002\",\"links\":{\"self\":{\"meta\":{\"contentType\":\"text/plain\"},\"href\":\"https://api.development.ibanity.net/isabel-connect/account-reports/12345002\"}},\"type\":\"accountReport\"}],\"meta\":{\"paging\":{\"offset\":0,\"total\":2}}}"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "number"
+            },
+            "description": "Number of records that should be skipped. Defaults to <code>0</code>",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "schema": {
+              "type": "number"
+            },
+            "description": "Number (1-100) of account report resources that you want to be returned. Defaults to <code>20</code>",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "after",
+            "schema": {
+              "type": "number"
+            },
+            "description": "Identifier of an account report that serves as a cursor, limiting results to account reports which have been received and processed after it. In practice, you can provide your last-processed ID to retrieve only the newer account reports.<br><br><strong>Note:</strong> the <code>id</code> is not a sequence number, it is to be considered as random. The <code>after</code> parameter must be the <code>id</code> of the last report file in the response. Selecting an <code>id</code> for the <code>after</code> parameter based on other logics (e.g., sorting by the partner) will result in unexpected behavior of the API. <a href='https://documentation.isabel.eu/isabel-connect/2/products#important-remark-concerning-the-after-query-parameter'>Read more</a>.",
+            "required": false
+          }
+        ],
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/account-reports/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Account Report"
+        ],
+        "operationId": "getAccountReport",
+        "summary": "Get Account Report",
+        "responses": {
+          "200": {
+            "description": "accountReport",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/accountReport_single"
+                },
+                "example": "0000018101?00005        ING-REFERTC-LOGIC TEST IBS 6 CODA___BIC00001   00427604308 01005                                       2\n12002BE34914785203490                  EUR0000000002369640271212C-LOGIC TEST IBS 6 CODA___ZICHTREKENING                      001\n2100010001ING-000000000000000010000000000100000100210106060080Dit is mijn vrije mededeli g                         05061000110 1\n2200010002Dit is het vervolg van mijn vrije mededeling.        Referte van de cli?nt.             BIC11100                   0 1\n2300010003290021239785 EUR BE                  C-LOGIC N.V.                       Nog een beetje vervolg mededeling.         0 0\n3100010001ING-00000000000000001104060080Dit is mijn mededeling van type 3. Mag enkel als parameter aanstaat.                 1 1\n3200010002Dit is het vervolg van mijn mededeling van type 3. Mag uiteraard ook alleen maar als parameter aanstaat.           1 1\n3300010003En ten slotte ook nog de rest van mijn mededeling van type 3. Alleen als parameter aansta.                         0 0\n8001BE34914785203490                  EUR000000002332100018101?                                                                0\n9               000008245124587542000542124578412000                                                                           1"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/accounts": {
+      "parameters": [],
+      "get": {
+        "tags": [
+          "Account"
+        ],
+        "operationId": "listAccounts",
+        "summary": "List Accounts",
+        "responses": {
+          "200": {
+            "description": "account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/account_collection"
+                },
+                "example": "{\"data\":[{\"id\":\"93ecb1fdbfb7848e7b7896c0f2d207aed3d8b4c1\",\"type\":\"account\"}],\"meta\":{\"paging\":{\"offset\":0,\"total\":1}}}"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "number"
+            },
+            "description": "Number of records that should be skipped. Defaults to <code>0</code>",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "schema": {
+              "type": "number"
+            },
+            "description": "Number (1-100) of account resources that you want to be returned. Defaults to <code>20</code>",
+            "required": false
+          }
+        ],
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/accounts/{accountId}/balances": {
+      "parameters": [
+        {
+          "name": "accountId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Balance"
+        ],
+        "operationId": "listBalances",
+        "summary": "List Balances",
+        "responses": {
+          "200": {
+            "description": "balance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/balance_collection"
+                },
+                "example": "{\"data\":[{\"attributes\":{\"amount\":123456.78,\"datetime\":\"2018-10-12T22:46:32.417\",\"subtype\":\"CLBD\"},\"type\":\"balance\"},{\"attributes\":{\"amount\":133456.78,\"datetime\":\"2018-10-12T22:46:32.417\",\"subtype\":\"CLAV\"},\"type\":\"balance\"},{\"attributes\":{\"amount\":223456.78,\"datetime\":\"2018-10-15T08:34:17.417\",\"subtype\":\"ITBD\"},\"type\":\"balance\"},{\"attributes\":{\"amount\":233456.78,\"datetime\":\"2018-10-15T08:34:17.417\",\"subtype\":\"ITAV\"},\"type\":\"balance\"}],\"meta\":{\"paging\":{\"offset\":0,\"total\":4}}}"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "from",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Start of the period scope, in the <a href='https://en.wikipedia.org/wiki/ISO_8601'>ISO8601</a> format <code>YYYY-MM-DD</code>. The range may contain maximum 31 calendar days (e.g. <code>2020-10-01</code>-<code>2020-10-31</code>). Mandatory if <code>to</code> is present. If not provided, the most recent balance of each type is returned.",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "schema": {
+              "type": "string"
+            },
+            "description": "End of the period scope, in the <a href='https://en.wikipedia.org/wiki/ISO_8601'>ISO8601</a> format <code>YYYY-MM-DD</code>. Must be equal to or later than <code>from</code> value. Defaults to today's date.",
+            "required": false
+          }
+        ],
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/accounts/{accountId}/intraday-transactions": {
+      "parameters": [
+        {
+          "name": "accountId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Intraday Transaction"
+        ],
+        "operationId": "listIntradayTransactions",
+        "summary": "List Intraday Transactions",
+        "responses": {
+          "200": {
+            "description": "intradayTransaction",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/intradayTransaction_collection"
+                },
+                "example": "{\"data\":[{\"attributes\":{\"status\":\"booked\",\"amount\":34555,\"additionalInformation\":\"CODA:9978\\r\\nfirst line of transaction message.\",\"counterpartAccountReference\":\"BE21210123456703\",\"counterpartFinancialInstitutionBic\":\"GEBABEBB\",\"counterpartName\":\"MYBESTCLIENT 2\",\"endToEndId\":\"UNIQUE CODE CUSTOMER 2\",\"executionDate\":\"2026-09-24\",\"internalId\":\"UNIQUE CODE BANK\",\"remittanceInformation\":\"123456789002\",\"remittanceInformationType\":\"structured-be\",\"valueDate\":\"2026-09-24\"},\"id\":\"14e2bff5-e365-4bc7-bf48-76b7bcd464e9\",\"type\":\"intradayTransaction\"},{\"attributes\":{\"status\":\"booked\",\"amount\":-145,\"additionalInformation\":\"CODA:9978\\r\\nfirst line of transaction message.\",\"counterpartAccountReference\":\"BE56300694353788\",\"counterpartFinancialInstitutionBic\":null,\"counterpartName\":\"MY SUPPLIER 2\",\"endToEndId\":null,\"executionDate\":\"2018-10-15\",\"internalId\":null,\"remittanceInformation\":\"Invoice 12234\",\"remittanceInformationType\":\"unstructured\",\"valueDate\":\"2018-10-14\"},\"id\":\"7d79a28e-b45d-4595-b98e-7c18871ee208\",\"type\":\"intradayTransaction\"}],\"meta\":{\"paging\":{\"offset\":0,\"total\":2}}}"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "number"
+            },
+            "description": "Number of records that should be skipped. Defaults to <code>0</code>",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "schema": {
+              "type": "number"
+            },
+            "description": "Number (1-100) of intraday transaction resources that you want to be returned. Defaults to <code>20</code>",
+            "required": false
+          }
+        ],
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/accounts/{accountId}/transactions": {
+      "parameters": [
+        {
+          "name": "accountId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Transaction"
+        ],
+        "operationId": "listTransactions",
+        "summary": "List Transactions",
+        "responses": {
+          "200": {
+            "description": "transaction",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/transaction_collection"
+                },
+                "example": "{\"data\":[{\"attributes\":{\"status\":\"booked\",\"amount\":80000,\"additionalInformation\":\"CODA:9978\\r\\nfirst line of transaction message.\",\"counterpartAccountReference\":\"BE21210123456703\",\"counterpartFinancialInstitutionBic\":\"GEBABEBB\",\"counterpartName\":\"MYBESTCLIENT\",\"endToEndId\":\"UNIQUE CODE CUSTOMER\",\"executionDate\":\"2018-10-15\",\"internalId\":\"UNIQUE CODE BANK\",\"remittanceInformation\":\"123456789002\",\"remittanceInformationType\":\"structured-be\",\"valueDate\":\"2018-10-15\"},\"id\":\"14e2bff5-e365-4bc7-bf48-76b7bcd464e9\",\"type\":\"transaction\"},{\"attributes\":{\"status\":\"booked\",\"amount\":40000,\"additionalInformation\":\"CODA:9978\\r\\nfirst line of transaction message.\",\"counterpartAccountReference\":\"BE58400101010179\",\"counterpartFinancialInstitutionBic\":\"KREDBEBB\",\"counterpartName\":\"MYGOODCLIENT\",\"endToEndId\":null,\"executionDate\":\"2018-10-15\",\"internalId\":null,\"remittanceInformation\":\"FREE COMMUNICATION\",\"remittanceInformationType\":\"unstructured\",\"valueDate\":\"2018-10-15\"},\"id\":\"29b0f52e-a389-4ff8-88e1-cc30c12b789f\",\"type\":\"transaction\"},{\"attributes\":{\"status\":\"booked\",\"amount\":-20000,\"additionalInformation\":\"CODA:9978\\r\\nfirst line of transaction message.\",\"counterpartAccountReference\":\"BE56300694353788\",\"counterpartFinancialInstitutionBic\":null,\"counterpartName\":\"MY SUPPLIER\",\"endToEndId\":null,\"executionDate\":\"2018-10-15\",\"internalId\":null,\"remittanceInformation\":\"999000000171\",\"remittanceInformationType\":\"structured-be\",\"valueDate\":\"2018-10-15\"},\"id\":\"7d79a28e-b45d-4595-b98e-7c18871ee208\",\"type\":\"transaction\"}],\"meta\":{\"paging\":{\"offset\":0,\"total\":3}}}"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "number"
+            },
+            "description": "Number of records that should be skipped. Defaults to <code>0</code>",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "schema": {
+              "type": "number"
+            },
+            "description": "Number (1-100) of transaction resources that you want to be returned. Defaults to <code>20</code>",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Start of the period scope, in the <a href='https://en.wikipedia.org/wiki/ISO_8601'>ISO8601</a> format <code>YYYY-MM-DD</code>. Mandatory if <code>to</code> is present. Defaults to today's date. Must be within 24 months of today's date and within 200 days of the <code>to</code> date.",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "schema": {
+              "type": "string"
+            },
+            "description": "End of the period scope, in the <a href='https://en.wikipedia.org/wiki/ISO_8601'>ISO8601</a> format <code>YYYY-MM-DD</code>. Must be equal to or later than <code>from</code> value. Defaults to today's date.",
+            "required": false
+          }
+        ],
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/accounts/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Account"
+        ],
+        "operationId": "getAccount",
+        "summary": "Get Account",
+        "responses": {
+          "200": {
+            "description": "account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/account_single"
+                },
+                "example": "{\"data\":{\"attributes\":{\"description\":\"current account\",\"reference\":\"BE96153112434405\",\"currency\":\"EUR\",\"country\":\"BE\",\"financialInstitutionBic\":\"KREDBEBB\",\"holderAddress\":\"STREET NUMBER, ZIPCODE CITY\",\"holderAddressCountry\":\"BE\",\"holderName\":\"COMPANY\",\"referenceType\":\"IBAN\"},\"id\":\"93ecb1fdbfb7848e7b7896c0f2d207aed3d8b4c1\",\"type\":\"account\"}}"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/bulk-payment-initiation-requests": {
+      "parameters": [],
+      "post": {
+        "tags": [
+          "Bulk Payment Initiation Request"
+        ],
+        "operationId": "createBulkPaymentInitiationRequest",
+        "summary": "Create Bulk Payment Initiation Request",
+        "responses": {
+          "201": {
+            "description": "bulkPaymentInitiationRequest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/bulkPaymentInitiationRequest_single"
+                },
+                "example": "{\"data\":{\"attributes\":{\"status\":\"not-processed\"},\"id\":\"90000410224108\",\"type\":\"bulkPaymentInitiationRequest\"}}"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Content-Disposition",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Mandatory header for this request. Should be provided in the format <code>Content-Disposition: inline; filename={your_filename}</code> where <code>your_filename</code> is shown to the user in Isabel 6",
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "Is-Shared",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Defines if the payment file can be accessed by the other users having the right mandate on Isabel 6. Valid values are: <code>true, false</code>. Defaults to <code>true</code>.",
+            "required": false
+          },
+          {
+            "in": "header",
+            "name": "Hide-Details",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Defines if the details (on single transactions) within the payment file can be viewed by other users on Isabel 6 or not. Valid values are: <code>true, false</code>. Defaults to <code>false</code>.",
+            "required": false
+          },
+          {
+            "in": "header",
+            "name": "envelopeName",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Name of the envelope. When provided, all payments with the same envelope name are grouped together in Isabel 6. This can be used to keep multiple batches together or to make selection easier during signing.",
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/bulk-payment-initiation-requests/notifications": {
+      "parameters": [],
+      "get": {
+        "tags": [
+          "Payment Notification"
+        ],
+        "operationId": "listPaymentNotifications",
+        "summary": "List Payment Notifications",
+        "responses": {
+          "200": {
+            "description": "paymentNotification",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/paymentNotification_collection"
+                },
+                "example": "{\"data\":[{\"attributes\":{\"createdAt\":\"2026-06-04T14:30:00.000Z\",\"notificationId\":\"17e2bff5-e365-4bc7-bf48-76b7bcd464e9\"},\"id\":\"14e2bff5-e365-4bc7-bf48-76b7bcd464e9\",\"type\":\"isabelConnect.payment.status.updated\",\"relationships\":{\"payment\":{\"data\":{\"id\":\"90000036388319\",\"type\":\"bulkPayment\"}}}},{\"attributes\":{\"createdAt\":\"2026-06-27T14:30:00.000Z\",\"notificationId\":\"18e2bff5-e365-4bc7-bf48-1232312zefze\"},\"id\":\"14e2bff5-e365-4bc7-bf48-1232312zefze\",\"type\":\"isabelConnect.payment.status.updated\",\"relationships\":{\"payment\":{\"data\":{\"id\":\"90000036323845\",\"type\":\"bulkPayment\"}}}}]}"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/bulk-payment-initiation-requests/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Bulk Payment Initiation Request"
+        ],
+        "operationId": "getBulkPaymentInitiationRequest",
+        "summary": "Get Bulk Payment Initiation Request",
+        "responses": {
+          "200": {
+            "description": "bulkPaymentInitiationRequest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/bulkPaymentInitiationRequest_single"
+                },
+                "example": "{\"data\":{\"attributes\":{\"status\":\"processed-ok\"},\"id\":\"90000410224108\",\"type\":\"bulkPaymentInitiationRequest\"}}"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/bulk-payment-initiation-requests/{id}/payment-status": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Bulk Payment Initiation Request"
+        ],
+        "operationId": "getPaymentStatus",
+        "summary": "Get Payment Status",
+        "responses": {
+          "200": {
+            "description": "bulkPaymentInitiationRequest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/bulkPaymentInitiationRequest_single"
+                },
+                "example": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n    <Document xmlns=\"urn:iso:std:iso:20022:tech:xsd:pain.002.001.10\">\n      <CstmrPmtStsRpt>\n        <GrpHdr>\n          <MsgId>ISABEL-20260603-0004</MsgId>\n          <CreDtTm>2026-06-03T11:00:00.000</CreDtTm>\n          <InitgPty>\n            <Nm>ISABEL</Nm>\n          </InitgPty>\n        </GrpHdr>\n        <OrgnlGrpInfAndSts>\n          <OrgnlMsgId>MSGID-2026-06-03-004</OrgnlMsgId>\n          <OrgnlMsgNmId>pain.001.001.09</OrgnlMsgNmId>\n          <!-- No GrpSts: status is held at C-level -->\n        </OrgnlGrpInfAndSts>\n        <OrgnlPmtInfAndSts>\n          <OrgnlPmtInfId>PMTINF-001</OrgnlPmtInfId>\n          <PmtInfSts>PDNG</PmtInfSts>\n          <StsRsnInf>\n            <Rsn>\n              <Prtry>ISABEL_TO_SIGN</Prtry>\n            </Rsn>\n          </StsRsnInf>\n          <TxInfAndSts>\n            <OrgnlEndToEndId>E2E-REF-001</OrgnlEndToEndId>\n            <!-- No TxSts or StsRsnInf: no bank status yet -->\n            <SplmtryData>\n              <PlcAndNm>Isabel</PlcAndNm>\n              <Envlp>\n                <I6BankingFileReference>90000036388323</I6BankingFileReference>\n              </Envlp>\n            </SplmtryData>\n          </TxInfAndSts>\n          <TxInfAndSts>\n            <OrgnlEndToEndId>E2E-REF-002</OrgnlEndToEndId>\n            <!-- No TxSts or StsRsnInf: no bank status yet -->\n            <SplmtryData>\n              <PlcAndNm>Isabel</PlcAndNm>\n              <Envlp>\n                <I6BankingFileReference>90000036388323</I6BankingFileReference>\n              </Envlp>\n            </SplmtryData>\n          </TxInfAndSts>\n        </OrgnlPmtInfAndSts>\n      </CstmrPmtStsRpt>\n    </Document>"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "notificationId",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Unique identifier for the payment notification. If the status has not changed since this notification was generated, the endpoint returns a 204 No Content response instead, with an `X-Notification-Status` header set to `upToDate`.",
+            "required": false
+          }
+        ],
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "bulkPaymentInitiationRequest": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the bulkPaymentInitiationRequest"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "description": "Status of the bulk payment initiation request. <a href='/isabel-connect/products#bulk-payment-statuses'>See possible statuses</a>.",
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "bulkPaymentInitiationRequest_single": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/bulkPaymentInitiationRequest"
+          }
+        }
+      },
+      "paymentNotification": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the paymentNotification"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "createdAt": {
+                "description": "When the notification was created, in <a href='https://en.wikipedia.org/wiki/ISO_8601'>ISO8601</a> format",
+                "type": "string",
+                "format": "date-time"
+              },
+              "notificationId": {
+                "description": "Unique identifier for the payment notification",
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          }
+        }
+      },
+      "paymentNotification_collection": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/paymentNotification"
+            }
+          }
+        }
+      },
+      "account": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the account"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "description": "Description of the account",
+                "type": "string"
+              },
+              "reference": {
+                "description": "Financial institution's internal reference for this account",
+                "type": "string"
+              },
+              "currency": {
+                "description": "Currency of the account, in <a href='https://en.wikipedia.org/wiki/ISO_4217'>ISO4217</a> format",
+                "type": "string"
+              },
+              "country": {
+                "description": "Country of the account, same as the country of the financial institution where the account is held",
+                "type": "string"
+              },
+              "financialInstitutionBic": {
+                "description": "BIC for the account's financial institution",
+                "type": "string"
+              },
+              "holderAddress": {
+                "description": "Address of the  account holder",
+                "type": "string"
+              },
+              "holderAddressCountry": {
+                "description": "Country of the account holder's address",
+                "type": "string"
+              },
+              "holderName": {
+                "description": "Name of the account holder",
+                "type": "string"
+              },
+              "referenceType": {
+                "description": "Type of financial institution reference (either <code>IBAN</code> or <code>unknown</code>)",
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "account_collection": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/account"
+            }
+          }
+        }
+      },
+      "account_single": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/account"
+          }
+        }
+      },
+      "balance": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the balance"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "amount": {
+                "description": "Amount of the balance. Can be positive or negative",
+                "type": "number"
+              },
+              "datetime": {
+                "description": "When this balance was effective",
+                "type": "string",
+                "format": "date"
+              },
+              "subtype": {
+                "description": "Type of balance. The possible values are <code>CLBD</code> (Closing Balance), <code>CLAV</code> (Closing Available Balance), <code>ITBD</code> (Intraday Balance), <code>ITAV</code> (Intraday Available Balance), or <code>INFO</code> if derived from the previous statement.",
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "balance_collection": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/balance"
+            }
+          }
+        }
+      },
+      "accountReport": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the accountReport"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "fileBankFormatType": {
+                "description": "A bank specific format additional to the fileFormat. This attribute is optional and only relevant in very specific cases. Contact your bank for a list of possible values.",
+                "type": "string"
+              },
+              "accountReferences": {
+                "description": "References of the corresponding accounts",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "accountReferencesAndCurrencies": {
+                "description": "References and associated currency of the corresponding accounts",
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "fileFormat": {
+                "description": "Format of the corresponding account report file. Possible values are <code>CODA</code>, <code>MT940</code>, <code>MT941</code>, <code>MT942</code>, <code>CAMT52</code>, <code>CAMT53</code>, <code>CAMT54</code> or <code>UNKNOWN</code>. <code>UNKNOWN</code> is used in case the file is not a known format by Isabel (typically a country specific format, PDF or others which the customer requested from their bank).",
+                "type": "string"
+              },
+              "fileName": {
+                "description": "Name of the corresponding account report file",
+                "type": "string"
+              },
+              "fileSize": {
+                "description": "Size of the corresponding account report file, in bytes",
+                "type": "number"
+              },
+              "financialInstitutionName": {
+                "description": "Name of the corresponding account's financial institution",
+                "type": "string"
+              },
+              "receivedAt": {
+                "description": "When the account report was received by Isabel 6. Formatted according to <a href='https://en.wikipedia.org/wiki/ISO_8601'>ISO8601</a> spec",
+                "type": "string",
+                "format": "date"
+              }
+            }
+          }
+        }
+      },
+      "accountReport_collection": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/accountReport"
+            }
+          }
+        }
+      },
+      "accountReport_single": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/accountReport"
+          }
+        }
+      },
+      "transaction": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the transaction"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "description": "Current status of the transaction. Possible values are <code>booked</code>, <code>information</code>, or <code>pending</code>",
+                "type": "string"
+              },
+              "amount": {
+                "description": "Amount of the transaction. Can be positive or negative",
+                "type": "number"
+              },
+              "additionalInformation": {
+                "description": "Additional transaction-related information provided from the financial institution to the customer",
+                "type": "string"
+              },
+              "counterpartAccountReference": {
+                "description": "Number representing the counterpart's account",
+                "type": "string"
+              },
+              "counterpartFinancialInstitutionBic": {
+                "description": "BIC for the counterpart's financial institution",
+                "type": "string"
+              },
+              "counterpartName": {
+                "description": "Legal name of the counterpart",
+                "type": "string"
+              },
+              "endToEndId": {
+                "description": "Identifier assigned by the initiating party to identify the transaction. This identification is passed on, unchanged, throughout the entire end-to-end chain. Limited to 35 characters in the set <code>a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N O P Q R S T U V W X Y Z 0 1 2 3 4 5 6 7 8 9 / - ? : ( ) . , ' + Space</code> to ensure it is not rejected by the financial institution.",
+                "type": "string"
+              },
+              "executionDate": {
+                "description": "Date representing the moment the intraday transaction has been recorded",
+                "type": "string",
+                "format": "date"
+              },
+              "internalId": {
+                "description": "Financial institution's reference for the transaction",
+                "type": "string"
+              },
+              "remittanceInformation": {
+                "description": "Content of the remittance information (aka communication)",
+                "type": "string"
+              },
+              "remittanceInformationType": {
+                "description": "Type of remittance information. Can be <code>structured-be</code>, <code>structured-eu</code>, or <code>unstructured</code>",
+                "type": "string"
+              },
+              "valueDate": {
+                "description": "Date representing the moment the transaction is considered effective",
+                "type": "string",
+                "format": "date"
+              }
+            }
+          }
+        }
+      },
+      "transaction_collection": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/transaction"
+            }
+          }
+        }
+      },
+      "intradayTransaction": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the intradayTransaction"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "description": "Current status of the transaction. Possible values are <code>booked</code>, <code>information</code>, or <code>pending</code>",
+                "type": "string"
+              },
+              "amount": {
+                "description": "Amount of the intraday transaction. Can be positive or negative",
+                "type": "number"
+              },
+              "additionalInformation": {
+                "description": "Additional transaction-related information provided from the financial institution to the customer",
+                "type": "string"
+              },
+              "counterpartAccountReference": {
+                "description": "Number representing the counterpart's account",
+                "type": "string"
+              },
+              "counterpartFinancialInstitutionBic": {
+                "description": "BIC for the counterpart's financial institution",
+                "type": "string"
+              },
+              "counterpartName": {
+                "description": "Legal name of the counterpart",
+                "type": "string"
+              },
+              "endToEndId": {
+                "description": "Identifier assigned by the initiating party to identify the transaction. This identification is passed on, unchanged, throughout the entire end-to-end chain. Limited to 35 characters in the set <code>a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N O P Q R S T U V W X Y Z 0 1 2 3 4 5 6 7 8 9 / - ? : ( ) . , ' + Space</code> to ensure it is not rejected by the financial institution.",
+                "type": "string"
+              },
+              "executionDate": {
+                "description": "Date representing the moment the intraday transaction has been recorded",
+                "type": "string",
+                "format": "date"
+              },
+              "internalId": {
+                "description": "Financial institution's reference for the transaction",
+                "type": "string"
+              },
+              "remittanceInformation": {
+                "description": "Content of the remittance information (aka communication)",
+                "type": "string"
+              },
+              "remittanceInformationType": {
+                "description": "Type of remittance information, can be <code>structured</code> or <code>unstructured</code>",
+                "type": "string"
+              },
+              "valueDate": {
+                "description": "Date representing the moment the intraday transaction is considered effective",
+                "type": "string",
+                "format": "date"
+              }
+            }
+          }
+        }
+      },
+      "intradayTransaction_collection": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/intradayTransaction"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "oAuth": {
+        "type": "oauth2",
+        "description": "For more info about the user linking flow for Isabel Connect, please refer to the documentation: https://documentation.isabel.eu/isabel-connect/",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://auth.beta.isabel.be/auth/realms/isabel/protocol/openid-connect/auth",
+            "tokenUrl": "/oauth2/token",
+            "scopes": {
+              "AI": "Grant access to account information (balances and transactions)",
+              "PI": "Allow to request payment initiations",
+              "offline_access": "Request a long lived refresh token, allowing to access the data for more than 15 minutes (the TTL of an access token)"
+            }
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Account",
+      "description": "<p>This is an object representing a customer account. This object will provide details about the account, including the reference and the currency.</p><p>An account has related transactions and balances.</p><p>The account API endpoints are customer specific and therefore can only be accessed by providing the corresponding <a href='https://documentation.isabel.eu/isabel-connect/api#access-token'>access token</a>.</p></p>"
+    },
+    {
+      "name": "Account Report",
+      "description": "<p>This object provides details about an account report. From the <a href='https://documentation.isabel.eu/isabel-connect/api#list-account-reports'>list</a> endpoint, you will receive a collection of the account report objects for the corresponding customer.</p><p>Unlike other endpoints, the <a href='#get-account-report'>get</a> endpoint will return the contents of the account report file instead of a json object. You can also find a link to the report in the account report object <a href='#account-report-links'>links</a>.</p>"
+    },
+    {
+      "name": "Balance",
+      "description": "<p>This is an object representing a balance related to a customer's account.</p>"
+    },
+    {
+      "name": "Bulk Payment Initiation Request",
+      "description": "<p>This is an object representing a bulk payment initiation request. When you want to request the initiation of payments on behalf of one of your customers, you can create one to start the authorization flow.</p><p>When creating the request, you should provide the payment information by uploading a PAIN xml file. <a href='/isabel-connect/products#bulk-payment-initiation'>Learn more about the supported formats in Isabel Connect</a>.</p>"
+    },
+    {
+      "name": "Intraday Transaction",
+      "description": "<p>This is an object representing an intraday account transaction. This object will give you the details of the intraday transaction, including its amount and execution date.</p><p>At the end of the day, intraday transactions will be converted to transactions by the financial institution. The transactions will never be available as transactions and intraday transactions at the same time.</p><p><strong>Important</strong>: The ID of the intraday transaction might be different from the ID of the corresponding <a href='https://documentation.isabel.eu/isabel-connect/api#transaction'>transaction</a>.</p>"
+    },
+    {
+      "name": "Payment Notification",
+      "description": "<p>This is an object representing a <a href='https://library.isabel.eu/crm/documents/isabelconnect/PaymentStatusAPIPartnerReference.pdf' target='_blank'>payment status</a> notification received from Isabel. When Isabel processes a bulk payment, it sends notifications to inform you of status updates.</p><p>You can retrieve the list of pending notifications. Use the notification <code>id</code> together with the <a href='https://documentation.isabel.eu/isabel-connect/api#get-payment-status'>Get Payment Status</a> endpoint to retrieve the full pain.002 status report for that notification.</p>"
+    },
+    {
+      "name": "Transaction",
+      "description": "<p>This is an object representing an account transaction. This object will give you the details of the financial transaction, including its amount and execution date.</p><p>Unlike an <a href='https://documentation.isabel.eu/isabel-connect/api#intraday-transaction'>intraday transaction</a>, this is an end-of-day object which will not change.</p>"
+    }
+  ]
+}

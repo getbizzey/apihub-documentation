@@ -1,0 +1,70 @@
+.hero {
+  background: var(--isabel-navy);
+  color: #fff;
+  padding: 4rem 0;
+}
+
+.heroTitle {
+  font-size: 3rem;
+  color: #fff;
+}
+
+.heroLead {
+  font-size: 1.2rem;
+  max-width: 46rem;
+  opacity: 0.9;
+}
+
+.heroButtons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 1.5rem;
+  margin: 1.5rem 0 3rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  background: var(--ifm-card-background-color);
+}
+
+.card p {
+  flex: 1;
+}
+
+.cardLinks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: 0.9rem;
+}
+
+.support {
+  border-radius: 0.75rem;
+  padding: 2rem;
+  background: var(--ifm-color-emphasis-100);
+}
+
+.heroSecondary {
+  --ifm-button-border-color: #fff;
+  --ifm-button-color: #fff;
+  color: #fff;
+}
+
+.heroSecondary:hover {
+  --ifm-button-background-color: #fff;
+  color: var(--isabel-navy);
+}

@@ -1,0 +1,3758 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Ponto Connect",
+    "version": "2",
+    "description": "For more info, please refer to the documentation: https://documentation.isabel.eu/ponto-connect/"
+  },
+  "servers": [
+    {
+      "url": "https://api.ibanity.com/ponto-connect"
+    }
+  ],
+  "paths": {
+    "/accounts": {
+      "parameters": [],
+      "get": {
+        "tags": [
+          "Account"
+        ],
+        "operationId": "listAccounts",
+        "summary": "List Accounts",
+        "responses": {
+          "200": {
+            "description": "account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/account_collection"
+                },
+                "example": "{\"data\":[{\"attributes\":{\"deprecated\":false,\"description\":\"Natus magnam aliquid.\",\"reference\":\"FR634651777754ERBI0HJTW2U88\",\"product\":\"Current account\",\"currency\":\"EUR\",\"authorizationExpirationExpectedAt\":\"2025-07-17T14:14:26.569Z\",\"currentBalance\":-465.33,\"subtype\":\"checking\",\"availableBalance\":-465.33,\"referenceType\":\"IBAN\",\"holderName\":\"Spencer Nikolaus\",\"internalReference\":\"8e49fac4-7eb1-41d2-8c8c-30adc94c56fb\",\"authorizedAt\":\"2025-04-18T14:14:26.569Z\",\"availableBalanceChangedAt\":\"2025-04-22T13:32:00.373Z\",\"availableBalanceReferenceDate\":\"2025-04-22T14:30:32.000Z\",\"availableBalanceVariationObservedAt\":\"2025-04-22T13:32:00.380Z\",\"currentBalanceChangedAt\":\"2025-04-22T13:32:00.373Z\",\"currentBalanceReferenceDate\":\"2025-04-22T14:30:32.000Z\",\"currentBalanceVariationObservedAt\":\"2025-04-22T13:32:00.380Z\"},\"id\":\"5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b\",\"meta\":{\"latestSynchronization\":{\"attributes\":{\"createdAt\":\"2025-04-22T13:31:59.969Z\",\"customerOnline\":true,\"errors\":[],\"resourceId\":\"5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b\",\"resourceType\":\"account\",\"status\":\"success\",\"subtype\":\"accountDetails\",\"updatedAt\":\"2025-04-22T13:32:00.481Z\"},\"id\":\"68e0e4d4-499b-437a-a058-9bed2c6987b0\",\"type\":\"synchronization\"},\"synchronizedAt\":\"2025-04-22T13:32:00.481Z\",\"availability\":\"available\"},\"type\":\"account\",\"relationships\":{\"financialInstitution\":{\"data\":{\"id\":\"41ed5259-9e07-43a7-b8c2-3854adef2067\",\"type\":\"financialInstitution\"},\"links\":{\"related\":\"https://api.acceptance.ibanity.net/ponto-connect/financial-institutions/41ed5259-9e07-43a7-b8c2-3854adef2067\"}},\"transactions\":{\"links\":{\"meta\":{\"type\":\"transaction\"},\"related\":\"https://api.acceptance.ibanity.net/ponto-connect/accounts/5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b/transactions\"}}}}],\"links\":{\"first\":\"https://api.acceptance.ibanity.net/ponto-connect/accounts?page[limit]=1\",\"next\":\"https://api.acceptance.ibanity.net/ponto-connect/accounts?page[after]=5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b&page[limit]=1\"},\"meta\":{\"paging\":{\"after\":\"5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b\",\"limit\":1}}}"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page[limit]",
+            "schema": {
+              "type": "number"
+            },
+            "description": "Maximum number (1-100) of resources that might be returned. It is possible that the response contains fewer elements. Defaults to <code>10</code>",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "page[before]",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Cursor for pagination. Indicates that the API should return the account resources which are immediately before this one in the list (the previous page)",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "page[after]",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Cursor for pagination. Indicates that the API should return the account resources which are immediately after this one in the list (the next page)",
+            "required": false
+          }
+        ],
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/accounts/{accountId}/bulk-payments": {
+      "parameters": [
+        {
+          "name": "accountId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "tags": [
+          "Bulk Payment"
+        ],
+        "operationId": "createBulkPayment",
+        "summary": "Create Bulk Payment",
+        "responses": {
+          "201": {
+            "description": "bulkPayment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/bulkPayment_single"
+                },
+                "example": "{\"data\":{\"attributes\":{\"status\":\"unsigned\",\"reference\":\"Invoice Payments\",\"requestedExecutionDate\":\"2025-05-05\",\"batchBookingPreferred\":true},\"id\":\"b4bc4ed0-810a-440d-8a2d-22b5ab26d15c\",\"links\":{\"redirect\":\"https://authorize.acceptance.myponto.net/organizations/3953d4ab-7ec4-4c0b-8b91-4be8626c0946/sandbox/integrations/e1848b9c-9c72-431e-b0c0-410b0e579166/accounts/5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b/bulk-payments/b4bc4ed0-810a-440d-8a2d-22b5ab26d15c\"},\"type\":\"bulkPayment\"}}"
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reference": {
+                    "description": "Your identifier for the bulk payment, displayed to the user in the Ponto dashboard",
+                    "type": "string"
+                  },
+                  "redirectUri": {
+                    "description": "URI that your user will be redirected to at the end of the authorization flow.</a>",
+                    "type": "string"
+                  },
+                  "requestedExecutionDate": {
+                    "description": "A date in the future when the payment is requested to be executed. The availability of this feature depends on each financial institution. See <a href='https://documentation.isabel.eu/ponto-connect/api#financial-institution-attributes'>financial institution attributes</a>. Note that it is not possible to simulate the delayed execution of a payment with the sandbox.",
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "batchBookingPreferred": {
+                    "description": "<p>Indicates whether the bulk payment transactions should be grouped into one booking entry by the financial institution instead of individual transactions.</p><p>This is a preference that may or may not be taken into account by the financial institution based on availability and the customer's bulk payment contract.</p><p>Defaults to <code>false</code></p>",
+                    "type": "boolean"
+                  },
+                  "payments": {
+                    "description": "<p>List of payment attribute objects to be included in the bulk payment.</p><p>Required attributes are <code>currency</code> (currently must be <code>EUR</code>), <code>amount</code>, <code>creditorName</code>, <code>creditorAccountReference</code>, and <code>creditorAccountReferenceType</code>.</p><p>Optional attributes are <code>remittanceInformation</code>, <code>remittanceInformationType</code>, <code>creditorAgent</code>, <code>creditorAgentType</code> and <code>endToEndId</code>.</p><p>For more information see the <a href='https://documentation.isabel.eu/ponto-connect/api#create-payment-attributes'>create payment attributes</a></p>",
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  }
+                },
+                "required": [
+                  "reference",
+                  "payments"
+                ]
+              },
+              "example": {
+                "data": {
+                  "type": "bulkPayment",
+                  "attributes": {
+                    "reference": "Invoice Payments",
+                    "redirectUri": "https://fake-tpp.com/payment-confirmation?payment=123",
+                    "requestedExecutionDate": "2025-05-05",
+                    "batchBookingPreferred": true,
+                    "payments": [
+                      {
+                        "remittanceInformation": "payment 1",
+                        "remittanceInformationType": "unstructured",
+                        "currency": "EUR",
+                        "amount": 59,
+                        "creditorName": "Alex Creditor",
+                        "creditorAccountReference": "BE55732022998044",
+                        "creditorAccountReferenceType": "IBAN",
+                        "creditorAgent": "NBBEBEBB203",
+                        "creditorAgentType": "BIC",
+                        "endToEndId": "1234567890"
+                      },
+                      {
+                        "remittanceInformation": "payment 2",
+                        "remittanceInformationType": "unstructured",
+                        "currency": "EUR",
+                        "amount": 25,
+                        "creditorName": "Pat Smith",
+                        "creditorAccountReference": "BE73055155935764",
+                        "creditorAccountReferenceType": "IBAN",
+                        "creditorAgent": "NBBEBEBB203",
+                        "creditorAgentType": "BIC",
+                        "endToEndId": "0987654321"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/accounts/{accountId}/bulk-payments/{id}": {
+      "parameters": [
+        {
+          "name": "accountId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Bulk Payment"
+        ],
+        "operationId": "getBulkPayment",
+        "summary": "Get Bulk Payment",
+        "responses": {
+          "200": {
+            "description": "bulkPayment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/bulkPayment_single"
+                },
+                "example": "{\"data\":{\"attributes\":{\"status\":\"unsigned\",\"reference\":\"Invoice collection\",\"requestedExecutionDate\":\"2025-05-05\",\"batchBookingPreferred\":false},\"id\":\"446ca2f1-4f1d-42dc-9e33-ed7642298e94\",\"type\":\"bulkPayment\"}}"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Bulk Payment"
+        ],
+        "operationId": "deleteBulkPayment",
+        "summary": "Delete Bulk Payment",
+        "responses": {
+          "200": {
+            "description": "bulkPayment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/bulkPayment_single"
+                },
+                "example": "{\"data\":{\"id\":\"446ca2f1-4f1d-42dc-9e33-ed7642298e94\",\"type\":\"bulkPayment\"}}"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/accounts/{accountId}/payment-requests": {
+      "parameters": [
+        {
+          "name": "accountId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "tags": [
+          "Payment Request"
+        ],
+        "operationId": "createPaymentRequest",
+        "summary": "Create payment request",
+        "responses": {
+          "201": {
+            "description": "paymentRequest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/paymentRequest_single"
+                },
+                "example": "{\"data\":{\"attributes\":{\"currency\":\"EUR\",\"amount\":0.5,\"creditorAccountReference\":\"FR634651777754ERBI0HJTW2U88\",\"creditorAccountReferenceType\":\"IBAN\",\"debtorAccountReference\":null,\"debtorAccountReferenceType\":null,\"remittanceInformation\":\"payment-request\",\"remittanceInformationType\":\"unstructured\",\"redirectUri\":\"https://fake-tpp.com/payment-request-confirmation?paymentRequest=123\",\"closedAt\":null,\"endToEndId\":\"4874366da78549e0b3014a86cd646dc4\",\"signedAt\":null,\"signingUri\":\"https://sandbox-pay.acceptance.myponto.net/organizations/3953d4ab-7ec4-4c0b-8b91-4be8626c0946/payment-requests/8bb5b906-e0f9-4a72-9c72-49b9d1ca94e5\"},\"id\":\"8bb5b906-e0f9-4a72-9c72-49b9d1ca94e5\",\"type\":\"paymentRequest\"}}"
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "remittanceInformation": {
+                    "description": "Content of the remittance information (aka communication). Limited to 140 characters in the set <code>a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N O P Q R S T U V W X Y Z 0 1 2 3 4 5 6 7 8 9 / - ? : ( ) . , ' + Space</code> to ensure it is not rejected by the financial institution.",
+                    "type": "string"
+                  },
+                  "remittanceInformationType": {
+                    "description": "Type of remittance information, can be <code>structured</code> or <code>unstructured</code>",
+                    "type": "string"
+                  },
+                  "amount": {
+                    "description": "Amount of funds being requested",
+                    "type": "number"
+                  },
+                  "endToEndId": {
+                    "description": "Identifier assigned by the initiating party to identify the transaction. This identification is passed on, unchanged, throughout the entire end-to-end chain. Limited to 35 characters in the set <code>a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N O P Q R S T U V W X Y Z 0 1 2 3 4 5 6 7 8 9 / - ? : ( ) . , ' + Space</code> to ensure it is not rejected by the financial institution.",
+                    "type": "string"
+                  },
+                  "redirectUri": {
+                    "description": "Redirection URL used during the user linking process and authorized for your application in the Developer Portal",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "amount"
+                ]
+              },
+              "example": {
+                "data": {
+                  "type": "paymentRequest",
+                  "attributes": {
+                    "remittanceInformation": "payment-request",
+                    "remittanceInformationType": "unstructured",
+                    "amount": 0.5,
+                    "endToEndId": "4874366da78549e0b3014a86cd646dc4",
+                    "redirectUri": "https://fake-tpp.com/payment-request-confirmation?paymentRequest=123"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/accounts/{accountId}/payment-requests/{id}": {
+      "parameters": [
+        {
+          "name": "accountId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Payment Request"
+        ],
+        "operationId": "getPaymentRequest",
+        "summary": "Get payment request",
+        "responses": {
+          "200": {
+            "description": "paymentRequest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/paymentRequest_single"
+                },
+                "example": "{\"data\":{\"attributes\":{\"currency\":\"EUR\",\"amount\":0.5,\"creditorAccountReference\":\"FR634651777754ERBI0HJTW2U88\",\"creditorAccountReferenceType\":\"IBAN\",\"debtorAccountReference\":null,\"debtorAccountReferenceType\":null,\"remittanceInformation\":null,\"remittanceInformationType\":null,\"redirectUri\":null,\"closedAt\":null,\"endToEndId\":null,\"signedAt\":null,\"signingUri\":\"https://sandbox-pay.acceptance.myponto.net/organizations/3953d4ab-7ec4-4c0b-8b91-4be8626c0946/payment-requests/7f9432f2-4a76-4ab3-9f42-b63efb5a1581\"},\"id\":\"7f9432f2-4a76-4ab3-9f42-b63efb5a1581\",\"type\":\"paymentRequest\"}}"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Payment Request"
+        ],
+        "operationId": "deletePaymentRequest",
+        "summary": "Delete payment request",
+        "responses": {
+          "200": {
+            "description": "paymentRequest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/paymentRequest_single"
+                },
+                "example": "{\"data\":{\"id\":\"7f9432f2-4a76-4ab3-9f42-b63efb5a1581\",\"type\":\"paymentRequest\"}}"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/accounts/{accountId}/payments": {
+      "parameters": [
+        {
+          "name": "accountId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "tags": [
+          "Payment"
+        ],
+        "operationId": "createPayment",
+        "summary": "Create Payment",
+        "responses": {
+          "201": {
+            "description": "payment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/payment_single"
+                },
+                "example": "{\"data\":{\"attributes\":{\"status\":\"unsigned\",\"currency\":\"EUR\",\"amount\":59.0,\"creditorAccountReference\":\"BE55732022998044\",\"creditorAccountReferenceType\":\"IBAN\",\"creditorAgent\":\"NBBEBEBB203\",\"creditorAgentType\":\"BIC\",\"creditorName\":\"Alex Creditor\",\"remittanceInformation\":\"payment\",\"remittanceInformationType\":\"unstructured\",\"requestedExecutionDate\":\"2025-05-05\",\"endToEndId\":\"1234567890\"},\"id\":\"43f8cfc7-8ef7-4af6-ad94-9c131aa892da\",\"links\":{\"redirect\":\"https://authorize.acceptance.myponto.net/organizations/3953d4ab-7ec4-4c0b-8b91-4be8626c0946/sandbox/integrations/e1848b9c-9c72-431e-b0c0-410b0e579166/accounts/5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b/payments/43f8cfc7-8ef7-4af6-ad94-9c131aa892da\"},\"type\":\"payment\"}}"
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "remittanceInformation": {
+                    "description": "Content of the remittance information (aka communication). Limited to 140 characters in the set <code>a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N O P Q R S T U V W X Y Z 0 1 2 3 4 5 6 7 8 9 / - ? : ( ) . , ' + Space</code> to ensure it is not rejected by the financial institution.",
+                    "type": "string"
+                  },
+                  "remittanceInformationType": {
+                    "description": "Type of remittance information, can be <code>structured</code> or <code>unstructured</code>",
+                    "type": "string"
+                  },
+                  "requestedExecutionDate": {
+                    "description": "A date in the future when the payment is requested to be executed. The availability of this feature depends on each financial institution. See <a href='https://documentation.isabel.eu/ponto-connect/api#financial-institution-attributes'>financial institution attributes</a>. Note that it is not possible to simulate the delayed execution of a payment with the sandbox.",
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "currency": {
+                    "description": "Currency of the payment, in <a href='https://en.wikipedia.org/wiki/ISO_4217'>ISO4217</a> format",
+                    "type": "string"
+                  },
+                  "amount": {
+                    "description": "Amount of the payment.",
+                    "type": "number"
+                  },
+                  "creditorName": {
+                    "description": "Name of the payee. Limited to 60 characters in the set <code>a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N O P Q R S T U V W X Y Z 0 1 2 3 4 5 6 7 8 9 / - ? : ( ) . , ' + Space</code> to ensure it is not rejected by the financial institution.",
+                    "type": "string"
+                  },
+                  "creditorAccountReference": {
+                    "description": "Financial institution's internal reference for the payee's account",
+                    "type": "string"
+                  },
+                  "creditorAccountReferenceType": {
+                    "description": "Type of payee's account reference, currently must be <code>IBAN</code>",
+                    "type": "string"
+                  },
+                  "creditorAgent": {
+                    "description": "Reference to the financial institution",
+                    "type": "string"
+                  },
+                  "creditorAgentType": {
+                    "description": "Type of financial institution reference, currently must be <code>BIC</code>",
+                    "type": "string"
+                  },
+                  "redirectUri": {
+                    "description": "URI that your user will be redirected to at the end of the authorization flow</a>",
+                    "type": "string"
+                  },
+                  "endToEndId": {
+                    "description": "Identifier assigned by the initiating party to identify the transaction. This identification is passed on, unchanged, throughout the entire end-to-end chain. Limited to 35 characters in the set <code>a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N O P Q R S T U V W X Y Z 0 1 2 3 4 5 6 7 8 9 / - ? : ( ) . , ' + Space</code> to ensure it is not rejected by the financial institution.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "currency",
+                  "amount",
+                  "creditorName",
+                  "creditorAccountReference",
+                  "creditorAccountReferenceType"
+                ]
+              },
+              "example": {
+                "data": {
+                  "type": "payment",
+                  "attributes": {
+                    "remittanceInformation": "payment",
+                    "remittanceInformationType": "unstructured",
+                    "requestedExecutionDate": "2025-05-05",
+                    "currency": "EUR",
+                    "amount": 59,
+                    "creditorName": "Alex Creditor",
+                    "creditorAccountReference": "BE55732022998044",
+                    "creditorAccountReferenceType": "IBAN",
+                    "creditorAgent": "NBBEBEBB203",
+                    "creditorAgentType": "BIC",
+                    "redirectUri": "https://fake-tpp.com/payment-confirmation?payment=123",
+                    "endToEndId": "1234567890"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/accounts/{accountId}/payments/{id}": {
+      "parameters": [
+        {
+          "name": "accountId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Payment"
+        ],
+        "operationId": "getPayment",
+        "summary": "Get Payment",
+        "responses": {
+          "200": {
+            "description": "payment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/payment_single"
+                },
+                "example": "{\"data\":{\"attributes\":{\"status\":\"unsigned\",\"currency\":\"EUR\",\"amount\":59.0,\"creditorAccountReference\":\"BE84732645584359\",\"creditorAccountReferenceType\":\"IBAN\",\"creditorAgent\":null,\"creditorAgentType\":null,\"creditorName\":\"Alex Creditor\",\"remittanceInformation\":null,\"remittanceInformationType\":null,\"requestedExecutionDate\":null,\"endToEndId\":null},\"id\":\"829f29de-c040-454b-ae8a-5f92437cdc16\",\"type\":\"payment\"}}"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Payment"
+        ],
+        "operationId": "deletePayment",
+        "summary": "Delete Payment",
+        "responses": {
+          "200": {
+            "description": "payment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/payment_single"
+                },
+                "example": "{\"data\":{\"id\":\"829f29de-c040-454b-ae8a-5f92437cdc16\",\"type\":\"payment\"}}"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/accounts/{accountId}/pending-transactions": {
+      "parameters": [
+        {
+          "name": "accountId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Pending Transaction"
+        ],
+        "operationId": "listPendingTransactions",
+        "summary": "List Pending Transactions",
+        "responses": {
+          "200": {
+            "description": "pendingTransaction",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pendingTransaction_collection"
+                },
+                "example": "{\"data\":[{\"attributes\":{\"description\":\"Big Cotton JACKET\",\"currency\":\"EUR\",\"digest\":\"9bca3ae5049af3d84aed12355aa671576d46c323b3c7525a0c05a7cb42a9b83f\",\"mandateId\":\"234\",\"amount\":-21.24,\"createdAt\":\"2025-04-22T13:30:52.703Z\",\"remittanceInformation\":\"BIGGER NEW JACKET\",\"remittanceInformationType\":\"unstructured\",\"endToEndId\":\"58875880999b47fb998a2ac62c31156f\",\"updatedAt\":\"2025-04-22T13:31:14.568Z\",\"fee\":null,\"additionalInformation\":\"Online payment on bestmarket.com\",\"bankTransactionCode\":\"PMNT-IRCT-ESCT\",\"cardReference\":null,\"cardReferenceType\":null,\"counterpartName\":null,\"counterpartReference\":\"BE58732784160579\",\"creditorId\":\"123498765421\",\"executionDate\":\"2025-04-22T14:30:32.000Z\",\"proprietaryBankTransactionCode\":\"12345\",\"purposeCode\":\"CASH\",\"valueDate\":\"2025-04-21T13:30:32.000Z\",\"internalReference\":\"2468a217-d68d-4a57-8a94-5803ef5eb35e\"},\"id\":\"ea0ba58d-5542-42b3-9a4e-08f00405a2ff\",\"type\":\"transaction\",\"relationships\":{\"account\":{\"data\":{\"id\":\"5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b\",\"type\":\"account\"},\"links\":{\"related\":\"https://api.acceptance.ibanity.net/ponto-connect/accounts/5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b\"}}}}],\"links\":{\"first\":\"https://api.acceptance.ibanity.net/ponto-connect/accounts/5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b/pending-transactions?page[limit]=1\",\"next\":\"https://api.acceptance.ibanity.net/ponto-connect/accounts/5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b/pending-transactions?page[after]=ea0ba58d-5542-42b3-9a4e-08f00405a2ff&page[limit]=1\"},\"meta\":{\"paging\":{\"after\":\"ea0ba58d-5542-42b3-9a4e-08f00405a2ff\",\"limit\":1,\"before\":null},\"latestSynchronization\":{\"attributes\":{\"createdAt\":\"2025-04-22T13:33:27.728Z\",\"customerOnline\":true,\"errors\":[],\"resourceId\":\"5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b\",\"resourceType\":\"account\",\"status\":\"success\",\"subtype\":\"accountTransactionsWithUnsettled\",\"updatedAt\":\"2025-04-22T13:33:28.130Z\"},\"id\":\"43a16d81-53a1-4f26-93e9-3b0e8a4007d0\",\"type\":\"synchronization\"},\"synchronizedAt\":\"2025-04-22T13:33:28.130Z\"}}"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page[limit]",
+            "schema": {
+              "type": "number"
+            },
+            "description": "Maximum number (1-100) of resources that might be returned. It is possible that the response contains fewer elements. Defaults to <code>10</code>",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "page[before]",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Cursor for pagination. Indicates that the API should return the pending transaction resources which are immediately before this one in the list (the previous page)",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "page[after]",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Cursor for pagination. Indicates that the API should return the pending transaction resources which are immediately after this one in the list (the next page)",
+            "required": false
+          }
+        ],
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/accounts/{accountId}/pending-transactions/{id}": {
+      "parameters": [
+        {
+          "name": "accountId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Pending Transaction"
+        ],
+        "operationId": "getPendingTransaction",
+        "summary": "Get Pending Transaction",
+        "responses": {
+          "200": {
+            "description": "pendingTransaction",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pendingTransaction_single"
+                },
+                "example": "{\"data\":{\"attributes\":{\"description\":\"Nice cap\",\"currency\":\"EUR\",\"digest\":\"8754f9df2ee26b71714f4a68191742fdb10ea54725e5ca278cec6043217b0e54\",\"mandateId\":\"234\",\"amount\":-99.29,\"createdAt\":\"2025-04-22T13:33:50.688Z\",\"remittanceInformation\":\"NEW CAP\",\"remittanceInformationType\":\"unstructured\",\"endToEndId\":\"df20b2f900e9457b90ad9802bdae043f\",\"updatedAt\":\"2025-04-22T13:33:50.688Z\",\"fee\":null,\"additionalInformation\":\"Online payment on bestmarket.com\",\"bankTransactionCode\":\"PMNT-IRCT-ESCT\",\"cardReference\":null,\"cardReferenceType\":null,\"counterpartName\":null,\"counterpartReference\":\"BE64732503304052\",\"creditorId\":\"123498765421\",\"executionDate\":\"2025-04-22T14:33:30.000Z\",\"proprietaryBankTransactionCode\":\"12267\",\"purposeCode\":\"CASH\",\"valueDate\":\"2025-04-21T13:33:29.000Z\",\"internalReference\":\"299d04c7-5ed5-4723-b583-7d4f199d8420\"},\"id\":\"bac0f85d-f1d8-4e15-b46d-fa305ff46848\",\"type\":\"transaction\",\"relationships\":{\"account\":{\"data\":{\"id\":\"5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b\",\"type\":\"account\"},\"links\":{\"related\":\"https://api.acceptance.ibanity.net/ponto-connect/accounts/5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b\"}}}}}"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/accounts/{accountId}/reauthorization-requests": {
+      "parameters": [
+        {
+          "name": "accountId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "tags": [
+          "Reauthorization Request"
+        ],
+        "operationId": "requestAccountReauthorization",
+        "summary": "Request Account Reauthorization",
+        "responses": {
+          "201": {
+            "description": "reauthorizationRequest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/reauthorizationRequest_single"
+                },
+                "example": "{\"data\":{\"attributes\":{},\"id\":\"8a1bb459-e1de-47dc-8ffb-0925d8e341f3\",\"links\":{\"redirect\":\"https://authorize.acceptance.myponto.net/organizations/3953d4ab-7ec4-4c0b-8b91-4be8626c0946/sandbox/integrations/e1848b9c-9c72-431e-b0c0-410b0e579166/accounts/5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b/reauthorization-requests/8a1bb459-e1de-47dc-8ffb-0925d8e341f3\"},\"type\":\"reauthorizationRequest\"}}"
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "redirectUri": {
+                    "description": "URI that your user will be redirected to at the end of the authorization flow</a>",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "redirectUri"
+                ]
+              },
+              "example": {
+                "data": {
+                  "type": "reauthorizationRequest",
+                  "attributes": {
+                    "redirectUri": "https://fake-tpp.com/account-reauthorization-confirmation"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/accounts/{accountId}/transactions": {
+      "parameters": [
+        {
+          "name": "accountId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Transaction"
+        ],
+        "operationId": "listTransactions",
+        "summary": "List Transactions",
+        "responses": {
+          "200": {
+            "description": "transaction",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/transaction_collection"
+                },
+                "example": "{\"data\":[{\"attributes\":{\"description\":\"Big Cotton JACKET\",\"currency\":\"EUR\",\"digest\":\"fa026f630b82f305a66d170245be6069dd8c846ee610a7b842ca3ef81d3c6165\",\"mandateId\":\"234\",\"amount\":-85.0,\"createdAt\":\"2025-04-22T13:32:21.513Z\",\"remittanceInformation\":\"BIGGER NEW JACKET\",\"remittanceInformationType\":\"unstructured\",\"endToEndId\":\"76061f262404431bac46c344482f0fea\",\"updatedAt\":\"2025-04-22T13:32:43.158Z\",\"fee\":null,\"additionalInformation\":\"Online payment on bestmarket.com\",\"bankTransactionCode\":\"PMNT-IRCT-ESCT\",\"cardReference\":null,\"cardReferenceType\":null,\"counterpartName\":null,\"counterpartReference\":\"BE36732915527881\",\"creditorId\":\"123498765421\",\"executionDate\":\"2025-04-19T13:32:00.000Z\",\"proprietaryBankTransactionCode\":\"12345\",\"purposeCode\":\"CASH\",\"valueDate\":\"2025-04-19T13:32:00.000Z\",\"internalReference\":\"d8415e8d-87a8-4b34-80e1-0c4fbf687e36\"},\"id\":\"0365739f-9238-40ba-839b-f39f1f11890a\",\"type\":\"transaction\",\"relationships\":{\"account\":{\"data\":{\"id\":\"5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b\",\"type\":\"account\"},\"links\":{\"related\":\"https://api.acceptance.ibanity.net/ponto-connect/accounts/5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b\"}}}}],\"links\":{\"first\":\"https://api.acceptance.ibanity.net/ponto-connect/accounts/5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b/transactions?page[limit]=1\",\"next\":\"https://api.acceptance.ibanity.net/ponto-connect/accounts/5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b/transactions?page[after]=0365739f-9238-40ba-839b-f39f1f11890a&page[limit]=1\"},\"meta\":{\"paging\":{\"after\":\"0365739f-9238-40ba-839b-f39f1f11890a\",\"limit\":1,\"before\":null},\"latestSynchronization\":{\"attributes\":{\"createdAt\":\"2025-04-22T13:32:42.907Z\",\"customerOnline\":true,\"errors\":[],\"resourceId\":\"5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b\",\"resourceType\":\"account\",\"status\":\"success\",\"subtype\":\"accountTransactionsWithUnsettled\",\"updatedAt\":\"2025-04-22T13:32:43.340Z\"},\"id\":\"89cfd963-683a-4deb-bdc4-131655b53414\",\"type\":\"synchronization\"},\"synchronizedAt\":\"2025-04-22T13:32:43.340Z\"}}"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page[limit]",
+            "schema": {
+              "type": "number"
+            },
+            "description": "Maximum number (1-100) of resources that might be returned. It is possible that the response contains fewer elements. Defaults to <code>10</code>",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "page[before]",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Cursor for pagination. Indicates that the API should return the transaction resources which are immediately before this one in the list (the previous page)",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "page[after]",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Cursor for pagination. Indicates that the API should return the transaction resources which are immediately after this one in the list (the next page)",
+            "required": false
+          }
+        ],
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/accounts/{accountId}/transactions/{id}": {
+      "parameters": [
+        {
+          "name": "accountId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Transaction"
+        ],
+        "operationId": "getTransaction",
+        "summary": "Get Transaction",
+        "responses": {
+          "200": {
+            "description": "transaction",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/transaction_single"
+                },
+                "example": "{\"data\":{\"attributes\":{\"description\":\"Big Cotton JACKET\",\"currency\":\"EUR\",\"digest\":\"fa026f630b82f305a66d170245be6069dd8c846ee610a7b842ca3ef81d3c6165\",\"mandateId\":\"234\",\"amount\":-85.0,\"createdAt\":\"2025-04-22T13:32:21.513Z\",\"remittanceInformation\":\"BIGGER NEW JACKET\",\"remittanceInformationType\":\"unstructured\",\"endToEndId\":\"76061f262404431bac46c344482f0fea\",\"updatedAt\":\"2025-04-22T13:32:43.158Z\",\"fee\":null,\"additionalInformation\":\"Online payment on bestmarket.com\",\"bankTransactionCode\":\"PMNT-IRCT-ESCT\",\"cardReference\":null,\"cardReferenceType\":null,\"counterpartName\":null,\"counterpartReference\":\"BE36732915527881\",\"creditorId\":\"123498765421\",\"executionDate\":\"2025-04-19T13:32:00.000Z\",\"proprietaryBankTransactionCode\":\"12345\",\"purposeCode\":\"CASH\",\"valueDate\":\"2025-04-19T13:32:00.000Z\",\"internalReference\":\"d8415e8d-87a8-4b34-80e1-0c4fbf687e36\"},\"id\":\"0365739f-9238-40ba-839b-f39f1f11890a\",\"type\":\"transaction\",\"relationships\":{\"account\":{\"data\":{\"id\":\"5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b\",\"type\":\"account\"},\"links\":{\"related\":\"https://api.acceptance.ibanity.net/ponto-connect/accounts/5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b\"}}}}}"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/accounts/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Account"
+        ],
+        "operationId": "getAccount",
+        "summary": "Get Account",
+        "responses": {
+          "200": {
+            "description": "account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/account_single"
+                },
+                "example": "{\"data\":{\"attributes\":{\"deprecated\":false,\"description\":\"Natus magnam aliquid.\",\"reference\":\"FR634651777754ERBI0HJTW2U88\",\"product\":\"Current account\",\"currency\":\"EUR\",\"authorizationExpirationExpectedAt\":\"2025-07-17T14:14:26.569Z\",\"currentBalance\":-465.33,\"subtype\":\"checking\",\"availableBalance\":-465.33,\"referenceType\":\"IBAN\",\"holderName\":\"Spencer Nikolaus\",\"internalReference\":\"8e49fac4-7eb1-41d2-8c8c-30adc94c56fb\",\"authorizedAt\":\"2025-04-18T14:14:26.569Z\",\"availableBalanceChangedAt\":\"2025-04-22T13:32:00.373Z\",\"availableBalanceReferenceDate\":\"2025-04-22T14:30:32.000Z\",\"availableBalanceVariationObservedAt\":\"2025-04-22T13:32:00.380Z\",\"currentBalanceChangedAt\":\"2025-04-22T13:32:00.373Z\",\"currentBalanceReferenceDate\":\"2025-04-22T14:30:32.000Z\",\"currentBalanceVariationObservedAt\":\"2025-04-22T13:32:00.380Z\"},\"id\":\"5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b\",\"meta\":{\"latestSynchronization\":{\"attributes\":{\"createdAt\":\"2025-04-22T13:31:59.969Z\",\"customerOnline\":true,\"errors\":[],\"resourceId\":\"5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b\",\"resourceType\":\"account\",\"status\":\"success\",\"subtype\":\"accountDetails\",\"updatedAt\":\"2025-04-22T13:32:00.481Z\"},\"id\":\"68e0e4d4-499b-437a-a058-9bed2c6987b0\",\"type\":\"synchronization\"},\"synchronizedAt\":\"2025-04-22T13:32:00.481Z\",\"availability\":\"available\"},\"type\":\"account\",\"relationships\":{\"financialInstitution\":{\"data\":{\"id\":\"41ed5259-9e07-43a7-b8c2-3854adef2067\",\"type\":\"financialInstitution\"},\"links\":{\"related\":\"https://api.acceptance.ibanity.net/ponto-connect/financial-institutions/41ed5259-9e07-43a7-b8c2-3854adef2067\"}},\"transactions\":{\"links\":{\"meta\":{\"type\":\"transaction\"},\"related\":\"https://api.acceptance.ibanity.net/ponto-connect/accounts/5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b/transactions\"}}}}}"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Account"
+        ],
+        "operationId": "revokeAccount",
+        "summary": "Revoke Account",
+        "responses": {
+          "200": {
+            "description": "account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/account_single"
+                },
+                "example": "{\"data\":{\"id\":\"5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b\",\"type\":\"account\"}}"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/financial-institutions": {
+      "parameters": [],
+      "get": {
+        "tags": [
+          "Financial Institution"
+        ],
+        "operationId": "listOrganizationFinancialInstitutions",
+        "summary": "List Organization Financial Institutions",
+        "responses": {
+          "200": {
+            "description": "financialInstitution",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/financialInstitution_collection"
+                },
+                "example": "{\"data\":[{\"attributes\":{\"name\":\"Gringotts Bank\",\"status\":\"stable\",\"deprecated\":false,\"country\":\"BE\",\"logoUrl\":\"https://ibanity-production-financial-institution-assets.s3.eu-central-1.amazonaws.com/sandbox.svg\",\"bulkPaymentsEnabled\":true,\"paymentsEnabled\":true,\"pendingTransactionsAvailable\":true,\"bic\":\"NBBEBEBB203\",\"bulkPaymentsProductTypes\":[\"sepaCreditTransfer\"],\"futureDatedPaymentsAllowed\":true,\"maintenanceFrom\":null,\"maintenanceTo\":null,\"maintenanceType\":null,\"paymentsProductTypes\":[\"sepaCreditTransfer\"],\"periodicPaymentsEnabled\":true,\"periodicPaymentsProductTypes\":[\"sepaCreditTransfer\"],\"primaryColor\":\"#7d39ff\",\"secondaryColor\":\"#3DF2C2\",\"sharedBrandName\":null,\"sharedBrandReference\":null,\"timeZone\":\"Europe/Brussels\"},\"id\":\"41ed5259-9e07-43a7-b8c2-3854adef2067\",\"type\":\"financialInstitution\"}],\"links\":{\"first\":\"https://api.acceptance.ibanity.net/ponto-connect/financial-institutions?page[limit]=1\",\"next\":\"https://api.acceptance.ibanity.net/ponto-connect/financial-institutions?page[after]=41ed5259-9e07-43a7-b8c2-3854adef2067&page[limit]=1\"},\"meta\":{\"paging\":{\"after\":\"41ed5259-9e07-43a7-b8c2-3854adef2067\",\"limit\":1}}}"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page[limit]",
+            "schema": {
+              "type": "number"
+            },
+            "description": "Maximum number (1-100) of resources that might be returned. It is possible that the response contains fewer elements. Defaults to <code>10</code>",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "page[before]",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Cursor for pagination. Indicates that the API should return the financial institution resources which are immediately before this one in the list (the previous page)",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "page[after]",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Cursor for pagination. Indicates that the API should return the financial institution resources which are immediately after this one in the list (the next page)",
+            "required": false
+          }
+        ],
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/financial-institutions/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Financial Institution"
+        ],
+        "operationId": "getOrganizationFinancialInstitution",
+        "summary": "Get Organization Financial Institution",
+        "responses": {
+          "200": {
+            "description": "financialInstitution",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/financialInstitution_single"
+                },
+                "example": "{\"data\":{\"attributes\":{\"name\":\"Gringotts Bank\",\"status\":\"stable\",\"deprecated\":false,\"country\":\"BE\",\"logoUrl\":\"https://ibanity-production-financial-institution-assets.s3.eu-central-1.amazonaws.com/sandbox.svg\",\"bulkPaymentsEnabled\":true,\"paymentsEnabled\":true,\"pendingTransactionsAvailable\":true,\"bic\":\"NBBEBEBB203\",\"bulkPaymentsProductTypes\":[\"sepaCreditTransfer\"],\"futureDatedPaymentsAllowed\":true,\"maintenanceFrom\":null,\"maintenanceTo\":null,\"maintenanceType\":null,\"paymentsProductTypes\":[\"sepaCreditTransfer\"],\"periodicPaymentsEnabled\":true,\"periodicPaymentsProductTypes\":[\"sepaCreditTransfer\"],\"primaryColor\":\"#7d39ff\",\"secondaryColor\":\"#3DF2C2\",\"sharedBrandName\":null,\"sharedBrandReference\":null,\"timeZone\":\"Europe/Brussels\"},\"id\":\"41ed5259-9e07-43a7-b8c2-3854adef2067\",\"type\":\"financialInstitution\"}}"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/integration-accounts": {
+      "parameters": [],
+      "get": {
+        "tags": [
+          "Integration Account"
+        ],
+        "operationId": "listIntegrationAccount",
+        "summary": "List Integration Account",
+        "responses": {
+          "200": {
+            "description": "integrationAccount",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/integrationAccount_collection"
+                },
+                "example": "{\"data\":[{\"attributes\":{\"createdAt\":\"2024-07-01T09:27:00.741552Z\",\"lastAccessedAt\":null,\"partnerReference\":null},\"id\":\"10fd3e13-4356-4c43-98c1-e7d5543aeee8\",\"type\":\"integrationAccount\",\"relationships\":{\"organization\":{\"data\":{\"id\":\"37835bf6-c1e0-4dcb-aaba-7e244c756e10\",\"type\":\"organization\"}},\"financialInstitution\":{\"data\":{\"id\":\"41ed5259-9e07-43a7-b8c2-3854adef2067\",\"type\":\"financialInstitution\"},\"links\":{\"related\":\"https://api.acceptance.ibanity.net/ponto-connect/financial-institutions/41ed5259-9e07-43a7-b8c2-3854adef2067\"}},\"account\":{\"data\":{\"id\":\"b0bb95ff-5b95-441f-a864-0fb0ccea955a\",\"type\":\"account\"},\"links\":{\"related\":\"https://api.acceptance.ibanity.net/ponto-connect/accounts/b0bb95ff-5b95-441f-a864-0fb0ccea955a\"}}}}],\"links\":{\"first\":\"https://api.acceptance.ibanity.net/ponto-connect/integration-accounts?page[limit]=1\",\"next\":\"https://api.acceptance.ibanity.net/ponto-connect/integration-accounts?page[after]=10fd3e13-4356-4c43-98c1-e7d5543aeee8&page[limit]=1\"},\"meta\":{\"paging\":{\"after\":\"10fd3e13-4356-4c43-98c1-e7d5543aeee8\",\"limit\":1}}}"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page[limit]",
+            "schema": {
+              "type": "number"
+            },
+            "description": "Maximum number (1-100) of resources that might be returned. It is possible that the response contains fewer elements. Defaults to <code>10</code>",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "page[before]",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Cursor for pagination. Indicates that the API should return the integration account resources which are immediately before this one in the list (the previous page)",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "page[after]",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Cursor for pagination. Indicates that the API should return the integration account resources which are immediately after this one in the list (the next page)",
+            "required": false
+          }
+        ],
+        "security": [
+          {
+            "oAuthClientCredentials": []
+          }
+        ]
+      }
+    },
+    "/onboarding-details": {
+      "parameters": [],
+      "post": {
+        "tags": [
+          "Onboarding Details"
+        ],
+        "operationId": "createOnboardingDetails",
+        "summary": "Create Onboarding Details",
+        "responses": {
+          "201": {
+            "description": "onboardingDetails",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/onboardingDetails_single"
+                },
+                "example": "{\"data\":{\"attributes\":{\"addressCity\":\"Brussels\",\"addressCountry\":\"BE\",\"addressPostalCode\":\"1000\",\"addressStreetAddress\":\"123 Main St\",\"enterpriseNumber\":\"0999999999\",\"organizationType\":\"business\",\"vatNumber\":\"BE0999999999\",\"phoneNumber\":\"+32484000000\",\"email\":\"jsmith@example.com\",\"firstName\":\"Jo\",\"lastName\":\"Smith\",\"partnerReference\":\"partner-reference\",\"automaticSubmissionOnCompletedForms\":true,\"initialFinancialInstitutionId\":\"69f8d721-0c12-4a12-8496-943e2dc5a927\",\"organizationName\":\"Smith Ltd\",\"preferredOtpMethod\":null,\"requestedOrganisationId\":\"69f8d721-0c12-4a12-8496-943e2dc5a927\",\"skipFinancialInstitutionSelection\":false},\"id\":\"f56b519d-14d6-4ce9-adbf-2fce805318c6\",\"type\":\"onboardingDetails\"}}"
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "description": "Email belonging to the onboarding user",
+                    "type": "string"
+                  },
+                  "firstName": {
+                    "description": "First name of the onboarding user",
+                    "type": "string"
+                  },
+                  "lastName": {
+                    "description": "Last name of the onboarding user",
+                    "type": "string"
+                  },
+                  "organizationName": {
+                    "description": "Name of the onboarding user's organization",
+                    "type": "string"
+                  },
+                  "enterpriseNumber": {
+                    "description": "Enterprise number corresponding to the onboarding user's organization",
+                    "type": "string"
+                  },
+                  "vatNumber": {
+                    "description": "VAT number corresponding to the onboarding user's organization",
+                    "type": "string"
+                  },
+                  "addressStreetAddress": {
+                    "description": "Street address of the onboarding user's organization",
+                    "type": "string"
+                  },
+                  "addressCountry": {
+                    "description": "Country of the onboarding user's organization",
+                    "type": "string"
+                  },
+                  "addressPostalCode": {
+                    "description": "Postal code of the onboarding user's organization",
+                    "type": "string"
+                  },
+                  "addressCity": {
+                    "description": "City of the onboarding user's organization",
+                    "type": "string"
+                  },
+                  "phoneNumber": {
+                    "description": "Phone number of the onboarding user",
+                    "type": "string"
+                  },
+                  "initialFinancialInstitutionId": {
+                    "description": "Unique identifier of the financial institution that should be preselected during the Ponto onboarding process",
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "partnerReference": {
+                    "description": "Unique identifier that can be used to identify records on the partner side.",
+                    "type": "string"
+                  },
+                  "automaticSubmissionOnCompletedForms": {
+                    "description": "Indicates if the form should be automatically submitted when all fields are completed. Defaults to <code>false</code>.",
+                    "type": "boolean"
+                  },
+                  "requestedOrganisationId": {
+                    "description": "Unique identifier of the organization that should be preselected during the Ponto onboarding process",
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "organizationType": {
+                    "description": "Type of the onboarding user's organization. Can be <code>business</code> or <code>personal</code>",
+                    "type": "string"
+                  },
+                  "skipFinancialInstitutionSelection": {
+                    "description": "Indicates if the financial institution selection step should be skipped. Defaults to <code>false</code>. If set to <code>true</code>, the user will skip the financial institution selection page.",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "email"
+                ]
+              },
+              "example": {
+                "data": {
+                  "type": "onboardingDetails",
+                  "attributes": {
+                    "email": "jsmith@example.com",
+                    "firstName": "Jo",
+                    "lastName": "Smith",
+                    "organizationName": "Smith Ltd",
+                    "enterpriseNumber": "0999999999",
+                    "vatNumber": "BE0999999999",
+                    "addressStreetAddress": "123 Main St",
+                    "addressCountry": "BE",
+                    "addressPostalCode": "1000",
+                    "addressCity": "Brussels",
+                    "phoneNumber": "+32484000000",
+                    "initialFinancialInstitutionId": "69f8d721-0c12-4a12-8496-943e2dc5a927",
+                    "partnerReference": "partner-reference",
+                    "automaticSubmissionOnCompletedForms": true,
+                    "requestedOrganisationId": "69f8d721-0c12-4a12-8496-943e2dc5a927",
+                    "organizationType": "business",
+                    "skipFinancialInstitutionSelection": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuthClientCredentials": []
+          }
+        ]
+      }
+    },
+    "/organizations/{organizationId}/integration": {
+      "parameters": [
+        {
+          "name": "organizationId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "delete": {
+        "tags": [
+          "Integration"
+        ],
+        "operationId": "deleteOrganizationIntegration",
+        "summary": "Delete Organization Integration",
+        "responses": {
+          "200": {
+            "description": "integration",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/integration_single"
+                },
+                "example": "{\"data\":{\"id\":\"e1848b9c-9c72-431e-b0c0-410b0e579166\",\"type\":\"integration\",\"relationships\":{\"organization\":{\"data\":{\"id\":\"3953d4ab-7ec4-4c0b-8b91-4be8626c0946\",\"type\":\"organization\"}}}}}"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuthClientCredentials": []
+          }
+        ]
+      }
+    },
+    "/organizations/{organizationId}/usage/{month}": {
+      "parameters": [
+        {
+          "name": "organizationId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "month",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Usage"
+        ],
+        "operationId": "getOrganizationUsage",
+        "summary": "Get Organization Usage",
+        "responses": {
+          "200": {
+            "description": "usage",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/usage_single"
+                },
+                "example": "{\"data\":{\"attributes\":{\"accountCount\":0,\"totalAccounts\":0,\"bulkPaymentBundleCount\":0,\"bulkPaymentCount\":0,\"paymentAccountCount\":0,\"paymentCount\":0},\"id\":\"2020-07\",\"type\":\"usage\",\"relationships\":{\"organization\":{\"data\":{\"id\":\"3953d4ab-7ec4-4c0b-8b91-4be8626c0946\",\"type\":\"organization\"}}}}}"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuthClientCredentials": []
+          }
+        ]
+      }
+    },
+    "/payment-activation-requests": {
+      "parameters": [],
+      "post": {
+        "tags": [
+          "Payment Activation Request"
+        ],
+        "operationId": "requestPaymentActivation",
+        "summary": "Request Payment Activation",
+        "responses": {
+          "201": {
+            "description": "paymentActivationRequest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/paymentActivationRequest_single"
+                },
+                "example": "{\"data\":{\"id\":\"de2edde2-9896-44ba-b2f7-286cff450f3a\",\"links\":{\"redirect\":\"https://authorize.acceptance.myponto.net/organizations/3953d4ab-7ec4-4c0b-8b91-4be8626c0946/sandbox/integrations/e1848b9c-9c72-431e-b0c0-410b0e579166/payment-activation-requests/de2edde2-9896-44ba-b2f7-286cff450f3a\"},\"type\":\"paymentActivationRequest\"}}"
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "redirectUri": {
+                    "description": "URI that your user will be redirected to at the end of the authorization flow</a>",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "redirectUri"
+                ]
+              },
+              "example": {
+                "data": {
+                  "type": "paymentActivationRequest",
+                  "attributes": {
+                    "redirectUri": "https://fake-tpp.com/payment-activation-request-confirmation"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/payment-request-activation-requests": {
+      "parameters": [],
+      "post": {
+        "tags": [
+          "Payment Request Activation Request"
+        ],
+        "operationId": "requestPaymentRequestActivation",
+        "summary": "Request Payment Request Activation",
+        "responses": {
+          "201": {
+            "description": "paymentRequestActivationRequest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/paymentRequestActivationRequest_single"
+                },
+                "example": "{\"data\":{\"id\":\"e7ba9cea-6f16-48a8-adb6-ce16ec39a7b0\",\"links\":{\"redirect\":\"https://authorize.acceptance.myponto.net/organizations/3953d4ab-7ec4-4c0b-8b91-4be8626c0946/sandbox/integrations/e1848b9c-9c72-431e-b0c0-410b0e579166/payment-request-activation-requests/e7ba9cea-6f16-48a8-adb6-ce16ec39a7b0\"},\"type\":\"paymentRequestActivationRequest\"}}"
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "redirectUri": {
+                    "description": "URI that your user will be redirected to at the end of the authorization flow</a>",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "redirectUri"
+                ]
+              },
+              "example": {
+                "data": {
+                  "type": "paymentRequestActivationRequest",
+                  "attributes": {
+                    "redirectUri": "https://fake-tpp.com/payment-request-activation-request-confirmation"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/sandbox/financial-institutions/{financialInstitutionId}/financial-institution-accounts": {
+      "parameters": [
+        {
+          "name": "financialInstitutionId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Financial Institution Account"
+        ],
+        "operationId": "listFinancialInstitutionAccounts",
+        "summary": "List Financial Institution Accounts",
+        "responses": {
+          "200": {
+            "description": "financialInstitutionAccount",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/financialInstitutionAccount_collection"
+                },
+                "example": "{\"data\":[{\"attributes\":{\"description\":\"Natus magnam aliquid.\",\"reference\":\"FR634651777754ERBI0HJTW2U88\",\"product\":\"Current account\",\"currency\":\"EUR\",\"currentBalance\":-464.75,\"subtype\":\"checking\",\"availableBalance\":-464.75,\"referenceType\":\"IBAN\",\"holderName\":\"Spencer Nikolaus\",\"availableBalanceChangedAt\":\"2025-04-22T13:31:57.154510Z\",\"availableBalanceReferenceDate\":\"2025-04-22T14:30:32Z\",\"currentBalanceChangedAt\":\"2025-04-22T13:31:57.154499Z\",\"currentBalanceReferenceDate\":\"2025-04-22T14:30:32Z\"},\"id\":\"8e49fac4-7eb1-41d2-8c8c-30adc94c56fb\",\"type\":\"financialInstitutionAccount\"}],\"links\":{\"first\":\"https://api.acceptance.ibanity.net/ponto-connect/sandbox/financial-institutions/41ed5259-9e07-43a7-b8c2-3854adef2067/financial-institution-accounts?page[limit]=1\",\"next\":\"https://api.acceptance.ibanity.net/ponto-connect/sandbox/financial-institutions/41ed5259-9e07-43a7-b8c2-3854adef2067/financial-institution-accounts?page[after]=8e49fac4-7eb1-41d2-8c8c-30adc94c56fb&page[limit]=1\"},\"meta\":{\"paging\":{\"after\":\"8e49fac4-7eb1-41d2-8c8c-30adc94c56fb\",\"limit\":1}}}"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page[limit]",
+            "schema": {
+              "type": "number"
+            },
+            "description": "Maximum number (1-100) of resources that might be returned. It is possible that the response contains fewer elements. Defaults to <code>10</code>",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "page[before]",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Cursor for pagination. Indicates that the API should return the financial institution account resources which are immediately before this one in the list (the previous page)",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "page[after]",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Cursor for pagination. Indicates that the API should return the financial institution account resources which are immediately after this one in the list (the next page)",
+            "required": false
+          }
+        ],
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/sandbox/financial-institutions/{financialInstitutionId}/financial-institution-accounts/{financialInstitutionAccountId}/financial-institution-transactions": {
+      "parameters": [
+        {
+          "name": "financialInstitutionId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "financialInstitutionAccountId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Financial Institution Transaction"
+        ],
+        "operationId": "listFinancialInstitutionTransactions",
+        "summary": "List Financial Institution Transactions",
+        "responses": {
+          "200": {
+            "description": "financialInstitutionTransaction",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/financialInstitutionTransaction_collection"
+                },
+                "example": "{\"data\":[{\"attributes\":{\"description\":\"Big Cotton JACKET\",\"currency\":\"EUR\",\"mandateId\":null,\"amount\":-21.24,\"createdAt\":\"2025-04-22T13:30:32.145064Z\",\"remittanceInformation\":\"BIGGER NEW JACKET\",\"remittanceInformationType\":\"unstructured\",\"endToEndId\":null,\"updatedAt\":\"2025-04-22T13:30:53.902227Z\",\"fee\":null,\"additionalInformation\":null,\"bankTransactionCode\":null,\"cardReference\":null,\"cardReferenceType\":null,\"counterpartName\":null,\"counterpartReference\":\"BE58732784160579\",\"creditorId\":null,\"executionDate\":\"2025-04-22T14:30:32Z\",\"proprietaryBankTransactionCode\":\"12345\",\"purposeCode\":null,\"valueDate\":\"2025-04-21T13:30:32Z\"},\"id\":\"2468a217-d68d-4a57-8a94-5803ef5eb35e\",\"type\":\"financialInstitutionTransaction\"}],\"links\":{\"first\":\"https://api.acceptance.ibanity.net/ponto-connect/sandbox/financial-institutions/41ed5259-9e07-43a7-b8c2-3854adef2067/financial-institution-accounts/8e49fac4-7eb1-41d2-8c8c-30adc94c56fb/financial-institution-transactions?page[limit]=1\",\"next\":\"https://api.acceptance.ibanity.net/ponto-connect/sandbox/financial-institutions/41ed5259-9e07-43a7-b8c2-3854adef2067/financial-institution-accounts/8e49fac4-7eb1-41d2-8c8c-30adc94c56fb/financial-institution-transactions?page[after]=2468a217-d68d-4a57-8a94-5803ef5eb35e&page[limit]=1\"},\"meta\":{\"paging\":{\"after\":\"2468a217-d68d-4a57-8a94-5803ef5eb35e\",\"limit\":1}}}"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page[limit]",
+            "schema": {
+              "type": "number"
+            },
+            "description": "Maximum number (1-100) of resources that might be returned. It is possible that the response contains fewer elements. Defaults to <code>10</code>",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "page[before]",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Cursor for pagination. Indicates that the API should return the financial institution transaction resources which are immediately before this one in the list (the previous page)",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "page[after]",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Cursor for pagination. Indicates that the API should return the financial institution transaction resources which are immediately after this one in the list (the next page)",
+            "required": false
+          }
+        ],
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Financial Institution Transaction"
+        ],
+        "operationId": "createFinancialInstitutionTransaction",
+        "summary": "Create Financial Institution Transaction",
+        "responses": {
+          "201": {
+            "description": "financialInstitutionTransaction",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/financialInstitutionTransaction_single"
+                },
+                "example": "{\"data\":{\"attributes\":{\"description\":\"Small Cotton Shoes\",\"currency\":\"EUR\",\"mandateId\":\"234\",\"amount\":84.42,\"createdAt\":\"2025-04-22T13:31:58.584359Z\",\"remittanceInformation\":\"NEW SHOES\",\"remittanceInformationType\":\"unstructured\",\"endToEndId\":\"ref.243435343\",\"updatedAt\":\"2025-04-22T13:31:58.584359Z\",\"fee\":3.14,\"additionalInformation\":\"Online payment on fake-tpp.com\",\"bankTransactionCode\":\"PMNT-IRCT-ESCT\",\"cardReference\":\"6666\",\"cardReferenceType\":\"MASKEDPAN\",\"counterpartName\":\"Otro Bank\",\"counterpartReference\":\"BE9786154282554\",\"creditorId\":\"123498765421\",\"executionDate\":\"2020-05-25T00:00:00Z\",\"proprietaryBankTransactionCode\":\"12267\",\"purposeCode\":\"CASH\",\"valueDate\":\"2020-05-22T00:00:00Z\"},\"id\":\"fa74b3e2-6bd7-43a5-a92d-0df015c5e4a0\",\"type\":\"financialInstitutionTransaction\"}}"
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "valueDate": {
+                    "description": "Date representing the moment the financial institution transaction is considered effective",
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "executionDate": {
+                    "description": "Date representing the moment when the financial institution recorded the financial institution transaction.",
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "amount": {
+                    "description": "Amount of the financial institution transaction. Can be positive or negative",
+                    "type": "number"
+                  },
+                  "currency": {
+                    "description": "Currency of the financial institution transaction, in <a href='https://en.wikipedia.org/wiki/ISO_4217'>ISO4217</a> format",
+                    "type": "string"
+                  },
+                  "counterpartName": {
+                    "description": "Legal name of the counterpart. Can only be updated if it was previously not provided (blank).",
+                    "type": "string"
+                  },
+                  "counterpartReference": {
+                    "description": "Number representing the counterpart's account",
+                    "type": "string"
+                  },
+                  "description": {
+                    "description": "Description of the financial institution transaction",
+                    "type": "string"
+                  },
+                  "remittanceInformation": {
+                    "description": "Content of the remittance information (aka communication)",
+                    "type": "string"
+                  },
+                  "remittanceInformationType": {
+                    "description": "Type of remittance information, can be <code>structured</code> or <code>unstructured</code>",
+                    "type": "string"
+                  },
+                  "endToEndId": {
+                    "description": "Identifier assigned by the initiating party to identify the transaction. This identification is passed on, unchanged, throughout the entire end-to-end chain. Limited to 35 characters in the set <code>a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N O P Q R S T U V W X Y Z 0 1 2 3 4 5 6 7 8 9 / - ? : ( ) . , ' + Space</code> to ensure it is not rejected by the financial institution.",
+                    "type": "string"
+                  },
+                  "purposeCode": {
+                    "description": "Purpose code, based on <a href='https://www.iso20022.org/'>ISO 20022</a>",
+                    "type": "string"
+                  },
+                  "mandateId": {
+                    "description": "Unique reference of the mandate which is signed between the remitter and the debtor",
+                    "type": "string"
+                  },
+                  "creditorId": {
+                    "description": "Identification of the creditor, e.g. a SEPA Creditor ID.",
+                    "type": "string"
+                  },
+                  "additionalInformation": {
+                    "description": "Additional transaction-related information provided from the financial institution to the customer",
+                    "type": "string"
+                  },
+                  "proprietaryBankTransactionCode": {
+                    "description": "Bank transaction code prorietary to the financial institution. Content will vary per financial institution",
+                    "type": "string"
+                  },
+                  "bankTransactionCode": {
+                    "description": "Bank transaction code, based on <a href='https://www.iso20022.org/catalogue-messages/additional-content-messages/external-code-sets'>ISO 20022</a>",
+                    "type": "string"
+                  },
+                  "cardReferenceType": {
+                    "description": "Type of card reference (can be <code>PAN</code> or <code>MASKEDPAN</code>)",
+                    "type": "string"
+                  },
+                  "cardReference": {
+                    "description": "Reference for card related to the transaction (if any). For example the last 4 digits of the card number.",
+                    "type": "string"
+                  },
+                  "fee": {
+                    "description": "A fee that was withheld from this transaction at the financial institution",
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "valueDate",
+                  "executionDate",
+                  "amount",
+                  "currency",
+                  "description",
+                  "remittanceInformationType"
+                ]
+              },
+              "example": {
+                "data": {
+                  "type": "financialInstitutionTransaction",
+                  "attributes": {
+                    "valueDate": "2020-05-22T00:00:00Z",
+                    "executionDate": "2020-05-25T00:00:00Z",
+                    "amount": 84.42,
+                    "currency": "EUR",
+                    "counterpartName": "Otro Bank",
+                    "counterpartReference": "BE9786154282554",
+                    "description": "Small Cotton Shoes",
+                    "remittanceInformation": "NEW SHOES",
+                    "remittanceInformationType": "unstructured",
+                    "endToEndId": "ref.243435343",
+                    "purposeCode": "CASH",
+                    "mandateId": "234",
+                    "creditorId": "123498765421",
+                    "additionalInformation": "Online payment on fake-tpp.com",
+                    "proprietaryBankTransactionCode": "12267",
+                    "bankTransactionCode": "PMNT-IRCT-ESCT",
+                    "cardReferenceType": "MASKEDPAN",
+                    "cardReference": "6666",
+                    "fee": 3.14
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/sandbox/financial-institutions/{financialInstitutionId}/financial-institution-accounts/{financialInstitutionAccountId}/financial-institution-transactions/{id}": {
+      "parameters": [
+        {
+          "name": "financialInstitutionId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "financialInstitutionAccountId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Financial Institution Transaction"
+        ],
+        "operationId": "getFinancialInstitutionTransaction",
+        "summary": "Get Financial Institution Transaction",
+        "responses": {
+          "200": {
+            "description": "financialInstitutionTransaction",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/financialInstitutionTransaction_single"
+                },
+                "example": "{\"data\":{\"attributes\":{\"description\":\"Big Cotton JACKET\",\"currency\":\"EUR\",\"mandateId\":null,\"amount\":-21.24,\"createdAt\":\"2025-04-22T13:30:32.145064Z\",\"remittanceInformation\":\"BIGGER NEW JACKET\",\"remittanceInformationType\":\"unstructured\",\"endToEndId\":null,\"updatedAt\":\"2025-04-22T13:30:53.902227Z\",\"fee\":null,\"additionalInformation\":null,\"bankTransactionCode\":null,\"cardReference\":null,\"cardReferenceType\":null,\"counterpartName\":null,\"counterpartReference\":\"BE58732784160579\",\"creditorId\":null,\"executionDate\":\"2025-04-22T14:30:32Z\",\"proprietaryBankTransactionCode\":\"12345\",\"purposeCode\":null,\"valueDate\":\"2025-04-21T13:30:32Z\"},\"id\":\"2468a217-d68d-4a57-8a94-5803ef5eb35e\",\"type\":\"financialInstitutionTransaction\"}}"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "Financial Institution Transaction"
+        ],
+        "operationId": "updateFinancialInstitutionTransaction",
+        "summary": "Update Financial Institution Transaction",
+        "responses": {
+          "200": {
+            "description": "financialInstitutionTransaction",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/financialInstitutionTransaction_single"
+                },
+                "example": "{\"data\":{\"attributes\":{\"description\":\"Small Cotton Shoes\",\"currency\":\"EUR\",\"mandateId\":\"234\",\"amount\":-85.0,\"createdAt\":\"2025-04-22T13:31:58.734937Z\",\"remittanceInformation\":\"NEW SHOES\",\"remittanceInformationType\":\"unstructured\",\"endToEndId\":\"ref.243435343\",\"updatedAt\":\"2025-04-22T13:31:58.922185Z\",\"fee\":null,\"additionalInformation\":\"Online payment on fake-tpp.com\",\"bankTransactionCode\":\"PMNT-IRCT-ESCT\",\"cardReference\":null,\"cardReferenceType\":null,\"counterpartName\":\"Otro Bank\",\"counterpartReference\":\"BE54732421915800\",\"creditorId\":\"123498765421\",\"executionDate\":\"2025-04-19T13:31:58Z\",\"proprietaryBankTransactionCode\":\"12267\",\"purposeCode\":\"CASH\",\"valueDate\":\"2025-04-19T13:31:58Z\"},\"id\":\"ac966e44-05ea-4259-82f7-01949e6341c7\",\"type\":\"financialInstitutionTransaction\"}}"
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "counterpartName": {
+                    "description": "Legal name of the counterpart. Can only be updated if it was previously not provided (blank).",
+                    "type": "string"
+                  },
+                  "description": {
+                    "description": "Description of the financial institution transaction",
+                    "type": "string"
+                  },
+                  "remittanceInformation": {
+                    "description": "Content of the remittance information (aka communication)",
+                    "type": "string"
+                  },
+                  "endToEndId": {
+                    "description": "Identifier assigned by the initiating party to identify the transaction. This identification is passed on, unchanged, throughout the entire end-to-end chain. Limited to 35 characters in the set <code>a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N O P Q R S T U V W X Y Z 0 1 2 3 4 5 6 7 8 9 / - ? : ( ) . , ' + Space</code> to ensure it is not rejected by the financial institution.",
+                    "type": "string"
+                  },
+                  "purposeCode": {
+                    "description": "Purpose code, based on <a href='https://www.iso20022.org/'>ISO 20022</a>",
+                    "type": "string"
+                  },
+                  "mandateId": {
+                    "description": "Unique reference of the mandate which is signed between the remitter and the debtor",
+                    "type": "string"
+                  },
+                  "creditorId": {
+                    "description": "Identification of the creditor, e.g. a SEPA Creditor ID.",
+                    "type": "string"
+                  },
+                  "additionalInformation": {
+                    "description": "Additional transaction-related information provided from the financial institution to the customer",
+                    "type": "string"
+                  },
+                  "proprietaryBankTransactionCode": {
+                    "description": "Bank transaction code prorietary to the financial institution. Content will vary per financial institution",
+                    "type": "string"
+                  },
+                  "bankTransactionCode": {
+                    "description": "Bank transaction code, based on <a href='https://www.iso20022.org/catalogue-messages/additional-content-messages/external-code-sets'>ISO 20022</a>",
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "data": {
+                  "type": "financialInstitutionTransaction",
+                  "attributes": {
+                    "counterpartName": "Otro Bank",
+                    "description": "Small Cotton Shoes",
+                    "remittanceInformation": "NEW SHOES",
+                    "endToEndId": "ref.243435343",
+                    "purposeCode": "CASH",
+                    "mandateId": "234",
+                    "creditorId": "123498765421",
+                    "additionalInformation": "Online payment on fake-tpp.com",
+                    "proprietaryBankTransactionCode": "12267",
+                    "bankTransactionCode": "PMNT-IRCT-ESCT"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/sandbox/financial-institutions/{financialInstitutionId}/financial-institution-accounts/{id}": {
+      "parameters": [
+        {
+          "name": "financialInstitutionId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Financial Institution Account"
+        ],
+        "operationId": "getFinancialInstitutionAccount",
+        "summary": "Get Financial Institution Account",
+        "responses": {
+          "200": {
+            "description": "financialInstitutionAccount",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/financialInstitutionAccount_single"
+                },
+                "example": "{\"data\":{\"attributes\":{\"description\":\"Natus magnam aliquid.\",\"reference\":\"FR634651777754ERBI0HJTW2U88\",\"product\":\"Current account\",\"currency\":\"EUR\",\"currentBalance\":-464.75,\"subtype\":\"checking\",\"availableBalance\":-464.75,\"referenceType\":\"IBAN\",\"holderName\":\"Spencer Nikolaus\",\"availableBalanceChangedAt\":\"2025-04-22T13:31:57.530551Z\",\"availableBalanceReferenceDate\":\"2025-04-22T14:30:32Z\",\"currentBalanceChangedAt\":\"2025-04-22T13:31:57.530540Z\",\"currentBalanceReferenceDate\":\"2025-04-22T14:30:32Z\"},\"id\":\"8e49fac4-7eb1-41d2-8c8c-30adc94c56fb\",\"type\":\"financialInstitutionAccount\"}}"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/synchronizations": {
+      "parameters": [],
+      "post": {
+        "tags": [
+          "Synchronization"
+        ],
+        "operationId": "createSynchronization",
+        "summary": "Create Synchronization",
+        "responses": {
+          "201": {
+            "description": "synchronization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/synchronization_single"
+                },
+                "example": "{\"data\":{\"attributes\":{\"status\":\"pending\",\"errors\":[],\"createdAt\":\"2025-04-22T13:31:59.969Z\",\"updatedAt\":\"2025-04-22T13:31:59.969Z\",\"subtype\":\"accountDetails\",\"resourceId\":\"5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b\",\"resourceType\":\"account\"},\"id\":\"68e0e4d4-499b-437a-a058-9bed2c6987b0\",\"type\":\"synchronization\"}}"
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "resourceType": {
+                    "description": "Type of the resource to be synchronized. Currently must be <code>account</code>",
+                    "type": "string"
+                  },
+                  "resourceId": {
+                    "description": "Identifier of the resource to be synchronized",
+                    "type": "string"
+                  },
+                  "subtype": {
+                    "description": "What is being synchronized. Account information such as balance is updated using <code>accountDetails</code>, while <code>accountTransactions</code> is used to synchronize the settled transactions, and <code>accountTransactionsWithUnsettled</code> is used to synchronize the pending and settled transactions together.",
+                    "type": "string"
+                  },
+                  "customerIpAddress": {
+                    "description": "This must contain the IP address of the customer",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "resourceType",
+                  "resourceId",
+                  "subtype",
+                  "customerIpAddress"
+                ]
+              },
+              "example": {
+                "data": {
+                  "type": "synchronization",
+                  "attributes": {
+                    "resourceType": "account",
+                    "resourceId": "5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b",
+                    "subtype": "accountDetails",
+                    "customerIpAddress": "123.123.123.123"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/synchronizations/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Synchronization"
+        ],
+        "operationId": "getSynchronization",
+        "summary": "Get Synchronization",
+        "responses": {
+          "200": {
+            "description": "synchronization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/synchronization_single"
+                },
+                "example": "{\"data\":{\"attributes\":{\"status\":\"success\",\"errors\":[],\"createdAt\":\"2025-04-22T13:32:42.907Z\",\"updatedAt\":\"2025-04-22T13:32:43.340Z\",\"subtype\":\"accountTransactionsWithUnsettled\",\"resourceId\":\"5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b\",\"resourceType\":\"account\"},\"id\":\"89cfd963-683a-4deb-bdc4-131655b53414\",\"type\":\"synchronization\",\"relationships\":{\"updatedTransactions\":{\"links\":{\"meta\":{\"type\":\"transaction\"},\"related\":\"https://api.acceptance.myponto.net/synchronizations/89cfd963-683a-4deb-bdc4-131655b53414/updated-transactions\"}}}}}"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/synchronizations/{synchronizationId}/updated-pending-transactions": {
+      "parameters": [
+        {
+          "name": "synchronizationId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Pending Transaction"
+        ],
+        "operationId": "listUpdatedPendingTransactionsForSynchronization",
+        "summary": "List Updated Pending Transactions for Synchronization",
+        "responses": {
+          "200": {
+            "description": "pendingTransaction",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pendingTransaction_collection"
+                },
+                "example": "{\"data\":[{\"attributes\":{\"description\":\"Big Cotton JACKET\",\"currency\":\"EUR\",\"digest\":\"2cd30ec068a74f7c81d56567f305398974c4341123fe4b3654246c3d81f91951\",\"mandateId\":\"234\",\"amount\":-30.11,\"createdAt\":\"2025-04-22T13:34:13.203Z\",\"remittanceInformation\":\"BIGGER NEW JACKET\",\"remittanceInformationType\":\"unstructured\",\"endToEndId\":\"d19f8250495f47b785989a252185f321\",\"updatedAt\":\"2025-04-22T13:34:35.005Z\",\"fee\":null,\"additionalInformation\":\"Online payment on bestmarket.com\",\"bankTransactionCode\":\"PMNT-IRCT-ESCT\",\"cardReference\":null,\"cardReferenceType\":null,\"counterpartName\":null,\"counterpartReference\":\"BE51732755029762\",\"creditorId\":\"123498765421\",\"executionDate\":\"2025-04-22T14:33:52.000Z\",\"proprietaryBankTransactionCode\":\"12345\",\"purposeCode\":\"CASH\",\"valueDate\":\"2025-04-21T13:33:52.000Z\",\"internalReference\":\"95a395c8-6095-4cb8-86c9-ebb811c44129\"},\"id\":\"30cef591-591a-4510-9fc6-e3e0a0d8d47a\",\"type\":\"transaction\",\"relationships\":{\"account\":{\"data\":{\"id\":\"5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b\",\"type\":\"account\"},\"links\":{\"related\":\"https://api.acceptance.ibanity.net/ponto-connect/accounts/5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b\"}}}}],\"links\":{\"first\":\"https://api.acceptance.ibanity.net/ponto-connect/synchronizations/a3ced71e-62e6-43f1-aec9-2b49ddb6931d/updated-pending-transactions?page[limit]=1\",\"next\":\"https://api.acceptance.ibanity.net/ponto-connect/synchronizations/a3ced71e-62e6-43f1-aec9-2b49ddb6931d/updated-pending-transactions?page[after]=30cef591-591a-4510-9fc6-e3e0a0d8d47a&page[limit]=1\"},\"meta\":{\"paging\":{\"after\":\"30cef591-591a-4510-9fc6-e3e0a0d8d47a\",\"limit\":1,\"before\":null}}}"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page[limit]",
+            "schema": {
+              "type": "number"
+            },
+            "description": "Maximum number (1-100) of resources that might be returned. It is possible that the response contains fewer elements. Defaults to <code>10</code>",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "page[before]",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Cursor for pagination. Indicates that the API should return the pending transaction resources which are immediately before this one in the list (the previous page)",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "page[after]",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Cursor for pagination. Indicates that the API should return the pending transaction resources which are immediately after this one in the list (the next page)",
+            "required": false
+          }
+        ],
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/synchronizations/{synchronizationId}/updated-transactions": {
+      "parameters": [
+        {
+          "name": "synchronizationId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Transaction"
+        ],
+        "operationId": "listUpdatedTransactionsForSynchronization",
+        "summary": "List Updated Transactions for Synchronization",
+        "responses": {
+          "200": {
+            "description": "transaction",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/transaction_collection"
+                },
+                "example": "{\"data\":[{\"attributes\":{\"description\":\"Big Cotton JACKET\",\"currency\":\"EUR\",\"digest\":\"02ee69e53e0769f24d5fcb777980698031a0a0ed86509df017f92d7e2f8e88cb\",\"mandateId\":\"234\",\"amount\":-85.0,\"createdAt\":\"2025-04-22T13:33:06.212Z\",\"remittanceInformation\":\"BIGGER NEW JACKET\",\"remittanceInformationType\":\"unstructured\",\"endToEndId\":\"8db904df293945b49981cb6f3ca084b5\",\"updatedAt\":\"2025-04-22T13:33:28.043Z\",\"fee\":null,\"additionalInformation\":\"Online payment on bestmarket.com\",\"bankTransactionCode\":\"PMNT-IRCT-ESCT\",\"cardReference\":null,\"cardReferenceType\":null,\"counterpartName\":null,\"counterpartReference\":\"BE91732514412976\",\"creditorId\":\"123498765421\",\"executionDate\":\"2025-04-19T13:32:45.000Z\",\"proprietaryBankTransactionCode\":\"12345\",\"purposeCode\":\"CASH\",\"valueDate\":\"2025-04-19T13:32:45.000Z\",\"internalReference\":\"f4fbe61b-9836-45c4-bc92-055b07d5ce43\"},\"id\":\"36ebdb8b-6166-465d-a250-028e0cb94efa\",\"type\":\"transaction\",\"relationships\":{\"account\":{\"data\":{\"id\":\"5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b\",\"type\":\"account\"},\"links\":{\"related\":\"https://api.acceptance.ibanity.net/ponto-connect/accounts/5a8820b5-87c5-4d8d-b0f1-32e710b0bd9b\"}}}}],\"links\":{\"first\":\"https://api.acceptance.ibanity.net/ponto-connect/synchronizations/43a16d81-53a1-4f26-93e9-3b0e8a4007d0/updated-transactions?page[limit]=1\",\"next\":\"https://api.acceptance.ibanity.net/ponto-connect/synchronizations/43a16d81-53a1-4f26-93e9-3b0e8a4007d0/updated-transactions?page[after]=36ebdb8b-6166-465d-a250-028e0cb94efa&page[limit]=1\"},\"meta\":{\"paging\":{\"after\":\"36ebdb8b-6166-465d-a250-028e0cb94efa\",\"limit\":1,\"before\":null}}}"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page[limit]",
+            "schema": {
+              "type": "number"
+            },
+            "description": "Maximum number (1-100) of resources that might be returned. It is possible that the response contains fewer elements. Defaults to <code>10</code>",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "page[before]",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Cursor for pagination. Indicates that the API should return the transaction resources which are immediately before this one in the list (the previous page)",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "page[after]",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Cursor for pagination. Indicates that the API should return the transaction resources which are immediately after this one in the list (the next page)",
+            "required": false
+          }
+        ],
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/userinfo": {
+      "parameters": [],
+      "get": {
+        "tags": [
+          "User Info"
+        ],
+        "operationId": "getUserInfo",
+        "summary": "Get User Info",
+        "responses": {
+          "200": {
+            "description": "userInfo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/userInfo_single"
+                },
+                "example": "{\"name\":\"Bytecard\",\"sub\":\"3953d4ab-7ec4-4c0b-8b91-4be8626c0946\",\"paymentRequestsActivated\":true,\"paymentsActivated\":true,\"paymentsActivationRequested\":true,\"paymentRequestsActivationRequested\":true,\"onboardingComplete\":true}"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "paymentActivationRequest": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the paymentActivationRequest"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "redirect": {
+                "description": "URI to redirect to from your customer frontend to conduct the authorization flow",
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "paymentActivationRequest_single": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/paymentActivationRequest"
+          }
+        }
+      },
+      "paymentRequestActivationRequest": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the paymentRequestActivationRequest"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "redirect": {
+                "description": "URI to redirect to from your customer frontend to conduct the authorization flow",
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "paymentRequestActivationRequest_single": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/paymentRequestActivationRequest"
+          }
+        }
+      },
+      "reauthorizationRequest": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the reauthorizationRequest"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      },
+      "reauthorizationRequest_single": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/reauthorizationRequest"
+          }
+        }
+      },
+      "userInfo": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the userInfo"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "description": "Name of the organization",
+                "type": "string"
+              },
+              "sub": {
+                "description": "ID of the organization corresponding to the provided access token",
+                "type": "string",
+                "format": "uuid"
+              },
+              "paymentRequestsActivated": {
+                "description": "Indicates whether the organization can currently create live payment requests from partner software. Must be <code>true</code> to use the payment request flow.",
+                "type": "boolean"
+              },
+              "paymentsActivated": {
+                "description": "Indicates whether the organization can currently sign live payments from Ponto. Must be <code>true</code> to use the (bulk) payment redirect flow.",
+                "type": "boolean"
+              },
+              "paymentsActivationRequested": {
+                "description": "Indicates whether the organization has requested to be able to sign payments from Ponto. If it is <code>false</code> (or you are in the sandbox), you may use the <a href='https://documentation.isabel.eu//api#request-payment-activation'>payment activation request</a> redirect flow.",
+                "type": "boolean"
+              },
+              "paymentRequestsActivationRequested": {
+                "description": "Indicates whether the organization has requested to be able to create payment requests from partner software. If it is <code>false</code> (or you are in the sandbox), you may use the <a href='https://documentation.isabel.eu//api#request-payment-request-activation'>payment request activation</a> redirect flow.",
+                "type": "boolean"
+              },
+              "onboardingComplete": {
+                "description": "Indicates whether the organization has completed the onboarding process in the Ponto dashboard.",
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "userInfo_single": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/userInfo"
+          }
+        }
+      },
+      "usage": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the usage"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "accountCount": {
+                "description": "Number of accounts linked to the integration. The total is prorated, so may be a decimal number if accounts have been linked or unlinked during the month.",
+                "type": "number"
+              },
+              "totalAccounts": {
+                "description": "Number of accounts used by the integration",
+                "type": "number"
+              },
+              "bulkPaymentBundleCount": {
+                "description": "<strong>[Deprecated - use <code>bulkPaymentCount</code> instead]</strong>Number of initiated bulk payment bundles created by the integration",
+                "type": "number"
+              },
+              "bulkPaymentCount": {
+                "description": "Number of initiated bulk payment created by the integration",
+                "type": "number"
+              },
+              "paymentAccountCount": {
+                "description": "<strong>[Deprecated]</strong>Number of accounts which initiated a payment created by the integration",
+                "type": "number"
+              },
+              "paymentCount": {
+                "description": "Number of initiated payments created by the integration",
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "usage_single": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/usage"
+          }
+        }
+      },
+      "onboardingDetails": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the onboardingDetails"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "addressCity": {
+                "description": "City of the onboarding user's organization",
+                "type": "string"
+              },
+              "addressCountry": {
+                "description": "Country of the onboarding user's organization",
+                "type": "string"
+              },
+              "addressPostalCode": {
+                "description": "Postal code of the onboarding user's organization",
+                "type": "string"
+              },
+              "addressStreetAddress": {
+                "description": "Street address of the onboarding user's organization",
+                "type": "string"
+              },
+              "enterpriseNumber": {
+                "description": "Enterprise number corresponding to the onboarding user's organization",
+                "type": "string"
+              },
+              "organizationType": {
+                "description": "Type of the onboarding user's organization. Can be <code>business</code> or <code>personal</code>",
+                "type": "string"
+              },
+              "vatNumber": {
+                "description": "VAT number corresponding to the onboarding user's organization",
+                "type": "string"
+              },
+              "phoneNumber": {
+                "description": "Phone number of the onboarding user",
+                "type": "string"
+              },
+              "email": {
+                "description": "Email belonging to the onboarding user",
+                "type": "string"
+              },
+              "firstName": {
+                "description": "First name of the onboarding user",
+                "type": "string"
+              },
+              "lastName": {
+                "description": "Last name of the onboarding user",
+                "type": "string"
+              },
+              "partnerReference": {
+                "description": "Unique identifier that can be used to identify records on the partner side.",
+                "type": "string"
+              },
+              "automaticSubmissionOnCompletedForms": {
+                "description": "Indicates if the form should be automatically submitted when all fields are completed. Defaults to <code>false</code>.",
+                "type": "boolean"
+              },
+              "initialFinancialInstitutionId": {
+                "description": "Unique identifier of the financial institution that should be preselected during the Ponto onboarding process",
+                "type": "string",
+                "format": "uuid"
+              },
+              "organizationName": {
+                "description": "Name of the onboarding user's organization",
+                "type": "string"
+              },
+              "preferredOtpMethod": {
+                "description": "Preferred OTP method for the user. If <code>sms</code> provided, the phone number will be validated. Defaults to <code>email</code>",
+                "type": "object"
+              },
+              "requestedOrganisationId": {
+                "description": "Unique identifier of the organization that should be preselected during the Ponto onboarding process",
+                "type": "string",
+                "format": "uuid"
+              },
+              "skipFinancialInstitutionSelection": {
+                "description": "Indicates if the financial institution selection step should be skipped. Defaults to <code>false</code>. If set to <code>true</code>, the user will skip the financial institution selection page.",
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "onboardingDetails_single": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/onboardingDetails"
+          }
+        }
+      },
+      "financialInstitutionAccount": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the financialInstitutionAccount"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "description": "Description of the financial institution account",
+                "type": "string"
+              },
+              "reference": {
+                "description": "Financial institution's internal reference for this financial institution account",
+                "type": "string"
+              },
+              "product": {
+                "description": "Name of the account product",
+                "type": "string"
+              },
+              "currency": {
+                "description": "Currency of the financial institution account, in <a href='https://en.wikipedia.org/wiki/ISO_4217'>ISO4217</a> format",
+                "type": "string"
+              },
+              "currentBalance": {
+                "description": "Total funds currently in the financial institution account",
+                "type": "number"
+              },
+              "subtype": {
+                "description": "Type of financial institution account. Can be <code>checking</code>, <code>savings</code>, <code>securities</code>, <code>card</code> or <code>psp</code>",
+                "type": "string"
+              },
+              "availableBalance": {
+                "description": "Amount of financial institution account funds that can be accessed immediately",
+                "type": "number"
+              },
+              "referenceType": {
+                "description": "Type of financial institution reference (can be <code>IBAN</code>, <code>BBAN</code>, <code>email</code>, <code>PAN</code>, <code>MASKEDPAN</code> or <code>MSISDN</code>)",
+                "type": "string"
+              },
+              "holderName": {
+                "description": "Name of the account holder",
+                "type": "string"
+              },
+              "availableBalanceChangedAt": {
+                "description": "When the available balance was changed for the last time. Formatted according to <a href='https://en.wikipedia.org/wiki/ISO_8601'>ISO8601</a> spec",
+                "type": "string",
+                "format": "date-time"
+              },
+              "availableBalanceReferenceDate": {
+                "description": "Reference date of the available balance. Formatted according to <a href='https://en.wikipedia.org/wiki/ISO_8601'>ISO8601</a> spec",
+                "type": "string",
+                "format": "date-time"
+              },
+              "currentBalanceChangedAt": {
+                "description": "When the current balance was changed for the last time. Formatted according to <a href='https://en.wikipedia.org/wiki/ISO_8601'>ISO8601</a> spec",
+                "type": "string",
+                "format": "date-time"
+              },
+              "currentBalanceReferenceDate": {
+                "description": "Reference date of the current balance. Formatted according to <a href='https://en.wikipedia.org/wiki/ISO_8601'>ISO8601</a> spec",
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      },
+      "financialInstitutionAccount_collection": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/financialInstitutionAccount"
+            }
+          }
+        }
+      },
+      "financialInstitutionAccount_single": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/financialInstitutionAccount"
+          }
+        }
+      },
+      "financialInstitutionTransaction": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the financialInstitutionTransaction"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "description": "Description of the financial institution transaction",
+                "type": "string"
+              },
+              "currency": {
+                "description": "Currency of the financial institution transaction, in <a href='https://en.wikipedia.org/wiki/ISO_4217'>ISO4217</a> format",
+                "type": "string"
+              },
+              "mandateId": {
+                "description": "Unique reference of the mandate which is signed between the remitter and the debtor",
+                "type": "string"
+              },
+              "amount": {
+                "description": "Amount of the financial institution transaction. Can be positive or negative",
+                "type": "number"
+              },
+              "createdAt": {
+                "description": "When this financial institution transaction was created. Formatted according to <a href='https://en.wikipedia.org/wiki/ISO_8601'>ISO8601</a> spec",
+                "type": "string",
+                "format": "date-time"
+              },
+              "remittanceInformation": {
+                "description": "Content of the remittance information (aka communication)",
+                "type": "string"
+              },
+              "remittanceInformationType": {
+                "description": "Type of remittance information, can be <code>structured</code> or <code>unstructured</code>",
+                "type": "string"
+              },
+              "endToEndId": {
+                "description": "Identifier assigned by the initiating party to identify the transaction. This identification is passed on, unchanged, throughout the entire end-to-end chain. Limited to 35 characters in the set <code>a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N O P Q R S T U V W X Y Z 0 1 2 3 4 5 6 7 8 9 / - ? : ( ) . , ' + Space</code> to ensure it is not rejected by the financial institution.",
+                "type": "string"
+              },
+              "updatedAt": {
+                "description": "When this financial institution transaction was last synchronized successfully. Formatted according to <a href='https://en.wikipedia.org/wiki/ISO_8601'>ISO8601</a> spec",
+                "type": "string",
+                "format": "date-time"
+              },
+              "fee": {
+                "description": "A fee that was withheld from this transaction at the financial institution",
+                "type": "number"
+              },
+              "additionalInformation": {
+                "description": "Additional transaction-related information provided from the financial institution to the customer",
+                "type": "string"
+              },
+              "bankTransactionCode": {
+                "description": "Bank transaction code, based on <a href='https://www.iso20022.org/catalogue-messages/additional-content-messages/external-code-sets'>ISO 20022</a>",
+                "type": "string"
+              },
+              "cardReference": {
+                "description": "Reference for card related to the transaction (if any). For example the last 4 digits of the card number.",
+                "type": "string"
+              },
+              "cardReferenceType": {
+                "description": "Type of card reference (can be <code>PAN</code> or <code>MASKEDPAN</code>)",
+                "type": "string"
+              },
+              "counterpartName": {
+                "description": "Legal name of the counterpart. Can only be updated if it was previously not provided (blank).",
+                "type": "string"
+              },
+              "counterpartReference": {
+                "description": "Number representing the counterpart's account",
+                "type": "string"
+              },
+              "creditorId": {
+                "description": "Identification of the creditor, e.g. a SEPA Creditor ID.",
+                "type": "string"
+              },
+              "executionDate": {
+                "description": "Date representing the moment when the financial institution recorded the financial institution transaction.",
+                "type": "string",
+                "format": "date-time"
+              },
+              "proprietaryBankTransactionCode": {
+                "description": "Bank transaction code prorietary to the financial institution. Content will vary per financial institution",
+                "type": "string"
+              },
+              "purposeCode": {
+                "description": "Purpose code, based on <a href='https://www.iso20022.org/'>ISO 20022</a>",
+                "type": "string"
+              },
+              "valueDate": {
+                "description": "Date representing the moment the financial institution transaction is considered effective",
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      },
+      "financialInstitutionTransaction_collection": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/financialInstitutionTransaction"
+            }
+          }
+        }
+      },
+      "financialInstitutionTransaction_single": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/financialInstitutionTransaction"
+          }
+        }
+      },
+      "financialInstitution": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the financialInstitution"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "description": "Name of the financial institution",
+                "type": "string"
+              },
+              "status": {
+                "description": "Availability of the connection (experimental, beta, stable)",
+                "type": "string"
+              },
+              "deprecated": {
+                "description": "Indicates if the financial institution has been deprecated. Very rarely we may need to deprecate a <a href='https://documentation.isabel.eu//api#financial-institution'>financial institution</a> and ask your users to authorize their accounts again on its replacement. You will be able to access both accounts (if authorized) but you will not be able to synchronize the deprecated account once its authorization has expired.",
+                "type": "boolean"
+              },
+              "country": {
+                "description": "Country of the financial institution, in <a href='https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2'>ISO 3166-1 alpha-2</a> format. Is <code>null</code> in the case of an international financial institution.",
+                "type": "string"
+              },
+              "logoUrl": {
+                "description": "Location of the logo image for the financial institution",
+                "type": "string"
+              },
+              "bulkPaymentsEnabled": {
+                "description": "Indicates whether the financial institution allows bulk payment initiation requests",
+                "type": "boolean"
+              },
+              "paymentsEnabled": {
+                "description": "Indicates whether the financial institution allows <a href='https://documentation.isabel.eu//api#payment-initiation-request'>payment initiation requests</a>",
+                "type": "boolean"
+              },
+              "pendingTransactionsAvailable": {
+                "description": "Indicates whether the financial institution is offering pending transactions",
+                "type": "boolean"
+              },
+              "bic": {
+                "description": "Identifier for the financial institution, in <a href='https://en.wikipedia.org/wiki/ISO_9362'>ISO9362</a> format.",
+                "type": "string"
+              },
+              "bulkPaymentsProductTypes": {
+                "description": "Identifies which values are accepted for the bulk payment initiation request <code>productType</code>",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "futureDatedPaymentsAllowed": {
+                "description": "Indicates whether a <code>requestedExecutionDate</code> is supported for <a href='https://documentation.isabel.eu//api#payment'>payments</a> from accounts belonging to this financial institution",
+                "type": "boolean"
+              },
+              "maintenanceFrom": {
+                "description": "Indicates the start date of the maintenance.",
+                "type": "object"
+              },
+              "maintenanceTo": {
+                "description": "Indicates the end date of the maintenance.",
+                "type": "object"
+              },
+              "maintenanceType": {
+                "description": "Indicates if there is an ongoing or scheduled maintenance. If present, the possible values are:<ul><li><code>internal</code>, meaning we are working on the connection and no data access is possible</li><li><code>financialInstitution</code>, indicating the financial institution cannot be reached, but existing data is available in read-only mode</li></ul>",
+                "type": "object"
+              },
+              "paymentsProductTypes": {
+                "description": "Identifies which values are accepted for the <a href='https://documentation.isabel.eu//api#payment-initiation-request'>payment initiation request</a> <code>productType</code>",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "periodicPaymentsEnabled": {
+                "description": "Indicates whether the financial institution allows periodic payment initiation requests",
+                "type": "boolean"
+              },
+              "periodicPaymentsProductTypes": {
+                "description": "Identifies which values are accepted for the periodic payment initiation request <code>productType</code>",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "primaryColor": {
+                "description": "Hexadecimal color code related to the primary branding color of the financial institution",
+                "type": "string"
+              },
+              "secondaryColor": {
+                "description": "Hexadecimal color code related to the secondary branding color of the financial institution",
+                "type": "string"
+              },
+              "sharedBrandName": {
+                "description": "Customer-friendly name of the financial institution's shared brand, if it is a member of one",
+                "type": "object"
+              },
+              "sharedBrandReference": {
+                "description": "Attribute used to group multiple individual financial institutions in the same country",
+                "type": "object"
+              },
+              "timeZone": {
+                "description": "Indicates in which time zone the financial institution is located. Eg: <code>Europe/Paris</code>. This field may be empty (null) if the financial institution is located in multiple countries with different time zones",
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "financialInstitution_collection": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/financialInstitution"
+            }
+          }
+        }
+      },
+      "financialInstitution_single": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/financialInstitution"
+          }
+        }
+      },
+      "synchronization": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the synchronization"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "description": "Current status of the synchronization, which changes from <code>pending</code> to <code>running</code> to <code>success</code> or <code>error</code>",
+                "type": "string"
+              },
+              "errors": {
+                "description": "Details of any errors that have occurred during synchronization, due to invalid authorization or technical failure. <a href='https://documentation.isabel.eu//api#sync'>See possible errors</a>",
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "createdAt": {
+                "description": "When this synchronization was created. Formatted according to <a href='https://en.wikipedia.org/wiki/ISO_8601'>ISO8601</a> spec",
+                "type": "string",
+                "format": "date-time"
+              },
+              "updatedAt": {
+                "description": "When this synchronization was last synchronized successfully. Formatted according to <a href='https://en.wikipedia.org/wiki/ISO_8601'>ISO8601</a> spec",
+                "type": "string",
+                "format": "date-time"
+              },
+              "subtype": {
+                "description": "What is being synchronized. Account information such as balance is updated using <code>accountDetails</code>, while <code>accountTransactions</code> is used to synchronize the settled transactions, and <code>accountTransactionsWithUnsettled</code> is used to synchronize the pending and settled transactions together.",
+                "type": "string"
+              },
+              "resourceId": {
+                "description": "Identifier of the resource to be synchronized",
+                "type": "string",
+                "format": "uuid"
+              },
+              "resourceType": {
+                "description": "Type of the resource to be synchronized. Currently must be <code>account</code>",
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "synchronization_single": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/synchronization"
+          }
+        }
+      },
+      "transaction": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the transaction"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "description": "Description of the transaction",
+                "type": "string"
+              },
+              "currency": {
+                "description": "Currency of the transaction, in <a href='https://en.wikipedia.org/wiki/ISO_4217'>ISO4217</a> format",
+                "type": "string"
+              },
+              "digest": {
+                "description": "A Base64-encoded SHA-256 digest of the transaction payload from the financial institution. This may NOT be unique if the exact same transaction happens on the same day, on the same account.",
+                "type": "string"
+              },
+              "mandateId": {
+                "description": "Unique reference of the mandate which is signed between the remitter and the debtor",
+                "type": "string"
+              },
+              "amount": {
+                "description": "Amount of the transaction. Can be positive or negative",
+                "type": "number"
+              },
+              "createdAt": {
+                "description": "When this transaction was created. Formatted according to <a href='https://en.wikipedia.org/wiki/ISO_8601'>ISO8601</a> spec",
+                "type": "string",
+                "format": "date-time"
+              },
+              "remittanceInformation": {
+                "description": "Content of the remittance information (aka communication)",
+                "type": "string"
+              },
+              "remittanceInformationType": {
+                "description": "Type of remittance information, can be <code>structured</code> or <code>unstructured</code>",
+                "type": "string"
+              },
+              "endToEndId": {
+                "description": "Identifier assigned by the initiating party to identify the transaction. This identification is passed on, unchanged, throughout the entire end-to-end chain. Limited to 35 characters in the set <code>a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N O P Q R S T U V W X Y Z 0 1 2 3 4 5 6 7 8 9 / - ? : ( ) . , ' + Space</code> to ensure it is not rejected by the financial institution.",
+                "type": "string"
+              },
+              "updatedAt": {
+                "description": "When this transaction was last synchronized successfully. Formatted according to <a href='https://en.wikipedia.org/wiki/ISO_8601'>ISO8601</a> spec",
+                "type": "string",
+                "format": "date-time"
+              },
+              "fee": {
+                "description": "A fee that was withheld from this transaction at the financial institution",
+                "type": "number"
+              },
+              "additionalInformation": {
+                "description": "Additional transaction-related information provided from the financial institution to the customer",
+                "type": "string"
+              },
+              "bankTransactionCode": {
+                "description": "Bank transaction code, based on <a href='https://www.iso20022.org/catalogue-messages/additional-content-messages/external-code-sets'>ISO 20022</a>",
+                "type": "string"
+              },
+              "cardReference": {
+                "description": "Reference for card related to the transaction (if any). For example the last 4 digits of the card number.",
+                "type": "string"
+              },
+              "cardReferenceType": {
+                "description": "Type of card reference (can be <code>PAN</code> or <code>MASKEDPAN</code>)",
+                "type": "string"
+              },
+              "counterpartName": {
+                "description": "Legal name of the counterpart",
+                "type": "object"
+              },
+              "counterpartReference": {
+                "description": "Number representing the counterpart's account",
+                "type": "string"
+              },
+              "creditorId": {
+                "description": "Identification of the creditor, e.g. a SEPA Creditor ID.",
+                "type": "string"
+              },
+              "executionDate": {
+                "description": "Date representing the moment when the financial institution recorded the {resource}.",
+                "type": "string",
+                "format": "date-time"
+              },
+              "proprietaryBankTransactionCode": {
+                "description": "Bank transaction code prorietary to the financial institution. Content will vary per financial institution",
+                "type": "string"
+              },
+              "purposeCode": {
+                "description": "Purpose code, based on <a href='https://www.iso20022.org/'>ISO 20022</a>",
+                "type": "string"
+              },
+              "valueDate": {
+                "description": "Date representing the moment the transaction is considered effective",
+                "type": "string",
+                "format": "date-time"
+              },
+              "internalReference": {
+                "description": "Internal resource reference given by the financial institution",
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "transaction_collection": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/transaction"
+            }
+          }
+        }
+      },
+      "transaction_single": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/transaction"
+          }
+        }
+      },
+      "pendingTransaction": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the pendingTransaction"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "description": "Description of the pending transaction",
+                "type": "string"
+              },
+              "currency": {
+                "description": "Currency of the pending transaction, in <a href='https://en.wikipedia.org/wiki/ISO_4217'>ISO4217</a> format",
+                "type": "string"
+              },
+              "digest": {
+                "description": "A Base64-encoded SHA-256 digest of the transaction payload from the financial institution. This may NOT be unique if the exact same transaction happens on the same day, on the same account.",
+                "type": "string"
+              },
+              "mandateId": {
+                "description": "Unique reference of the mandate which is signed between the remitter and the debtor",
+                "type": "string"
+              },
+              "amount": {
+                "description": "Amount of the pending transaction. Can be positive or negative",
+                "type": "number"
+              },
+              "createdAt": {
+                "description": "When this pending transaction was created. Formatted according to <a href='https://en.wikipedia.org/wiki/ISO_8601'>ISO8601</a> spec",
+                "type": "string",
+                "format": "date-time"
+              },
+              "remittanceInformation": {
+                "description": "Content of the remittance information (aka communication)",
+                "type": "string"
+              },
+              "remittanceInformationType": {
+                "description": "Type of remittance information, can be <code>structured</code> or <code>unstructured</code>",
+                "type": "string"
+              },
+              "endToEndId": {
+                "description": "Identifier assigned by the initiating party to identify the transaction. This identification is passed on, unchanged, throughout the entire end-to-end chain. Limited to 35 characters in the set <code>a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N O P Q R S T U V W X Y Z 0 1 2 3 4 5 6 7 8 9 / - ? : ( ) . , ' + Space</code> to ensure it is not rejected by the financial institution.",
+                "type": "string"
+              },
+              "updatedAt": {
+                "description": "When this pending transaction was last synchronized successfully. Formatted according to <a href='https://en.wikipedia.org/wiki/ISO_8601'>ISO8601</a> spec",
+                "type": "string",
+                "format": "date-time"
+              },
+              "fee": {
+                "description": "A fee that was withheld from this transaction at the financial institution",
+                "type": "number"
+              },
+              "additionalInformation": {
+                "description": "Additional transaction-related information provided from the financial institution to the customer",
+                "type": "string"
+              },
+              "bankTransactionCode": {
+                "description": "Bank transaction code, based on <a href='https://www.iso20022.org/catalogue-messages/additional-content-messages/external-code-sets'>ISO 20022</a>",
+                "type": "string"
+              },
+              "cardReference": {
+                "description": "Reference for card related to the transaction (if any). For example the last 4 digits of the card number.",
+                "type": "string"
+              },
+              "cardReferenceType": {
+                "description": "Type of card reference (can be <code>PAN</code> or <code>MASKEDPAN</code>)",
+                "type": "string"
+              },
+              "counterpartName": {
+                "description": "Legal name of the counterpart",
+                "type": "object"
+              },
+              "counterpartReference": {
+                "description": "Number representing the counterpart's account",
+                "type": "string"
+              },
+              "creditorId": {
+                "description": "Identification of the creditor, e.g. a SEPA Creditor ID.",
+                "type": "string"
+              },
+              "executionDate": {
+                "description": "Date representing the moment when the financial institution recorded the {resource}. This field may be 'null'.",
+                "type": "string",
+                "format": "date-time"
+              },
+              "proprietaryBankTransactionCode": {
+                "description": "Bank transaction code prorietary to the financial institution. Content will vary per financial institution",
+                "type": "string"
+              },
+              "purposeCode": {
+                "description": "Purpose code, based on <a href='https://www.iso20022.org/'>ISO 20022</a>",
+                "type": "string"
+              },
+              "valueDate": {
+                "description": "Date representing the moment the pending transaction is considered effective",
+                "type": "string",
+                "format": "date-time"
+              },
+              "internalReference": {
+                "description": "Internal resource reference given by the financial institution",
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "pendingTransaction_collection": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/pendingTransaction"
+            }
+          }
+        }
+      },
+      "pendingTransaction_single": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/pendingTransaction"
+          }
+        }
+      },
+      "payment": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the payment"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "description": "Current status of the payment. <a href='/ponto-connect/products#payment-initiation-workflow'>See possible statuses</a>.",
+                "type": "string"
+              },
+              "currency": {
+                "description": "Currency of the payment, in <a href='https://en.wikipedia.org/wiki/ISO_4217'>ISO4217</a> format",
+                "type": "string"
+              },
+              "amount": {
+                "description": "Amount of the payment.",
+                "type": "number"
+              },
+              "creditorAccountReference": {
+                "description": "Financial institution's internal reference for the payee's account",
+                "type": "string"
+              },
+              "creditorAccountReferenceType": {
+                "description": "Type of payee's account reference, currently must be <code>IBAN</code>",
+                "type": "string"
+              },
+              "creditorAgent": {
+                "description": "Reference to the financial institution",
+                "type": "string"
+              },
+              "creditorAgentType": {
+                "description": "Type of financial institution reference, currently must be <code>BIC</code>",
+                "type": "string"
+              },
+              "creditorName": {
+                "description": "Name of the payee. Limited to 60 characters in the set <code>a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N O P Q R S T U V W X Y Z 0 1 2 3 4 5 6 7 8 9 / - ? : ( ) . , ' + Space</code> to ensure it is not rejected by the financial institution.",
+                "type": "string"
+              },
+              "remittanceInformation": {
+                "description": "Content of the remittance information (aka communication). Limited to 140 characters in the set <code>a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N O P Q R S T U V W X Y Z 0 1 2 3 4 5 6 7 8 9 / - ? : ( ) . , ' + Space</code> to ensure it is not rejected by the financial institution.",
+                "type": "string"
+              },
+              "remittanceInformationType": {
+                "description": "Type of remittance information, can be <code>structured</code> or <code>unstructured</code>",
+                "type": "string"
+              },
+              "requestedExecutionDate": {
+                "description": "A date in the future when the payment is requested to be executed. The availability of this feature depends on each financial institution. See <a href='https://documentation.isabel.eu//api#financial-institution-attributes'>financial institution attributes</a>. Note that it is not possible to simulate the delayed execution of a payment with the sandbox.",
+                "type": "string",
+                "format": "date"
+              },
+              "endToEndId": {
+                "description": "Identifier assigned by the initiating party to identify the transaction. This identification is passed on, unchanged, throughout the entire end-to-end chain. Limited to 35 characters in the set <code>a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N O P Q R S T U V W X Y Z 0 1 2 3 4 5 6 7 8 9 / - ? : ( ) . , ' + Space</code> to ensure it is not rejected by the financial institution.",
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "payment_single": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/payment"
+          }
+        }
+      },
+      "bulkPayment": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the bulkPayment"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "description": "Current status of the bulk payment. <a href='/ponto-connect/products#payment-initiation-workflow'>See possible statuses</a>.",
+                "type": "string"
+              },
+              "reference": {
+                "description": "Your identifier for the bulk payment, displayed to the user in the Ponto dashboard",
+                "type": "string"
+              },
+              "requestedExecutionDate": {
+                "description": "A date in the future when the payment is requested to be executed. The availability of this feature depends on each financial institution. See <a href='https://documentation.isabel.eu//api#financial-institution-attributes'>financial institution attributes</a>. Note that it is not possible to simulate the delayed execution of a payment with the sandbox.",
+                "type": "string",
+                "format": "date"
+              },
+              "batchBookingPreferred": {
+                "description": "<p>Indicates whether the bulk payment transactions should be grouped into one booking entry by the financial institution instead of individual transactions.</p><p>This is a preference that may or may not be taken into account by the financial institution based on availability and the customer's bulk payment contract.</p><p>Defaults to <code>false</code></p>",
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "bulkPayment_single": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/bulkPayment"
+          }
+        }
+      },
+      "paymentRequest": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the paymentRequest"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "currency": {
+                "description": "Currency of the payment request, in <a href='https://en.wikipedia.org/wiki/ISO_4217'>ISO4217</a> format",
+                "type": "string"
+              },
+              "amount": {
+                "description": "Amount of funds being requested",
+                "type": "number"
+              },
+              "creditorAccountReference": {
+                "description": "Financial institution's internal reference for the payee's account",
+                "type": "string"
+              },
+              "creditorAccountReferenceType": {
+                "description": "Type of payee's account reference. Currently must be <code>IBAN</code>",
+                "type": "string"
+              },
+              "debtorAccountReference": {
+                "description": "Financial institution's internal reference for the payer account",
+                "type": "object"
+              },
+              "debtorAccountReferenceType": {
+                "description": "Type of payer account reference. Currently must be <code>IBAN</code>",
+                "type": "object"
+              },
+              "remittanceInformation": {
+                "description": "Content of the remittance information (aka communication). Limited to 140 characters in the set <code>a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N O P Q R S T U V W X Y Z 0 1 2 3 4 5 6 7 8 9 / - ? : ( ) . , ' + Space</code> to ensure it is not rejected by the financial institution.",
+                "type": "string"
+              },
+              "remittanceInformationType": {
+                "description": "Type of remittance information, can be <code>structured</code> or <code>unstructured</code>",
+                "type": "string"
+              },
+              "redirectUri": {
+                "description": "Redirection URL used during the user linking process and authorized for your application in the Developer Portal",
+                "type": "string"
+              },
+              "closedAt": {
+                "description": "When the payment request is fully closed",
+                "type": "object"
+              },
+              "endToEndId": {
+                "description": "Identifier assigned by the initiating party to identify the transaction. This identification is passed on, unchanged, throughout the entire end-to-end chain. Limited to 35 characters in the set <code>a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N O P Q R S T U V W X Y Z 0 1 2 3 4 5 6 7 8 9 / - ? : ( ) . , ' + Space</code> to ensure it is not rejected by the financial institution.",
+                "type": "string"
+              },
+              "signedAt": {
+                "description": "When the payment request is signed by the debtor",
+                "type": "object"
+              },
+              "signingUri": {
+                "description": "URI to redirect to to conduct the authorization flow",
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "paymentRequest_single": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/paymentRequest"
+          }
+        }
+      },
+      "account": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the account"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "deprecated": {
+                "description": "Indicates if the account has been deprecated. Very rarely we may need to deprecate a <a href='https://documentation.isabel.eu//api#financial-institution'>financial institution</a> and ask your users to authorize their accounts again on its replacement. You will be able to access both accounts (if authorized) but you will not be able to synchronize the deprecated account once its authorization has expired.",
+                "type": "boolean"
+              },
+              "description": {
+                "description": "Description of the account",
+                "type": "string"
+              },
+              "reference": {
+                "description": "Financial institution's internal reference for this account",
+                "type": "string"
+              },
+              "product": {
+                "description": "Name of the account product",
+                "type": "string"
+              },
+              "currency": {
+                "description": "Currency of the account, in <a href='https://en.wikipedia.org/wiki/ISO_4217'>ISO4217</a> format",
+                "type": "string"
+              },
+              "authorizationExpirationExpectedAt": {
+                "description": "When the authorization towards the account is expected to end. Formatted according to <a href='https://en.wikipedia.org/wiki/ISO_8601'>ISO8601</a> spec",
+                "type": "string",
+                "format": "date-time"
+              },
+              "currentBalance": {
+                "description": "Total funds currently in the account",
+                "type": "number"
+              },
+              "subtype": {
+                "description": "Type of account. Can be <code>checking</code>, <code>savings</code>, <code>securities</code>, <code>card</code> or <code>psp</code>",
+                "type": "string"
+              },
+              "availableBalance": {
+                "description": "Amount of account funds that can be accessed immediately",
+                "type": "number"
+              },
+              "referenceType": {
+                "description": "Type of financial institution reference (can be <code>IBAN</code>, <code>BBAN</code>, <code>email</code>, <code>PAN</code>, <code>MASKEDPAN</code> or <code>MSISDN</code>)",
+                "type": "string"
+              },
+              "holderName": {
+                "description": "Name of the account holder",
+                "type": "string"
+              },
+              "internalReference": {
+                "description": "Internal resource reference given by the financial institution",
+                "type": "string"
+              },
+              "authorizedAt": {
+                "description": "When the account was authorized for the last time. Formatted according to <a href='https://en.wikipedia.org/wiki/ISO_8601'>ISO8601</a> spec",
+                "type": "string",
+                "format": "date-time"
+              },
+              "availableBalanceChangedAt": {
+                "description": "When the available balance was changed for the last time. Formatted according to <a href='https://en.wikipedia.org/wiki/ISO_8601'>ISO8601</a> spec",
+                "type": "string",
+                "format": "date-time"
+              },
+              "availableBalanceReferenceDate": {
+                "description": "Reference date of the available balance. Formatted according to <a href='https://en.wikipedia.org/wiki/ISO_8601'>ISO8601</a> spec",
+                "type": "string",
+                "format": "date-time"
+              },
+              "availableBalanceVariationObservedAt": {
+                "description": "Last time that a variation (positive or negative) was detected in our system on the available balance. Formatted according to <a href='https://en.wikipedia.org/wiki/ISO_8601'>ISO8601</a> spec",
+                "type": "string",
+                "format": "date-time"
+              },
+              "currentBalanceChangedAt": {
+                "description": "When the current balance was changed for the last time. Formatted according to <a href='https://en.wikipedia.org/wiki/ISO_8601'>ISO8601</a> spec",
+                "type": "string",
+                "format": "date-time"
+              },
+              "currentBalanceReferenceDate": {
+                "description": "Reference date of the current balance. Formatted according to <a href='https://en.wikipedia.org/wiki/ISO_8601'>ISO8601</a> spec",
+                "type": "string",
+                "format": "date-time"
+              },
+              "currentBalanceVariationObservedAt": {
+                "description": "Last time that a variation (positive or negative) was detected in our system on the current balance. Formatted according to <a href='https://en.wikipedia.org/wiki/ISO_8601'>ISO8601</a> spec",
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      },
+      "account_collection": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/account"
+            }
+          }
+        }
+      },
+      "account_single": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/account"
+          }
+        }
+      },
+      "integration": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the integration"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "organization": {
+                "description": "Details about the corresponding organization",
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "integration_single": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/integration"
+          }
+        }
+      },
+      "integrationAccount": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the integrationAccount"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "createdAt": {
+                "description": "<p>When the account was linked to the integration",
+                "type": "string",
+                "format": "date-time"
+              },
+              "lastAccessedAt": {
+                "description": "<p>When the account was last accessed through the integration.",
+                "type": "object"
+              },
+              "partnerReference": {
+                "description": "",
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "integrationAccount_collection": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/integrationAccount"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "oAuth": {
+        "type": "oauth2",
+        "description": "For more info about the user linking flow for Ponto Connect, please refer to the documentation: https://documentation.isabel.eu/ponto-connect/",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://sandbox-authorization.myponto.com/oauth2/auth",
+            "tokenUrl": "/oauth2/token",
+            "scopes": {
+              "ai": "Grant access to account information (balances and transactions)",
+              "pi": "Allow to request payment initiations",
+              "name": "Grant access to the organization's name at the user info endpoing",
+              "offline_access": "Request a long lived refresh token, allowing to access the data for more than 15 minutes (the TTL of an access token)"
+            }
+          }
+        }
+      },
+      "oAuthClientCredentials": {
+        "type": "oauth2",
+        "description": "For more info about the user linking flow for Ponto Connect, please refer to the documentation: https://documentation.isabel.eu/ponto-connect/",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "/oauth2/token",
+            "scopes": {}
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Account",
+      "description": "<p>This is an object representing a user's account. This object will provide details about the account, including the balance and the currency.</p><p>An account has related transactions and belongs to a financial institution.</p><p>An account may be revoked from an integration using the <a href='https://documentation.isabel.eu/ponto-connect/api#revoke-account'>revoke account</a> endpoint. To recover access, the user must add the account back to the integration in their Ponto Dashboard or in a new authorization flow.</p>"
+    },
+    {
+      "name": "Bulk Payment",
+      "description": "<p>This is an object representing a bulk payment. When you want to initiate a bulk payment from one of your user's accounts, you have to create one to start the authorization flow.</p><p>If you provide a redirect URI when creating the bulk payment, you will receive a redirect link to send your customer to to start the authorization flow. Note that for live bulk payments, your user must have already requested and been granted payment service for their organization to use this flow.</p><p>Otherwise, the user can sign the bulk payment in the Ponto Dashboard.</p><p>When authorizing bulk payment initiation in the sandbox, you should use the pre-filled credentials and <code>123456</code> as the digipass response.</p>"
+    },
+    {
+      "name": "Financial Institution",
+      "description": "This is an object representing a financial institution, providing its basic details - ID and name. Only the financial institutions corresponding to authorized accounts will be available on the API."
+    },
+    {
+      "name": "Financial Institution Account",
+      "description": "<p>This is an object representing a financial institution account, a fake account you can use for test purposes in a sandbox integration.</p><p>These sandbox accounts are available only to the related organization, and can be authorized in the Ponto dashboard.</p><p>A financial institution account belongs to a <a href='https://documentation.isabel.eu/ponto-connect/api#financial-institution'> financial institution</a> and can have many associated <a href='#financial-institution-transaction'>financial institution transactions</a>.</p>"
+    },
+    {
+      "name": "Financial Institution Transaction",
+      "description": "<p>This is an object representing a financial institution transaction, a fake transaction on a fake account you can create for test purposes.</p><p>Once the account corresponding to the financial institution account has been <a href='https://documentation.isabel.eu/ponto-connect/api#create-synchronization'>synchronized</a>, your custom financial institution transactions will be visible in the <a href='#list-transactions'>transactions list</a>.</p>"
+    },
+    {
+      "name": "Integration",
+      "description": "<p>This endpoint provides an alternative method to revoke the integration (in addition to the <a href='https://documentation.isabel.eu/ponto-connect/api#revoke-refresh-token'>revoke refresh token</a> endpoint). This endpoint remains accessible with a <a href='#request-client-access-token'>client access token</a>, even if your refresh token is lost or expired."
+    },
+    {
+      "name": "Integration Account",
+      "description": "<p>This is an object representing the link between a user's account and an integration.</p><p>All accounts linked to your Ponto Connect application are returned by this endpoint.</p>"
+    },
+    {
+      "name": "Onboarding Details",
+      "description": "<p>This is an object representing the onboarding details of the user who will undergo the linking process. It allows you to prefill the sign in or sign up forms with the user's details to streamline their Ponto onboarding process.</p><p>For security purposes, the onboarding details object will only be available to be linked to a new Ponto user for five minutes following its creation. You should include the <code>id</code> in the access authorization url as an additional query parameter. <a href='/ponto-connect/products#access-authorization'>Read more</a>."
+    },
+    {
+      "name": "Payment",
+      "description": "<p>This is an object representing a payment. When you want to initiate payment from one of your user's accounts, you have to create one to start the authorization flow.</p><p>If you provide a redirect URI when creating the payment, you will receive a redirect link to send your customer to to start the authorization flow. Note that for live payments, your user must have already requested and been granted payment service for their organization to use this flow.</p><p>Otherwise, the user can sign the payment in the Ponto Dashboard.</p><p>When authorizing payment initiation in the sandbox, you should use the pre-filled credentials and <code>123456</code> as the digipass response.</p>"
+    },
+    {
+      "name": "Payment Activation Request",
+      "description": "<p>This is an object representing a payment activation request. If your customer has not yet requested payment activation for their organization (as indicated by the <a href='https://documentation.isabel.eu/ponto-connect/api#user-info'>user info endpoint</a>), you can redirect them to Ponto to submit a request for payment activation.<p><p>When creating the payment activation request, you will receive the redirect link in the response. Your customer should be redirected to this url to begin the process. At the end of the flow, they will be returned to the redirect uri that you defined.</p><p>When using this endpoint in the sandbox, the redirection flow will work but the user will not be prompted to request payment activation as this is enabled by default in the sandbox.</p>"
+    },
+    {
+      "name": "Payment Request",
+      "description": "<p>This is an object representing a payment request. When you want to request a payment for one of your accounts, you have to create one to start the authorization flow.</p><p>You can provide a redirect URI when creating the payment request, you will receive a redirect link which your customer can follow to start the authorization flow. Note that for live payment requests, you must have already requested and been granted the payment request service for your organization to use this flow.</p><p>When authorizing payment request in the sandbox, you should use the credentials shown in the Ponto dashboard and <code>123456</code> as the digipass response.</p>"
+    },
+    {
+      "name": "Payment Request Activation Request",
+      "description": "<p>This is an object representing a payment request activation request. If your customer has not yet requested payment request activation for their organization (as indicated by the <a href='https://documentation.isabel.eu/ponto-connect/api#user-info'>user info endpoint</a>), you can redirect them to Ponto to submit a request for payment request activation.<p><p>When creating the payment request activation request, you will receive the redirect link in the response. Your customer should be redirected to this url to begin the process. At the end of the flow, they will be returned to the redirect uri that you defined.</p>"
+    },
+    {
+      "name": "Pending Transaction",
+      "description": "<p>This is an object representing an account pending transaction. This object will give you the details of the financial transaction, including its amount and description.</p><p>From this object, you can link back to its account.</p>"
+    },
+    {
+      "name": "Reauthorization Request",
+      "description": "<p>This object allows you to request the reauthorization of a specific bank account.</p><p>By providing a redirect URI, you can create a redirect link to which you can send your customer so they can directly reauthorize their account on Ponto. After reauthorizing at their bank portal, they are redirected automatically back to your application, to the redirect URI of your choosing.</p>"
+    },
+    {
+      "name": "Synchronization",
+      "description": "<p>This is an object representing a resource synchronization. This object will give you the details of the synchronization, including its resource, type, and status.</p>"
+    },
+    {
+      "name": "Transaction",
+      "description": "<p>This is an object representing an account transaction. This object will give you the details of the financial transaction, including its amount and description.</p><p>From this object, you can link back to its account.</p>"
+    },
+    {
+      "name": "Usage",
+      "description": "<p>This endpoint provides the usage of your integration by the provided organization during a given month. In order to continue to allow access to this information if an integration is revoked, you must use a <a href='https://documentation.isabel.eu/ponto-connect/api#request-client-access-token'>client access token</a> for this endpoint."
+    },
+    {
+      "name": "User Info",
+      "description": "<p>This endpoint provides information about the subject (organization) of an <a href='https://documentation.isabel.eu/ponto-connect/api#access-token'>access token</a>. Minimally, it provides the organization's id as the token's <code>sub</code>. If additional organization information was requested in the scope of the authorization, it will be provided here.</p><p>The organization's id can be used to <a href='#get-organization-usage'>request its usage</a>. Keep in mind that if the access token is revoked, this endpoint will no longer be available, so you may want to store the organization's id in your system."
+    }
+  ]
+}

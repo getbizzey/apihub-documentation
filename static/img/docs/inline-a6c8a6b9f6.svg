@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460" font-family="Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="860" height="460" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arrowDR" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#7d39ff"/>
+    </marker>
+    <filter id="cardShadowDR" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#3a2277" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Lifelines -->
+  <line x1="150" y1="70" x2="150" y2="420" stroke="#c1c1c1" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="710" y1="70" x2="710" y2="420" stroke="#c1c1c1" stroke-width="2" stroke-dasharray="6 4"/>
+
+  <!-- Actor headers -->
+  <rect x="60" y="25" width="180" height="40" rx="6" fill="#3a2277" filter="url(#cardShadowDR)"/>
+  <text x="150" y="50" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="bold">Consumer</text>
+
+  <rect x="620" y="25" width="180" height="40" rx="6" fill="#7d39ff" filter="url(#cardShadowDR)"/>
+  <text x="710" y="50" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="bold">KUBE</text>
+
+  <!-- Step 1: preview request -->
+  <line x1="150" y1="115" x2="705" y2="115" stroke="#3df2c2" stroke-width="2" marker-end="url(#arrowDR)"/>
+  <text x="430" y="105" text-anchor="middle" font-size="13" fill="#3a2277">1. GET /datasets/{id}/domains</text>
+
+  <!-- Step 2: preview response -->
+  <line x1="710" y1="165" x2="155" y2="165" stroke="#c84fd5" stroke-width="2" marker-end="url(#arrowDR)"/>
+  <text x="430" y="155" text-anchor="middle" font-size="13" fill="#3a2277">2. Domain names + verifiedAt per section</text>
+
+  <!-- Loop fragment: retrieve each domain -->
+  <rect x="100" y="195" width="660" height="150" rx="4" fill="none" stroke="#c1c1c1" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <path d="M100,195 L158,195 L158,212 L146,224 L100,224 Z" fill="#eef0ff" stroke="#c1c1c1" stroke-width="1.5"/>
+  <text x="112" y="214" font-size="12" font-weight="bold" fill="#3a2277">loop</text>
+  <text x="168" y="214" font-size="11.5" fill="#7d39ff" font-style="italic">[ for each domain the consumer needs ]</text>
+
+  <!-- Step 3: domain data request -->
+  <line x1="150" y1="265" x2="705" y2="265" stroke="#3df2c2" stroke-width="2" marker-end="url(#arrowDR)"/>
+  <text x="430" y="255" text-anchor="middle" font-size="13" fill="#3a2277">3. GET /datasets/{id}/domains/{core|extended|tax|stock}</text>
+
+  <!-- Step 4: domain data response -->
+  <line x1="710" y1="320" x2="155" y2="320" stroke="#c84fd5" stroke-width="2" marker-end="url(#arrowDR)"/>
+  <text x="430" y="310" text-anchor="middle" font-size="13" fill="#3a2277">4. Requested domain data</text>
+
+  <!-- Legend -->
+  <line x1="300" y1="400" x2="340" y2="400" stroke="#3df2c2" stroke-width="3"/>
+  <text x="348" y="404" font-size="11.5" fill="#3a2277">Request</text>
+  <line x1="420" y1="400" x2="460" y2="400" stroke="#c84fd5" stroke-width="3"/>
+  <text x="468" y="404" font-size="11.5" fill="#3a2277">Response</text>
+</svg>

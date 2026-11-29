@@ -1,0 +1,372 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Checkr",
+    "version": "1",
+    "description": "For more info, please refer to the documentation: https://documentation.isabel.eu/checkr/"
+  },
+  "servers": [
+    {
+      "url": "https://api.ibanity.com/checkr"
+    }
+  ],
+  "paths": {
+    "/beneficiary-check": {
+      "parameters": [],
+      "get": {
+        "tags": [
+          "Beneficiary Check"
+        ],
+        "operationId": "beneficiaryCheck",
+        "summary": "Beneficiary Check",
+        "responses": {
+          "200": {
+            "description": "beneficiaryCheck",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/beneficiaryCheck_single"
+                },
+                "example": "{\"data\":{\"type\":\"beneficiary-check-result\",\"attributes\":{\"party_name_match\":\"CMTC\",\"party_id_match\":\"MTCH\",\"known_name\":\"PROXIMUS\",\"juridical_situation\":\"OK\",\"withholding_obligation\":\"NOT_REQUIRED\"}}}"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "iban",
+            "schema": {
+              "type": "string"
+            },
+            "description": "The IBAN of the account you wish to validate. Must be a structurally valid IBAN, otherwise the call is rejected with a <code>400</code>; separators such as spaces are ignored.",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "type": "string"
+            },
+            "description": "The company name of the owner of the IBAN you wish to validate (it is advised to use the exact notation as written on the received invoice). Either name or id is required.",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "id",
+            "schema": {
+              "type": "string"
+            },
+            "description": "<p>The enterprise number of the owner of the IBAN you wish to validate. Non-digit characters such as a country prefix or dots are ignored. Either name or id is required.</p><p>When provided, the juridical situation of the beneficiary company is additionally checked and the result is returned in <code>juridical_situation</code>.</p>",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "customer_enterprise_id",
+            "schema": {
+              "type": "string"
+            },
+            "description": "The enterprise number of the customer that received the invoice, prefixed with its country code (for example <code>BE0663024001</code>). Optional. When it is provided together with <code>id</code>, the beneficiary is additionally checked for an invoice withholding obligation and the result is returned in <code>withholding_obligation</code>. It has no effect when <code>id</code> is absent.",
+            "required": false
+          }
+        ]
+      }
+    },
+    "/invoice-check": {
+      "parameters": [],
+      "post": {
+        "tags": [
+          "Invoice Check"
+        ],
+        "operationId": "checkPeppolInvoice",
+        "summary": "Check Peppol Invoice",
+        "responses": {
+          "201": {
+            "description": "invoiceCheck",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/invoiceCheck_single"
+                },
+                "example": "{\"data\":{\"type\":\"invoice-check-result\",\"id\":\"TEST Whitelabel 3\",\"attributes\":{\"code\":\"RED\",\"failing_checks\":[{\"name\":\"bic_check_skipped_invalid_iban\",\"code\":\"RED\",\"reason\":\"The provided IBAN is invalid\",\"field_value\":\"BE68539007547034\"},{\"name\":\"beneficiary_check_unknown\",\"code\":\"AMBER\",\"reason\":\"The provided IBAN is unknown\",\"field_value\":\"Participant B\"},{\"name\":\"cbe_unknown\",\"code\":\"AMBER\",\"reason\":\"This company is unknown in KBO/BCE\",\"field_value\":\"0233711602\"},{\"name\":\"peppol_unknown\",\"code\":\"AMBER\",\"reason\":\"This company has no PEPPOL address\",\"field_value\":\"0208:0233711602\"}]}}}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/withholding-payments-details": {
+      "parameters": [],
+      "post": {
+        "tags": [
+          "Withholding Payments Details"
+        ],
+        "operationId": "postWithholdingPaymentsDetails",
+        "summary": "Post Withholding Payments Details",
+        "responses": {
+          "201": {
+            "description": "withholdingPaymentsDetails",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/withholdingPaymentsDetails_single"
+                },
+                "example": "{\"data\":{\"type\":\"withholding-payments-details\",\"attributes\":{\"social_withholding_obligation\":{\"withholding_check_reference\":\"1Y201JZ0J4WEZ\",\"withholding_obligation\":true,\"withholding_expiration_date\":null,\"withholding_percentage\":35,\"payments\":[{\"amount\":287000,\"communication\":\"900002506655\"}]},\"fiscal_withholding_obligation\":{\"withholding_check_reference\":\"95397938\",\"withholding_obligation\":true,\"withholding_expiration_date\":null,\"withholding_percentage\":15,\"payments\":[{\"invoice_number\":\"invoice_1\",\"attestation_required\":false,\"amount\":3000,\"communication\":\"BE0663024001_De Meyer, Jacques_20000_2024-03-03\"},{\"invoice_number\":\"invoice_2\",\"attestation_required\":true}]}}}}"
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "supplier_enterprise_id": {
+                    "description": "Enterprise number of the supplier whose withholding obligation is checked.",
+                    "type": "string"
+                  },
+                  "enterprise_id": {
+                    "description": "Identifier of the enterprise making the payment, prefixed with its country code (for example <code>BE0663024001</code>).",
+                    "type": "string"
+                  },
+                  "invoices": {
+                    "description": "The supplier invoices to prepare payments for. At least one invoice is required. Check the <a href='https://documentation.isabel.eu/checkr/api#post-withholding-payments-details-invoices'>invoices</a> reference for the attributes of each entry.",
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  }
+                },
+                "required": [
+                  "supplier_enterprise_id",
+                  "enterprise_id",
+                  "invoices"
+                ]
+              },
+              "example": {
+                "data": {
+                  "type": "withholding-payments-details",
+                  "attributes": {
+                    "supplier_enterprise_id": "0663024001",
+                    "enterprise_id": "BE0663024001",
+                    "invoices": [
+                      {
+                        "invoice_number": "invoice_1",
+                        "date": "2024-03-03",
+                        "amount": 20000
+                      },
+                      {
+                        "invoice_number": "invoice_2",
+                        "date": "2024-03-03",
+                        "amount": 800000
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "accessToken": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the accessToken"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "access_token": {
+                "description": "Access token to be used in the Authorization header of account information API calls",
+                "type": "string"
+              },
+              "expires_in": {
+                "description": "Amount of time the access token is valid, in seconds",
+                "type": "number"
+              },
+              "token_type": {
+                "description": "Type of access token. Always <code>Bearer</code> for this type of object.",
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "accessToken_single": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/accessToken"
+          }
+        }
+      },
+      "invoiceCheck": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the invoiceCheck"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "description": "A code representing the confidence that we could derive from the analysis of the provided invoice. The code can be one of <ul><li><code>GREEN</code>The invoice seems legit</li><li><code>AMBER</code>We have identified potential problem(s) in the invoice</li><li><code>RED</code>We identified critical element(s) in the invoice</li><li><code>UNKNOWN</code>We could not evaluate the invoice or derive a meaningful result</li></ul>",
+                "type": "string"
+              },
+              "failing_checks": {
+                "description": "The list of failing checks. An empty list will be returned if there are no failing checks. Each entry is an object containing <ul><li><code>name</code>Identifier of the check that failed. <br />One of:<br /><code>beneficiary_check_close_match</code> when the provided IBAN and name are almost matching.<br /><code>beneficiary_check_error</code> when there is an internal error executing IBAN - name verification.<br /><code>beneficiary_check_no_info</code> when there is not enough information in the invoice to conduct IBAN - name check.<br /><code>beneficiary_check_no_match</code> when the provided IBAN and name are not matching.<br /><code>beneficiary_check_unknown</code> when the provided IBAN is unknown.<br /><code>beneficiary_check_skipped_invalid_iban</code> when the provided IBAN is invalid.<br /><code>cbe_no_info</code> when there is not enough information in the invoice to conduct CBE check.<br /><code>cbe_status_warning</code> when the company is under liquidation or collective procedure.<br /><code>cbe_status_error</code> when the company is no longer active or has been dissolved.<br /><code>cbe_unknown</code> when the company is unknown in KBO/BCE.<br /><code>cbe_unknown_error</code> when there is an internal error when handling CBE verification.<br /><code>cbe_legal_name_error</code> when the provided company's legal name is invalid.<br /><code>bic_check_skipped_invalid_iban</code> when the provided IBAN is invalid.<br /><code>bic_check_error</code> when there is an internal error handling the technical validation of this IBAN.<br /><code>bic_check_unknown</code> when the provided IBAN has no linked bank.<br /><code>bic_check_wrong_bic</code> when the provided IBAN does not match the provided BIC.<br /><code>peppol_check_error</code> when there is an internal error when handling PEPPOL validation.<br /><code>peppol_invalid_country</code> when the invoice's provided supplier country is not the same as the registered one.<br /><code>peppol_no_info</code> when there is not enough information to start PEPPOL history check.<br /><code>peppol_provider_updated</code> when this company updated their PEPPOL provider recently.<br /><code>peppol_unknown</code> when this company has no PEPPOL address.<br /><code>virus_scanner_check_error</code> when there is an internal error handling the antivirus check.<br /><code>virus_scanner_virus_found</code> when the provided attachment contains a virus.<br /><code>withholding_obligation</code> when this company has an invoice withholding obligation.<br /><code>withholding_unknown</code> when no invoice withholding information was found for this company.<br /><code>withholding_unknown_error</code> when there is an internal error when handling the invoice withholding check.</li><li><code>code</code>The confidence code associated with the failing check. One of <code>AMBER</code>, <code>RED</code> or <code>UNKNOWN</code>.</li><li><code>reason</code>A human-readable (English) explanation of the failing check.</li><li><code>field_value</code>The value of the invoice field that triggered the failing check, when available (e.g. an IBAN, BIC, company name, PEPPOL id or country).</li></ul>",
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "invoiceCheck_single": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/invoiceCheck"
+          }
+        }
+      },
+      "beneficiaryCheck": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the beneficiaryCheck"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "party_name_match": {
+                "description": "Result of the name verification. Possible values: <ul><li><code>MTCH</code>: The name matches the account holder</li><li><code>CMTC</code>: The name closely matches the account holder (partial match). The name of the account holder is returned in <code>known_name</code></li><li><code>NMTC</code>: The name does not match the account holder. For a business (B2B) IBAN, the name of the account holder is returned in <code>known_name</code></li><li><code>NOAP</code>: Match not possible (e.g., account not found)</li></ul>Only returned when <code>name</code> was provided.",
+                "type": "string"
+              },
+              "party_id_match": {
+                "description": "Result of the enterprise number verification. Possible values: <ul><li><code>MTCH</code>: The enterprise number matches the account holder</li><li><code>CMTC</code>: The enterprise number closely matches the account holder (partial match)</li><li><code>NMTC</code>: The enterprise number does not match the account holder</li><li><code>NOAP</code>: Match not possible</li></ul>Only returned when <code>id</code> was provided.",
+                "type": "string"
+              },
+              "known_name": {
+                "description": "The name of the holder of the IBAN, which you can use to correct the beneficiary name. Only returned when <code>party_name_match</code> is <code>CMTC</code>, or when it is <code>NMTC</code> and the IBAN is a business (B2B) account.",
+                "type": "string"
+              },
+              "juridical_situation": {
+                "description": "The juridical situation of the beneficiary company. Possible values: <ul><li><code>OK</code>: The company is in a normal situation</li><li><code>WARNING</code>: The company is under liquidation or collective procedure</li><li><code>ERROR</code>: The company is no longer active or has been dissolved</li><li><code>NOAP</code>: It is not possible to retrieve the juridical situation of this particular company</li></ul>Only returned when <code>id</code> was provided.",
+                "type": "string"
+              },
+              "withholding_obligation": {
+                "description": "The invoice withholding obligation of the beneficiary towards the customer, as reported by the NSSO. Possible values: <ul><li><code>REQUIRED</code>: An amount must be withheld from the payment. Use the <a href='https://documentation.isabel.eu//api#withholding-payments-details'>withholding payments details</a> endpoint to retrieve the payment details for the social and fiscal withholding obligations</li><li><code>NOT_REQUIRED</code>: No amount must be withheld</li><li><code>NOAP</code>: It is not possible to determine the withholding obligation of this particular company</li></ul>Only returned when both <code>id</code> and <code>customer_enterprise_id</code> were provided.",
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "beneficiaryCheck_single": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/beneficiaryCheck"
+          }
+        }
+      },
+      "withholdingPaymentsDetails": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Resource name"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the withholdingPaymentsDetails"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "social_withholding_obligation": {
+                "description": "The social withholding obligation payment details, payable to the NSSO in a single transfer. Check the <a href='https://documentation.isabel.eu//api#withholding-payments-details-social-withholding-obligation'>withholding payments details social withholding obligation</a> reference for more details.",
+                "type": "object"
+              },
+              "fiscal_withholding_obligation": {
+                "description": "The fiscal withholding obligation payments details, payable to the FPS Finance as multiple payments (one payment per invoice). Check the <a href='https://documentation.isabel.eu//api#withholding-payments-details-fiscal-withholding-obligation'>withholding payments details fiscal withholding obligation</a> reference for more details.",
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "withholdingPaymentsDetails_single": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/withholdingPaymentsDetails"
+          }
+        }
+      }
+    },
+    "securitySchemes": {}
+  },
+  "tags": [
+    {
+      "name": "Access Token",
+      "description": "<p>This is an OAuth access token. You will use an access token in the Authorization header of your API calls.</p><p>After a certain period, the access token will expire. When this happens, you should use your <a href='https://documentation.isabel.eu/checkr/api#refresh-token'>refresh token</a> to <a href='#create-access-token'>create a new access token</a>.</p>"
+    },
+    {
+      "name": "Beneficiary Check",
+      "description": "<p>The beneficiary check endpoint allows you to verify whether a given name and/or enterprise number matches the holder of a given IBAN.</p><p>Pass <code>name</code>, <code>id</code>, or both: each one is verified independently and reported in its own attribute. An attribute is omitted from the response when the corresponding input was not provided.</p>"
+    },
+    {
+      "name": "Invoice Check",
+      "description": "<p>The validate endpoint allows an invoice to be validated and scored against various criteria.</p><p>The invoice is first checked against the Peppol BIS 3.0 schematron rules. A document that is not well-formed XML, or that does not conform to those rules, is rejected with a <code>400</code> status and is not scored.</p>"
+    },
+    {
+      "name": "Withholding Payments Details",
+      "description": "<p>The withholding payments details endpoint returns the payment details for the social and fiscal withholding obligations of a supplier, for one or more of its invoices, under the Belgian legislation 30bis/ter.</p><p>The social withholding obligation is paid to the NSSO as a single transfer covering all invoices in the request. The fiscal withholding obligation is paid to the FPS Finance as one payment per invoice: for each invoice, either the amount to withhold is returned, or an indication that a withholding attestation is required to determine it. The beneficiary details of the fiscal payments are published by the <a href='https://finance.belgium.be/en/enterprises/withholding-obligation#q3'>FPS Finance</a>.</p><p>All monetary amounts are expressed in eurocents: 1000.00 EUR is expressed as <code>100000</code>. An amount that is not in eurocents is rejected with a <code>400</code> status, as is a request missing a required attribute. A supplier for which no withholding check result is found is rejected with a <code>404</code> status.</p>"
+    }
+  ]
+}
