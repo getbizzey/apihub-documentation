@@ -22,7 +22,7 @@ Simply click the link below to accept our invitation and start chatting with us.
 ### Other ways to contact us
 
 - Send an email to <api.hub@isabel.eu> or
-- Use [our contact form](https://apihub.isabel.eu/contact) or
+- Use [our contact form](https://www.isabel.eu/en/contact) or
 - Use our live chat tool
 
 ### Need more help?

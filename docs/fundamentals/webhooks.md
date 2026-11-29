@@ -155,6 +155,3 @@ Each webhook request includes a `Signature` header containing a JWT. The JWT hea
 - **Avoid hardcoding keys**: The signing key (`kid`) will change from time to time. Hardcoding specific key material will cause verification to fail when keys are rotated.
 - **2-hour safety window**: We guarantee that a new key will be advertised in the `/webhooks/keys` endpoint **at least 2 hours before it is used** to sign webhook requests. This ensures sufficient time for applications to retrieve and prepare for new keys without service disruption.
 - **Safely cache key responses**: You can cache responses from `/webhooks/keys` for **up to 1 hour**.
-
-[View XS2A events](/xs2a/api/xs-2-a)\
-[View Ponto Connect events](/ponto-connect/api/ponto-connect)

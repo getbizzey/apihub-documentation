@@ -83,7 +83,7 @@ const config: Config = {
       logo: {
         alt: "Isabel API Hub",
         src: "img/logo-negative.svg",
-        height: 36,
+        height: 40,
       },
       items: [
         {

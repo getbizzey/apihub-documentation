@@ -38,7 +38,7 @@ Note that to be able to offer your services in UK, you also need to register wit
 
 For the account information service, we have a standard fee per account, which decreases gradually with the number of accounts. For the payment initiation service, a volume-based transaction fee is calculated.
 
-Please [contact us](https://apihub.isabel.eu/contact) to receive an offer tailored to your business.
+Please [contact us](https://www.isabel.eu/en/contact) to receive an offer tailored to your business.
 
 ## What is the scope of XS2A?
 

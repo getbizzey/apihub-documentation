@@ -8,12 +8,6 @@ With great APIs comes a great support team!\
 \
 We have put a lot of effort in the documentation of our services and APIs, to ensure that your implementation will be quick, pleasant, and solid. Moreover, our support team is made up of passionate professionals, who always go the extra mile to assist you during your development.
 
-[](/support/products)
-
-#### Products
-
-Are you looking for help on a product?
-
 [](/support/developer-portal)
 
 #### Developer Portal

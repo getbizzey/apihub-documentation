@@ -67,7 +67,7 @@ Register [on the Developer Portal](https://developer.isabel.eu/sign-up) and foll
 
 For using the Isabel Connect module, your customers will pay a fixed monthly fee, plus a variable cost depending on the number of bank accounts and transaction volume.
 
-For more information on Isabel Connect, please [contact Isabel](https://isabel.multibanking.eu/contact/).
+For more information on Isabel Connect, please [contact Isabel](https://www.isabel.eu/en/contact).
 
 ## As of version 2 how will my users give consent to Isabel during the user linking?
 

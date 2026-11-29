@@ -112,7 +112,6 @@ const sidebars: SidebarsConfig = {
 
   support: [
     "support/index",
-    "support/products",
     "support/developer-portal",
     "support/service-desk",
     "support/http-signature-generator",
