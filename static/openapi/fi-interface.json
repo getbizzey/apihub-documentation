@@ -1,9 +1,9 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "Fi Interface",
+    "title": "FI Interface",
     "version": "1",
-    "description": "For more info, please refer to the documentation: https://documentation.isabel.eu/fi-interface/"
+    "description": "Start with the [FI Interface quickstart](/fi-interface/getting-started) to configure credentials and make your first sandbox request.\n\nBase URL: `https://api.ibanity.com/fi-interface`. All requests require a client TLS certificate. See [authentication and environments](/fundamentals/authentication) for tokens and request-signing requirements, and [API conventions](/fundamentals/api-conventions) for encoding, pagination and retries.\n\nFor service capabilities, see the [product overview](/fi-interface/overview)."
   },
   "servers": [
     {
@@ -18,8 +18,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "string",
-            "format": "uuid"
+            "type": "string"
           }
         }
       ],
@@ -33,15 +32,25 @@
           "200": {
             "description": "content",
             "content": {
-              "application/json": {
+              "application/xml": {
                 "schema": {
-                  "$ref": "#/components/schemas/content_single"
+                  "type": "string",
+                  "description": "Raw banking-file XML content."
                 },
                 "example": "<Document xmlns=\"urn:iso:std:iso:20022:tech:xsd:pain.001.001.09\"\n   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n   <CstmrCdtTrfInitn>\n      <GrpHdr>\n         <MsgId>ISABEL.90000009496748</MsgId>\n         <CreDtTm>2025-04-15T16:44:10</CreDtTm>\n         <NbOfTxs>2</NbOfTxs>\n         <CtrlSum>1500</CtrlSum>\n         <InitgPty>\n            <Nm>Jane Doe</Nm>\n         </InitgPty>\n      </GrpHdr>\n      <PmtInf>\n         <PmtInfId>ISABEL.90000009496748</PmtInfId>\n         <PmtMtd>TRF</PmtMtd>\n         <BtchBookg>false</BtchBookg>\n         <NbOfTxs>2</NbOfTxs>\n         <CtrlSum>1500</CtrlSum>\n         <PmtTpInf>\n            <InstrPrty>NORM</InstrPrty>\n            <SvcLvl>\n               <Cd>SEPA</Cd>\n            </SvcLvl>\n            <LclInstrm>\n               <Cd>INST</Cd>\n            </LclInstrm>\n         </PmtTpInf>\n         <ReqdExctnDt>\n            <Dt>2025-04-15</Dt>\n         </ReqdExctnDt>\n         <Dbtr>\n            <Nm>Jane Doe</Nm>\n            <PstlAdr>\n               <StrtNm>Jane Doe Street</StrtNm>\n               <PstCd>1050</PstCd>\n               <TwnNm>BRUXELLES</TwnNm>\n               <Ctry>BE</Ctry>\n            </PstlAdr>\n         </Dbtr>\n         <DbtrAcct>\n            <Id>\n               <IBAN>BE111111111111111</IBAN>\n            </Id>\n         </DbtrAcct>\n         <DbtrAgt>\n            <FinInstnId>\n               <BICFI>AAAAAAAAAAA</BICFI>\n            </FinInstnId>\n         </DbtrAgt>\n         <ChrgBr>SLEV</ChrgBr>\n         <CdtTrfTxInf>\n            <PmtId>\n               <EndToEndId>202504151643049398ISABEL</EndToEndId>\n            </PmtId>\n            <Amt>\n               <InstdAmt Ccy=\"EUR\">900</InstdAmt>\n            </Amt>\n            <CdtrAgt>\n               <FinInstnId>\n                  <BICFI>AAVPFR21</BICFI>\n               </FinInstnId>\n            </CdtrAgt>\n            <Cdtr>\n               <Nm>France IBAN</Nm>\n               <PstlAdr>\n                  <StrtNm>france paris street 13</StrtNm>\n                  <PstCd>1111</PstCd>\n                  <TwnNm>PARIS</TwnNm>\n                  <Ctry>FR</Ctry>\n               </PstlAdr>\n            </Cdtr>\n            <CdtrAcct>\n               <Id>\n                  <IBAN>FR111111111111111</IBAN>\n               </Id>\n            </CdtrAcct>\n         </CdtTrfTxInf>\n         <CdtTrfTxInf>\n            <PmtId>\n               <EndToEndId>202504151643049399ISABEL</EndToEndId>\n            </PmtId>\n            <Amt>\n               <InstdAmt Ccy=\"EUR\">600</InstdAmt>\n            </Amt>\n            <CdtrAgt>\n               <FinInstnId>\n                  <BICFI>ADIABE22</BICFI>\n               </FinInstnId>\n            </CdtrAgt>\n            <Cdtr>\n               <Nm>belgium iban</Nm>\n               <PstlAdr>\n                  <StrtNm>rue cornet street</StrtNm>\n                  <BldgNb>13</BldgNb>\n                  <PstCd>4444</PstCd>\n                  <TwnNm>BRUSSEL 1</TwnNm>\n                  <Ctry>BE</Ctry>\n               </PstlAdr>\n            </Cdtr>\n            <CdtrAcct>\n               <Id>\n                  <IBAN>BE111111111111111</IBAN>\n               </Id>\n            </CdtrAcct>\n         </CdtTrfTxInf>\n      </PmtInf>\n   </CstmrCdtTrfInitn>\n</Document>"
               }
             }
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
           }
-        }
+        },
+        "description": "<p>When a banking file is not included in the Payment Initiation request, the PSP can use this endpoint to download\nthe banking file with the banking file id. For an instant payment, the banking file is a pain.001.001.09 file.</p>",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/bankingfiles/{id}/reports": {
@@ -51,8 +60,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "string",
-            "format": "uuid"
+            "type": "string"
           }
         }
       ],
@@ -64,15 +72,10 @@
         "summary": "Create Report",
         "responses": {
           "201": {
-            "description": "report",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/report_single"
-                },
-                "example": ""
-              }
-            }
+            "description": "Payment status notification accepted; no response body."
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
           }
         },
         "requestBody": {
@@ -81,24 +84,50 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "fileFormat": {
-                    "description": "Format of the payment status file.",
-                    "type": "string"
-                  },
-                  "content": {
-                    "description": "Content of the payment status file, base64 encoded.",
-                    "type": "string"
-                  },
-                  "reportDateTime": {
-                    "description": "Date and time of the report.",
-                    "type": "string",
-                    "format": "date-time"
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "paymentStatusReport"
+                        ]
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "fileFormat": {
+                            "description": "Format of the payment status file.",
+                            "type": "string"
+                          },
+                          "content": {
+                            "description": "Content of the payment status file, base64 encoded.",
+                            "type": "string"
+                          },
+                          "reportDateTime": {
+                            "description": "Date and time of the report.",
+                            "type": "string",
+                            "format": "date-time"
+                          }
+                        },
+                        "required": [
+                          "fileFormat",
+                          "content",
+                          "reportDateTime"
+                        ]
+                      },
+                      "lid": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "attributes"
+                    ]
                   }
                 },
                 "required": [
-                  "fileFormat",
-                  "content",
-                  "reportDateTime"
+                  "data"
                 ]
               },
               "example": {
@@ -113,8 +142,15 @@
                 }
               }
             }
+          },
+          "required": true
+        },
+        "description": "<p>The Payment Status Notification endpoint allows the PSP to send a status update of a payment file to the\neBanking system, after execution.\nThe request must contain the id of the payment status report. This allows the eBanking system to request the\nfull content of the payment status report file (pain.002.001.10 file) to the sending PSP. PSP can also choose to include the full content of the payment status report file in the request body. However,\nit is not recommended for large report files.</p>",
+        "security": [
+          {
+            "bearerAuth": []
           }
-        }
+        ]
       }
     },
     "/bankingfiles/{id}/signatures": {
@@ -124,8 +160,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "string",
-            "format": "uuid"
+            "type": "string"
           }
         }
       ],
@@ -143,11 +178,34 @@
                 "schema": {
                   "$ref": "#/components/schemas/signatures_collection"
                 },
-                "example": "{\"data\":[{\"attributes\":{\"datetime\":\"2025-06-10T17:42:30.000Z\",\"signatureToken\":\"ISABELSMARTCARD\",\"signatureType\":\"VALUE\",\"signer\":\"123\",\"signerExternalReference\":\"34290BE124\"},\"id\":\"2155323\",\"type\":\"signature\"}]}"
+                "example": {
+                  "data": [
+                    {
+                      "attributes": {
+                        "datetime": "2025-06-10T17:42:30.000Z",
+                        "signatureToken": "ISABELSMARTCARD",
+                        "signatureType": "VALUE",
+                        "signer": "123",
+                        "signerExternalReference": "34290BE124"
+                      },
+                      "id": "2155323",
+                      "type": "signature"
+                    }
+                  ]
+                }
               }
             }
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
           }
-        }
+        },
+        "description": "<p>When the signature(s) of a banking file is not included in the Payment Initiation request, the PSP can use this\nendpoint to download the data of the signature(s) with the banking file id.</p>",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/bankingfiles/{id}/vop": {
@@ -157,8 +215,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "string",
-            "format": "uuid"
+            "type": "string"
           }
         }
       ],
@@ -176,9 +233,120 @@
                 "schema": {
                   "$ref": "#/components/schemas/vop_collection"
                 },
-                "example": "{\"data\":[{\"attributes\":{\"datetime\":\"2025-06-10T13:42:30.000Z\",\"iban\":\"BE38169201307372\",\"name\":\"Mike Malone\",\"requestId\":\"550e8400-e29b-41d4-a716-446655440000\",\"result\":\"MTCH\"},\"id\":\"905435\",\"type\":\"verificationOfPayee\"}]}"
+                "example": {
+                  "data": [
+                    {
+                      "attributes": {
+                        "datetime": "2025-06-10T13:42:30.000Z",
+                        "iban": "BE38169201307372",
+                        "name": "Mike Malone",
+                        "requestId": "550e8400-e29b-41d4-a716-446655440000",
+                        "result": "MTCH"
+                      },
+                      "id": "905435",
+                      "type": "verificationOfPayee"
+                    }
+                  ]
+                }
               }
             }
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
+          }
+        },
+        "description": "<p>When the verification of payee (VoP) result(s) of a banking file is not included in the Payment Initiation request,\nthe PSP can use this endpoint to download the result(s) of the VoP with the banking file id.</p>",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/oauth2/token": {
+      "post": {
+        "operationId": "requestTokens",
+        "summary": "Request tokens",
+        "tags": [
+          "OAuth"
+        ],
+        "description": "Request tokens using HTTP Basic client authentication and mutual TLS. Authorization-code and refresh-token bodies are form-encoded. See the product quickstart for credential setup.",
+        "security": [
+          {
+            "clientBasic": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "grant_type": {
+                    "type": "string",
+                    "enum": [
+                      "client_credentials"
+                    ]
+                  },
+                  "scope": {
+                    "type": "string",
+                    "description": "Space-separated scopes granted to this client. See the product quickstart."
+                  }
+                },
+                "required": [
+                  "grant_type"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OAuth token response. Refresh tokens are included only when applicable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "access_token": {
+                      "type": "string",
+                      "description": "Bearer credential for subsequent API calls."
+                    },
+                    "token_type": {
+                      "type": "string"
+                    },
+                    "expires_in": {
+                      "type": "integer",
+                      "description": "Lifetime in seconds. Use the returned value."
+                    },
+                    "refresh_token": {
+                      "type": "string",
+                      "description": "Returned for customer authorization and renewal flows where applicable."
+                    },
+                    "scope": {
+                      "type": "string"
+                    },
+                    "refresh_expires_in": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "access_token",
+                    "token_type",
+                    "expires_in"
+                  ]
+                },
+                "example": {
+                  "access_token": "example-access-token",
+                  "token_type": "Bearer",
+                  "expires_in": 1800
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Token request failed. Check client credentials, grant parameters and token validity. See [error recovery](/fundamentals/errors)."
           }
         }
       }
@@ -199,7 +367,6 @@
           },
           "id": {
             "type": "string",
-            "format": "uuid",
             "description": "Unique identifier for the accessToken"
           },
           "attributes": {
@@ -250,7 +417,6 @@
           },
           "id": {
             "type": "string",
-            "format": "uuid",
             "description": "Unique identifier for the vop"
           },
           "attributes": {
@@ -306,7 +472,6 @@
           },
           "id": {
             "type": "string",
-            "format": "uuid",
             "description": "Unique identifier for the signatures"
           },
           "attributes": {
@@ -367,12 +532,23 @@
         }
       }
     },
-    "securitySchemes": {}
+    "securitySchemes": {
+      "clientBasic": {
+        "type": "http",
+        "scheme": "basic",
+        "description": "OAuth client ID and secret from the Developer Portal. Mutual TLS is also required."
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Access token returned by the client-credentials token request. Mutual TLS is also required."
+      }
+    }
   },
   "tags": [
     {
       "name": "Access Token",
-      "description": "<p>This is an OAuth access token. You will use an access token in the Authorization header of your API calls.</p><p>After a certain period, the access token will expire. When this happens, you should use your <a href='https://documentation.isabel.eu/fi-interface/api#refresh-token'>refresh token</a> to <a href='#create-access-token'>create a new access token</a>.</p>"
+      "description": "An OAuth client-credentials access token. Request a new token when needed; this flow does not use a customer refresh token."
     },
     {
       "name": "Content",
@@ -389,6 +565,10 @@
     {
       "name": "Vop",
       "description": "<p>When the verification of payee (VoP) result(s) of a banking file is not included in the Payment Initiation request,\nthe PSP can use this endpoint to download the result(s) of the VoP with the banking file id.</p>"
+    },
+    {
+      "name": "OAuth",
+      "description": "OAuth token requests use form encoding. See the product quickstart and /fundamentals/authentication for setup and renewal."
     }
   ]
 }

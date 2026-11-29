@@ -19,7 +19,7 @@ export const products: Product[] = [
     apiInfoSlug: "xs2a",
     name: "XS2A",
     description:
-      "Connect to any bank and access account information or initiate payment orders directly from users' bank accounts.",
+      "Access account data and initiate payments at supported banks using your own regulated payment-service credentials.",
   },
   {
     id: "isabel-connect",
@@ -46,7 +46,7 @@ export const products: Product[] = [
     id: "kube-kyc-consumer",
     apiInfoId: "kube-kyc-consumer",
     name: "Kube KYC Consumer",
-    description: "Consume KYC data from Kube.",
+    description: "Retrieve verified company, representative and beneficial-owner data from Kube for your KYC process.",
   },
   {
     id: "fi-interface",

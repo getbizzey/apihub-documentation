@@ -45,7 +45,7 @@ const config: Config = {
   url: "https://documentation.isabel.eu",
   baseUrl: "/",
   onBrokenLinks: "throw",
-  onBrokenAnchors: "warn",
+  onBrokenAnchors: "throw",
   favicon: "img/favicon.png",
 
   markdown: {
@@ -97,7 +97,7 @@ const config: Config = {
           type: "docSidebar",
           sidebarId: "fundamentals",
           position: "left",
-          label: "Fundamentals",
+          label: "Get started",
         },
         {
           type: "dropdown",
@@ -205,7 +205,25 @@ const config: Config = {
     ],
   ],
 
-  themes: ["docusaurus-theme-openapi-docs"],
+  themes: [
+    "docusaurus-theme-openapi-docs",
+    ["@easyops-cn/docusaurus-search-local", {
+      hashed: "filename",
+      docsRouteBasePath: "/",
+      indexBlog: false,
+      highlightSearchTermsOnTargetPage: true,
+      explicitSearchResultPath: true,
+      searchBarPosition: "right",
+      searchResultLimits: 10,
+      ignoreCssSelectors: ["[data-mcp-audience='agents']", ".theme-doc-version-badge", "textarea", "input", "select", "button", ".card"],
+      searchContextByPaths: [
+        { label: "Platform guides", path: "fundamentals" },
+        ...products.map((p) => ({ label: p.name, path: p.id })),
+        { label: "Support", path: "support" },
+      ],
+      useAllContextsWithNoSearchContext: true,
+    }],
+  ],
 };
 
 export default async function createConfig() {

@@ -24,11 +24,18 @@ const apiReference = (product: string, infoDocId: string): SidebarItemConfig => 
 
 const sidebars: SidebarsConfig = {
   fundamentals: [
+    "fundamentals/choose-a-product",
     "fundamentals/getting-started",
-    "fundamentals/go-live",
+    "fundamentals/authentication",
     "fundamentals/security",
+    "fundamentals/api-conventions",
+    "fundamentals/errors",
+    "fundamentals/testing",
     "fundamentals/versioning",
     "fundamentals/webhooks",
+    "fundamentals/webhook-keys",
+    "fundamentals/webhook-events",
+    "fundamentals/go-live",
   ],
 
   xs2a: [
@@ -79,12 +86,14 @@ const sidebars: SidebarsConfig = {
     "ponto-connect/go-live",
     "ponto-connect/faq",
     "ponto-connect/changelog",
+    "ponto-connect/migration-v2",
     apiReference("ponto-connect", "ponto-connect"),
   ],
 
   checkr: [
     "checkr/overview",
     "checkr/getting-started",
+    "checkr/limits",
     "checkr/go-live",
     "checkr/faq",
     "checkr/changelog",
@@ -106,6 +115,7 @@ const sidebars: SidebarsConfig = {
   "fi-interface": [
     "fi-interface/overview",
     "fi-interface/getting-started",
+    "fi-interface/workflow",
     "fi-interface/go-live",
     apiReference("fi-interface", "fi-interface"),
   ],

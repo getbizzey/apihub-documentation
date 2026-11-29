@@ -11,7 +11,7 @@ Once you hold a kyc dataset id for a main legal entity, this workflow covers pre
 
 KUBE allows you to preview the four domains of a main legal entity, paired with the verifiedAt values for each of the sections relevant to the domain, via [GET /datasets/{id}/domains](/kube-kyc-consumer/api/domain). KUBE will respond with the name of the domains, its nested sections and the verifiedAt value for each of the sections.
 
-As a consumer, this will allow you to determine whether the data in the domain sections is relevant to you, based on the verifiedAt value. The verifiedAt value is a Unix epoch timestamp.
+As a consumer, this will allow you to determine whether the data in the domain sections is relevant to you, based on the verifiedAt value. The published response examples express `verifiedAt` as milliseconds since the Unix epoch (for example `1601360975679`). Convert that value before comparing it with timestamps in seconds.
 
 ## Retrieve the data of each domain separately
 

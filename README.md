@@ -18,7 +18,7 @@ pnpm build        # regenerates the API reference, builds to ./build, and verifi
 | `docs/<product>/` | Functional docs per product: Overview, Getting Started, Workflows, Go Live, FAQ, Glossary, Changelog |
 | `docs/<product>/api/` | **Generated** API reference (git-ignored; do not edit) |
 | `docs/support/` | Support pages, incl. the HTTP Signature Generator (`src/components/HttpSignatureGenerator`) |
-| `static/openapi/<product>.json` | OpenAPI specs as delivered; also served as downloads |
+| `static/openapi/<product>.json` | Curated OpenAPI specs; also served as downloads |
 | `products.ts` | Product list used by the navbar, footer, homepage and API config |
 | `sidebars.ts` | Sidebar per section/product; each product sidebar ends with its API reference |
 | `redirects.ts` | Redirects from old documentation.isabel.eu URLs |
@@ -46,8 +46,7 @@ without adding duplicate content to the visible API pages.
 
 Every production build checks the indexed definitions against the prepared specs,
 including nested schema fields. Missing operations, schemas, or changed values fail
-the build. The current specs contain 128 operations and 166 schemas; the check
-discovers these from the specs rather than relying on fixed counts.
+the build. Counts are discovered from the specs rather than fixed in the check.
 
 Build and run the endpoint locally:
 
@@ -120,3 +119,53 @@ To add a product: add the spec, an entry in `products.ts` and a sidebar in `side
 `scripts/migration/` holds the one-off scripts used to crawl the old Vue site with headless Chrome
 (`crawl.py`) and convert it to Markdown with pandoc (`convert.py`). The Markdown in `docs/` is now the
 source of truth and has been edited since, so re-running `convert.py` will overwrite those edits.
+
+## Local documentation search
+
+The site uses `@easyops-cn/docusaurus-search-local`, following the Docusaurus
+[local-search integration](https://docusaurus.io/docs/search#using-local-search).
+The production build writes hashed search indexes into `build/`. No hosted search
+service or API key is needed. Command+K / Ctrl+K focuses the search field.
+Product contexts narrow results; the homepage searches all contexts. The search
+page also lets readers select contexts. Agent-only OpenAPI definitions are excluded
+from the human search index to avoid duplicate results.
+
+Search indexes are produced by `pnpm build`. Preview with `pnpm serve` to test
+search against the current content; `pnpm start` does not rebuild those indexes.
+
+## Documentation quality checks
+
+`pnpm build` also runs `pnpm verify:docs`: it checks JSON examples against their
+request/response schemas, the security guide's digest and RSA-PSS signature, empty
+Markdown navigation links, rendered links and anchors (including absolute URLs to
+this documentation host), image assets and local-search artifacts. Unmapped legacy
+API anchors fail during spec preparation rather than silently landing on an API
+introduction. `pnpm test` exercises signature verification and concurrent duplicate
+receipt in the downloadable webhook receiver.
+
+Update `static/openapi/` rather than generated files under `docs/*/api/`. These
+specs are curated documentation sources: keep the downloads and rendered reference
+consistent. The documentation review restored missing OAuth and XML operations
+from the original public site's definitions and checked OAuth/upload behavior
+against the official `ibanity-ruby` source. Nested fields previously exported as
+opaque objects were expanded from published response examples; they do not claim
+that every optional field is always returned.
+
+### Information requiring product-owner follow-up
+
+The guides explicitly identify these dependencies instead of inventing defaults:
+
+- Stable self-service Kube sandbox fixtures and FI Interface exchange fixtures.
+- PSP-side FI initiation/report-retrieval contracts, acceptance criteria and scope
+  assignments, which are agreed during onboarding.
+- Ponto background synchronization timezone; the guide avoids assuming one.
+- A guaranteed webhook retry schedule, maximum attempts and idempotency retention
+  windows, which the supplied product documentation does not define.
+- Complete endpoint-specific error payload contracts and optional-field guarantees.
+  Error descriptions are documented without inventing a shared response schema.
+- Current commercial, eligibility, certificate-policy and data-retention terms.
+  Review those with the product owners before changing the corresponding promises.
+
+When updating a guide, verify its quickstart, links, API version and sandbox/live
+behavior. Record the evidence for contract changes in the PR description. Screenshots
+must supplement written steps, and historical migrations belong on migration pages.

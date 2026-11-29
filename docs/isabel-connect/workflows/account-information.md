@@ -3,7 +3,7 @@ title: "Account Information"
 sidebar_position: 4
 ---
 
-All API calls to Isabel Connect require a valid access token. You can create an access token through the [dedicated endpoint](/isabel-connect/api/isabel-connect). The `client_id` and the `client_secret` are provided to you during the activation process of your Isabel Connect application. The refresh token is the one you obtained during the [user linking process](/isabel-connect/workflows/user-linking).
+All API calls to Isabel Connect require a valid access token. You can create an access token through the [dedicated endpoint](/isabel-connect/api/request-tokens). The `client_id` and the `client_secret` are provided to you during the activation process of your Isabel Connect application. The refresh token is the one you obtained during the [user linking process](/isabel-connect/workflows/user-linking).
 
 With this access token, you can then address the following endpoints of our API for account information:
 

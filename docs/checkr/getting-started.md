@@ -1,56 +1,84 @@
 ---
-title: "Checkr Getting Started"
-sidebar_label: "Getting Started"
+title: Checkr quickstart
+sidebar_label: Getting Started
 ---
 
-## Introduction
+Obtain a sandbox access token, then verify beneficiary details. You can use the same token to screen an invoice or request withholding payment details within its granted scopes.
 
-Before we start integrating Checkr service, make sure that you have created a sandbox application in the [developer portal](https://developer.isabel.eu) and set up Ibanity within your own application, as described in our [Fundamentals Getting Started](/fundamentals/getting-started) guide.
+## Before you begin
 
-## In the Developer Portal
+Complete [sandbox setup](/fundamentals/getting-started) and activate Checkr. In the product's **Security** tab, obtain the OAuth client ID and secret. Set `IBANITY_CLIENT_ID` and `IBANITY_CLIENT_SECRET` in your server environment. Check the [sandbox quotas](/checkr/limits) before running repeated tests.
 
-### OAuth2 Credentials {#oauth}
-
-Return to the application overview tab and click to view the Checkr product. Take note of the OAuth2 credentials you have to use in sandbox, you will have to pass them in your API calls to start screening invoices in the sandbox environment. Note that you do not need to specify any redirection URLs for Checkr.
-
-## In Your Application
-
-### Setup with a library {#-setup-with-a-library}
-
-Setup your oAuth API library to use the following information:
-
-- oAuth client ID : The client ID you received from the developer portal
-- oAuth client secret : The client secret you received from the developer portal
-- oAuth scope : use **checkr/invoice-check** and **checkr/beneficiary-check** as client scopes. These are custom scopes from Cognito, each granting access to the corresponding endpoint. The **withholding-payments-details** endpoint has no scope of its own and is covered by these two. Request only the scopes for the endpoints you actually use; if you omit the scope, the token is issued with all the scopes granted to your client.
-- oAuth grant type: client_credentials
-
-Make sure that the client_id and client_secret are passed by your library as **base64 encoded Basic authentication header**
-
-### Setup CURL {#-setup-curl}
-
-Here is an example retrieval of the access token based on cURL
+## 1. Request an access token {#oauth}
 
 ```bash
-curl -s -X POST https://api.ibanity.com/checkr/oauth2/token \
-    --cert certificate.pem:123456 \
-    --key private_key.pem  \
-    -H "Content-Type: application/x-www-form-urlencoded" \
-    -H "Accept: application/vnd.api+json" \
-    -H "Authorization: Basic HBhNjhwdW...aHJrNGc3cXFq"  \
-    --data-urlencode "scope=checkr/invoice-check checkr/beneficiary-check" \
-    -d "grant_type=client_credentials"
+curl --silent --show-error --fail-with-body \
+  --cert "$IBANITY_CERTIFICATE_PATH:$IBANITY_PASSPHRASE" \
+  --key "$IBANITY_KEY_PATH" \
+  --user "$IBANITY_CLIENT_ID:$IBANITY_CLIENT_SECRET" \
+  --header 'Content-Type: application/x-www-form-urlencoded' \
+  --header 'Accept: application/json' \
+  --data-urlencode 'grant_type=client_credentials' \
+  --data-urlencode 'scope=checkr/invoice-check checkr/beneficiary-check' \
+  "$IBANITY_API_BASE/checkr/oauth2/token" \
+  --output checkr-token.json
 ```
 
-The scope values are separated by a space, so they have to be form-encoded. `--data-urlencode` lets curl take care of it.
+`--user` constructs the Basic authentication header. Scopes are space-separated and form-encoded. Request only the scopes you use; omitting `scope` requests all scopes granted to your client. Withholding payment details has no separate scope and is covered by these Checkr scopes.
 
-Where the value after basic is the base64 encoded concatenation of the client_id, a colon and the client_secret
+The response contains `access_token`, `token_type` and `expires_in`. Extract the token:
 
 ```bash
-Authorization: Basic {base64(client_id:client_secret)}
+export IBANITY_ACCESS_TOKEN="$(python3 -c 'import json; print(json.load(open("checkr-token.json"))["access_token"])')"
 ```
 
-This returns an access_token that can be used in the calls to the invoice-check, beneficiary-check and withholding-payments-details endpoints until the expiry of the token.
+Keep this local credential file out of version control and remove it after testing. Request a new client-credentials token when needed; this flow does not use refresh tokens.
 
-### Explore our API {#explore-api}
+## 2. Verify a beneficiary
 
-That is it. You can now explore the [API documentation](/checkr/api/checkr) and start building the future of financial services! Should you have any problems, do not hesitate to contact our [Service Desk](/support/service-desk).
+Set `CHECKR_IBAN` and `CHECKR_BENEFICIARY_NAME` to the beneficiary details you are testing:
+
+```bash
+curl --silent --show-error --fail-with-body \
+  --cert "$IBANITY_CERTIFICATE_PATH:$IBANITY_PASSPHRASE" \
+  --key "$IBANITY_KEY_PATH" \
+  --header "Authorization: Bearer $IBANITY_ACCESS_TOKEN" \
+  --header 'Accept: application/json' \
+  --get --data-urlencode "iban=$CHECKR_IBAN" \
+  --data-urlencode "name=$CHECKR_BENEFICIARY_NAME" \
+  "$IBANITY_API_BASE/checkr/beneficiary-check"
+```
+
+A successful response contains `data.attributes.party_name_match`. `MTCH` means a match, `CMTC` a close match, `NMTC` no match, and `NOAP` that matching was not possible. A successful HTTP response does not itself mean the beneficiary matched. See [Beneficiary Check](/checkr/api/check-beneficiary) for enterprise-ID checks and conditional result fields.
+
+## 3. Screen an invoice
+
+Save a valid Peppol BIS 3.0 or conformant UBL.be invoice as `invoice.xml`, then send the raw file:
+
+```bash
+curl --silent --show-error --fail-with-body \
+  --cert "$IBANITY_CERTIFICATE_PATH:$IBANITY_PASSPHRASE" \
+  --key "$IBANITY_KEY_PATH" \
+  --header "Authorization: Bearer $IBANITY_ACCESS_TOKEN" \
+  --header 'Content-Type: application/xml' \
+  --header 'Accept: application/json' \
+  --data-binary @invoice.xml \
+  "$IBANITY_API_BASE/checkr/invoice-check"
+```
+
+The invoice must pass Peppol BIS 3.0 structural validation before it can be scored. A malformed or nonconformant document returns `400`. A scored result contains `data.attributes.code` and `failing_checks`:
+
+| Code | Application action |
+| --- | --- |
+| `GREEN` | No issue identified by the performed checks; continue your normal approval process |
+| `AMBER` | Show the findings for review |
+| `RED` | Flag the critical findings before payment approval |
+| `UNKNOWN` | Show that evaluation was unavailable; do not present it as a successful verification |
+
+Use the machine-readable check `name` and `code` for logic, and the `reason` for explanation. See the [invoice result schema](/checkr/api/schemas/invoicecheck).
+
+## Next steps
+
+- [Retrieve withholding payment details](/checkr/api/post-withholding-payments-details). Amounts are in eurocents; fiscal entries requiring an attestation omit the amount and communication.
+- Implement [rate-limit handling](/checkr/limits) and [error recovery](/fundamentals/errors).
+- Complete the [Checkr go-live checklist](/checkr/go-live).

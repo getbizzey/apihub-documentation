@@ -1,35 +1,15 @@
 ---
-title: "Support"
-sidebar_label: "Overview"
-sidebar_position: 1
+title: Developer support
+sidebar_label: Overview
 ---
 
-With great APIs comes a great support team!\
-\
-We have put a lot of effort in the documentation of our services and APIs, to ensure that your implementation will be quick, pleasant, and solid. Moreover, our support team is made up of passionate professionals, who always go the extra mile to assist you during your development.
+Find help for your integration or Developer Portal account.
 
-[](/support/developer-portal)
+| Need help with | Start here |
+| --- | --- |
+| A failed API request, TLS setup or authorization | [Errors and troubleshooting](/fundamentals/errors) |
+| A request signature | [HTTP signature guide](/fundamentals/security#http-signature) and [signature generator](/support/http-signature-generator) |
+| Developer Portal access, teams or roles | [Developer Portal support](/support/developer-portal) |
+| Activation, sandbox fixtures or an unresolved integration issue | [Contact the Service Desk](/support/service-desk) |
 
-#### Developer Portal
-
-Are you looking for help on our developer portal?
-
-[](/support/service-desk)
-
-#### Service Desk
-
-Our support team is available during Belgian business hours (09h00-17h00).
-
-### Need more help?
-
-[](/)
-
-#### Meet Isabel API Hub
-
-Isabel API Hub is your single point of entry to all the APIs exposed by Isabel.
-
-[](https://developer.isabel.eu/)
-
-#### Sign-in
-
-Sign-in to the Isabel API Hub developer portal.
+Use the search field (Command+K on macOS, Ctrl+K on other systems) to find a guide or API endpoint. Product context helps narrow results; use the full search page to adjust the context.

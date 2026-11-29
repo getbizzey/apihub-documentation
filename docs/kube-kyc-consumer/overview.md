@@ -4,21 +4,6 @@ sidebar_label: "Overview"
 sidebar_position: 1
 ---
 
-## Glossary
-
-| Term | Description |
-|----|----|
-| Consumer | A platform user that is only able to consume data |
-| Contributor | A platform user that is able to consume and provide data |
-| KYC dataset | A dataset within KUBE that holds data about the legal entity |
-| Legal entity | A kyc dataset within KUBE |
-| Main legal entity | A stand-alone kyc dataset that is not referenced by another kyc dataset |
-| Related legal entity | A kyc dataset that is known in the context of, and as such, is referenced by another kyc dataset |
-| Natural person, natural person dataset | A resource within KUBE that holds data relevant to the natural person |
-| Evidence | A file, document |
-| Grant | An access grant that represents a legitimate interest in the dataset and its data relevant to the legal entities and natural persons |
-| Domain | A collection of sections of a kyc dataset that have business value |
-
 ## Setting the scene
 
 As a bank, financial institution or any other company required to apply AML/KYC processes for your customers, Kube can help make your processes more efficient by providing verified customer data on your clients.
@@ -33,13 +18,13 @@ The diagram below visualizes the overall lifecycle of KYC data in the Kube ecosy
 
 ### Main legal entity
 
-A main legal entity is a kyc dataset that is not referenced by another kyc dataset. Whether a kyc dataset is a main legal entity or a related legal entity is determined by the context. A related legal entity is always referenced by a main legal entity. A main legal entity does not always have to reference a related legal entity. This is dependant on the business data.
+A main legal entity is a kyc dataset that is not referenced by another kyc dataset. Whether a kyc dataset is a main legal entity or a related legal entity is determined by the context. A related legal entity is always referenced by a main legal entity. A main legal entity does not always have to reference a related legal entity. This is dependent on the business data.
 
 As a KUBE consumer, you will only request grants to access main legal entities, and as such, you will only read main legal entities, paired with the nested objects in the same response that KUBE provides to your read request.
 
 ### Related legal entity
 
-A related legal entity is a kyc dataset that is referenced by another kyc dataset. Whether a kyc dataset is a main legal entity or a related legal entity is determined by the context. A related legal entity is always referenced by a main legal entity. A main legal entity does not always have to reference a related legal entity. This is dependant on the business data. A related legal entity is, in essence, a legal representative that is ultimately represented by a permanent representative, being a natural person.
+A related legal entity is a kyc dataset that is referenced by another kyc dataset. Whether a kyc dataset is a main legal entity or a related legal entity is determined by the context. A related legal entity is always referenced by a main legal entity. A main legal entity does not always have to reference a related legal entity. This is dependent on the business data. A related legal entity is, in essence, a legal representative that is ultimately represented by a permanent representative, being a natural person.
 
 The data for a related legal entity is limited to the sections companyCd and AddressOfficial. In essence, it is a very limited kyc dataset.
 
@@ -64,3 +49,18 @@ The evidences that are relevant to the legal entity. These are referenced by UUI
 #### Natural person evidences
 
 The evidences that are relevant to the natural person. These are referenced by UUID from the respective evidence fields in the natural person object.
+
+## Glossary
+
+| Term | Description |
+|----|----|
+| Consumer | A platform user that is only able to consume data |
+| Contributor | A platform user that is able to consume and provide data |
+| KYC dataset | A dataset within KUBE that holds data about the legal entity |
+| Legal entity | A kyc dataset within KUBE |
+| Main legal entity | A stand-alone kyc dataset that is not referenced by another kyc dataset |
+| Related legal entity | A kyc dataset that is known in the context of, and as such, is referenced by another kyc dataset |
+| Natural person, natural person dataset | A resource within KUBE that holds data relevant to the natural person |
+| Evidence | A file, document |
+| Grant | An access grant that represents a legitimate interest in the dataset and its data relevant to the legal entities and natural persons |
+| Domain | A collection of sections of a kyc dataset that have business value |

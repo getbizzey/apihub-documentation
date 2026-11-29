@@ -2,7 +2,7 @@
 /**
  * Normalise the OpenAPI specs in static/openapi/ for docusaurus-plugin-openapi-docs.
  *
- * The source specs are kept exactly as delivered (they are also offered as downloads).
+ * The curated source specs are also offered as downloads.
  * This script writes adjusted copies to .openapi/ (git-ignored) which the plugin reads:
  *
  *  - Links to the legacy site (https://documentation.isabel.eu/<product>/api#<anchor>,
@@ -21,6 +21,20 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const srcDir = path.join(root, "static", "openapi");
 const outDir = path.join(root, ".openapi");
 const legacyAnchors = JSON.parse(fs.readFileSync(path.join(root, "scripts", "legacy-anchors.json"), "utf8"));
+const unresolved = new Set();
+const specialApiLinks = {
+  "list-keys": "/fundamentals/webhook-keys#list-keys",
+  "create-access-token": "request-tokens",
+  "request-access-token": "request-tokens",
+  "request-initial-tokens": "request-tokens",
+  "request-client-access-token": "request-tokens",
+  "create-refresh-token": "request-tokens",
+  "revoke-refresh-token": "revoke-token",
+  "access-token": "request-tokens",
+  "refresh-token": "request-tokens",
+  "token": "request-tokens",
+  "sync": "/fundamentals/errors",
+};
 
 /** Explicit operationId renames for doc-id collisions (`<product>.<operationId>`). */
 const OPERATION_ID_OVERRIDES = {
@@ -39,7 +53,15 @@ const kebabCase = (s) =>
 function buildIndex(spec, product) {
   const anchors = new Map(); // legacy anchor -> doc id
   const tagIds = new Set((spec.tags ?? []).map((t) => kebabCase(t.name)));
-  for (const t of spec.tags ?? []) anchors.set(kebabCase(t.name), kebabCase(t.name));
+  for (const t of spec.tags ?? []) {
+    // The OpenAPI plugin creates a tag page only when operations use that tag.
+    const used = Object.values(spec.paths).some((item) => Object.values(item).some((op) => op?.tags?.includes(t.name)));
+    if (used) anchors.set(kebabCase(t.name), kebabCase(t.name));
+  }
+  for (const name of Object.keys(spec.components?.schemas ?? {})) {
+    const target = `schemas/${name.replace(" ", "-").toLowerCase().replaceAll("_", "-")}`;
+    if (!anchors.has(kebabCase(name))) anchors.set(kebabCase(name), target);
+  }
   for (const item of Object.values(spec.paths ?? {})) {
     for (const op of Object.values(item)) {
       if (!op || typeof op !== "object" || !op.operationId) continue;
@@ -60,8 +82,15 @@ function apiLink(indexes, product, anchor) {
   const idx = indexes[product];
   if (!idx) return null;
   if (anchor) {
+    const special = specialApiLinks[anchor];
+    if (special?.startsWith("/")) return special;
+    if (special && idx.anchors.has(special)) return `/${product}/api/${idx.anchors.get(special)}`;
     const candidates = [anchor, ...["-object", "-attributes", "-relationships", "-links", "-meta"].map((s) => anchor.replace(new RegExp(`${s}$`), ""))];
     for (const a of candidates) if (idx.anchors.has(a)) return `/${product}/api/${idx.anchors.get(a)}`;
+    // Field/table anchors resolve to their enclosing resource or operation, never the introduction.
+    const parent = [...idx.anchors.keys()].filter((key) => anchor.startsWith(`${key}-`)).sort((a, b) => b.length - a.length)[0];
+    if (parent) return `/${product}/api/${idx.anchors.get(parent)}`;
+    unresolved.add(`${product}#${anchor}`);
   }
   return `/${product}/api/${idx.infoId}`;
 }
@@ -79,9 +108,14 @@ function rewriteUrl(url, product, indexes) {
     return seg[0] === "api" ? apiLink(indexes, product, anchor) : "/";
   }
   const [pid, kind = "products"] = seg;
+  if (pid === "webhooks" && kind === "api") return "/fundamentals/webhook-keys#list-keys";
   if (FUNDAMENTALS.has(pid) && seg.length === 1) return `/fundamentals/${pid}${anchor ? `#${anchor}` : ""}`;
   if (!indexes[pid]) return url;
-  if (kind === "api") return apiLink(indexes, pid, anchor);
+  if (kind === "api") {
+    // Preserve already migrated endpoint paths; only old /api#anchor links need resolving.
+    if (seg.length > 2) return `/${seg.join("/")}${anchor ? `#${anchor}` : ""}`;
+    return apiLink(indexes, pid, anchor);
+  }
   if (kind === "products" || kind === "services") {
     return (anchor && legacyAnchors[`${pid}#${anchor}`]) || `/${pid}/overview`;
   }
@@ -153,4 +187,7 @@ for (const [product, spec] of Object.entries(specs)) {
   walk(spec, (d) => fixDescription(d, product, indexes));
   fs.writeFileSync(path.join(outDir, `${product}.json`), JSON.stringify(spec, null, 2));
   console.log(`prepared ${product}`);
+}
+if (unresolved.size) {
+  throw new Error(`Unmapped legacy API links (add an explicit destination):\n${[...unresolved].sort().join("\n")}`);
 }

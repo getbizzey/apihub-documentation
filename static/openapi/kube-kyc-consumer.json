@@ -1,9 +1,9 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "Kube Kyc Consumer",
+    "title": "Kube KYC Consumer",
     "version": "1",
-    "description": "For more info, please refer to the documentation: https://documentation.isabel.eu/kube-kyc-consumer/"
+    "description": "Start with the [Kube KYC Consumer quickstart](/kube-kyc-consumer/getting-started) to configure credentials and make your first sandbox request.\n\nBase URL: `https://api.ibanity.com/kube-kyc-consumer`. All requests require a client TLS certificate. See [authentication and environments](/fundamentals/authentication) for tokens and request-signing requirements, and [API conventions](/fundamentals/api-conventions) for encoding, pagination and retries.\n\nFor service capabilities, see the [product overview](/kube-kyc-consumer/overview)."
   },
   "servers": [
     {
@@ -44,11 +44,38 @@
                 "schema": {
                   "$ref": "#/components/schemas/portfolio_collection"
                 },
-                "example": "{\"data\":[{\"attributes\":{\"enterpriseNumber\":\"0123456789\",\"kycDatasetId\":\"022ddd03-f40f-451a-b217-c4ff6b9412c9\"},\"id\":\"0123456789\",\"type\":\"dataset-grant\"}],\"meta\":{\"paging\":{\"page\":0,\"pageSize\":2,\"total\":1}}}"
+                "example": {
+                  "data": [
+                    {
+                      "attributes": {
+                        "enterpriseNumber": "0123456789",
+                        "kycDatasetId": "022ddd03-f40f-451a-b217-c4ff6b9412c9"
+                      },
+                      "id": "0123456789",
+                      "type": "dataset-grant"
+                    }
+                  ],
+                  "meta": {
+                    "paging": {
+                      "page": 0,
+                      "pageSize": 2,
+                      "total": 1
+                    }
+                  }
+                }
               }
             }
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "<p>A Portfolio is a list of legal entities on KUBE for which the consumer has successfully obtained an access grant. Each grant represents a confirmed legitimate business interest, authorizing the consumer to read the KYC data of that legal entity.</p>"
       }
     },
     "/datasets/{id}/domains": {
@@ -58,8 +85,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "string",
-            "format": "uuid"
+            "type": "string"
           }
         }
       ],
@@ -77,11 +103,93 @@
                 "schema": {
                   "$ref": "#/components/schemas/domain_single"
                 },
-                "example": "{\"data\":{\"attributes\":{\"coreDomain\":{\"addressOfficial\":{\"verifiedAt\":1601360975679},\"companyCd\":{\"verifiedAt\":1601360975679},\"contactCompany\":{\"verifiedAt\":1601360975679},\"foreignRevenues\":{\"verifiedAt\":1601360975679},\"incorporationInformation\":{\"verifiedAt\":1601360975679},\"incorporationStatus\":{\"verifiedAt\":1601360975679},\"principalActivity\":{\"verifiedAt\":1601360975679},\"principalActivity2025\":{\"verifiedAt\":1601360975679},\"secondaryActivity\":{\"verifiedAt\":1601360975679},\"secondaryActivity2025\":{\"verifiedAt\":1601360975679},\"statutes\":{\"verifiedAt\":1601360975679}},\"enterpriseNumber\":\"1022188823\",\"extendedDomain\":{\"legalRepresentatives\":[{\"verifiedAt\":1601360975679}],\"uboOrgChart\":{\"verifiedAt\":1601360975679},\"ultimateBeneficialOwners\":{\"verifiedAt\":1601360975679}},\"stockDomain\":{\"stockInfo\":{\"isListedOrAffiliate\":true,\"verifiedAt\":1601360975679}},\"taxDomain\":{\"taxFatcaCrs\":{\"verifiedAt\":1601360975679},\"taxInfo\":{\"verifiedAt\":1601360975679},\"taxLei\":{\"verifiedAt\":1601360975679}}},\"id\":\"cee32b15-531f-4923-9e11-f2004bc24bd3\",\"type\":\"dataset-domains-overview\"}}"
+                "example": {
+                  "data": {
+                    "attributes": {
+                      "coreDomain": {
+                        "addressOfficial": {
+                          "verifiedAt": 1601360975679
+                        },
+                        "companyCd": {
+                          "verifiedAt": 1601360975679
+                        },
+                        "contactCompany": {
+                          "verifiedAt": 1601360975679
+                        },
+                        "foreignRevenues": {
+                          "verifiedAt": 1601360975679
+                        },
+                        "incorporationInformation": {
+                          "verifiedAt": 1601360975679
+                        },
+                        "incorporationStatus": {
+                          "verifiedAt": 1601360975679
+                        },
+                        "principalActivity": {
+                          "verifiedAt": 1601360975679
+                        },
+                        "principalActivity2025": {
+                          "verifiedAt": 1601360975679
+                        },
+                        "secondaryActivity": {
+                          "verifiedAt": 1601360975679
+                        },
+                        "secondaryActivity2025": {
+                          "verifiedAt": 1601360975679
+                        },
+                        "statutes": {
+                          "verifiedAt": 1601360975679
+                        }
+                      },
+                      "enterpriseNumber": "1022188823",
+                      "extendedDomain": {
+                        "legalRepresentatives": [
+                          {
+                            "verifiedAt": 1601360975679
+                          }
+                        ],
+                        "uboOrgChart": {
+                          "verifiedAt": 1601360975679
+                        },
+                        "ultimateBeneficialOwners": {
+                          "verifiedAt": 1601360975679
+                        }
+                      },
+                      "stockDomain": {
+                        "stockInfo": {
+                          "isListedOrAffiliate": true,
+                          "verifiedAt": 1601360975679
+                        }
+                      },
+                      "taxDomain": {
+                        "taxFatcaCrs": {
+                          "verifiedAt": 1601360975679
+                        },
+                        "taxInfo": {
+                          "verifiedAt": 1601360975679
+                        },
+                        "taxLei": {
+                          "verifiedAt": 1601360975679
+                        }
+                      }
+                    },
+                    "id": "cee32b15-531f-4923-9e11-f2004bc24bd3",
+                    "type": "dataset-domains-overview"
+                  }
+                }
               }
             }
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "<p>A collection of sections that provides collective business value.</p>"
       }
     },
     "/datasets/{id}/domains/core": {
@@ -91,8 +199,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "string",
-            "format": "uuid"
+            "type": "string"
           }
         }
       ],
@@ -110,11 +217,200 @@
                 "schema": {
                   "$ref": "#/components/schemas/coreDomain_single"
                 },
-                "example": "{\"data\":{\"attributes\":{\"addressOfficial\":{\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"kycDatasetId\":\"cee32b15-531f-4923-9e11-f2004bc24bd3\",\"metaData\":{\"verifiedAt\":1601360975679},\"officialAddressCountry\":\"BE\",\"officialAddressMailbox\":\"2\",\"officialAddressNumber\":\"1\",\"officialAddressStreet\":\"Kerkstraat\",\"officialAddressTownCity\":\"Brussel\",\"officialAddressZipCode\":\"1000\"},\"companyCd\":{\"countryOfIncorporation\":\"BE\",\"enterpriseNumber\":\"1022188823\",\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"kycDatasetId\":\"cee32b15-531f-4923-9e11-f2004bc24bd3\",\"legalForm\":\"610\",\"legalFormExplanation\":\"Explanation of the legalForm\",\"legalName\":\"Coffee corp.\",\"metaData\":{\"verifiedAt\":1601360975679}},\"contactCompany\":{\"entityEmailAddress\":[\"kube@isabel.be\"],\"entityFixedTelephone\":[{\"number\":\"00449329593421\"}],\"entityMobilePhone\":[{\"number\":\"00449329593421\"}],\"entityWebsite\":[\"www.kube.be\"],\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"kycDatasetId\":\"cee32b15-531f-4923-9e11-f2004bc24bd3\",\"metaData\":{\"verifiedAt\":1601360975679}},\"foreignRevenues\":{\"doesTheClientHaveRevenuesOutsideBelgium\":true,\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"kycDatasetId\":\"cee32b15-531f-4923-9e11-f2004bc24bd3\",\"metaData\":{\"verifiedAt\":1601360975679}},\"incorporationInformation\":{\"copyOfTheRoyalDecree\":{\"expiryDate\":\"1979-01-01\",\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"issueDate\":\"1979-01-01\",\"name\":\"FileName for_principalActivityProofOfLicense.pdf\",\"validUntilRevoked\":true},\"entityLanguage\":\"NL\",\"id\":\"9a055bf2-3428-4ac4-a70c-e4292220cbda\",\"incorporationDate\":\"1979-01-01\",\"judgementFromTheCourt\":{\"expiryDate\":\"1979-01-01\",\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"issueDate\":\"1979-01-01\",\"name\":\"FileName for_principalActivityProofOfLicense.pdf\",\"validUntilRevoked\":true},\"kycDatasetId\":\"cee32b15-531f-4923-9e11-f2004bc24bd3\",\"metaData\":{\"verifiedAt\":1601360975679},\"proofOfRecognitionAsMutuality\":{\"expiryDate\":\"1979-01-01\",\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"issueDate\":\"1979-01-01\",\"name\":\"FileName for_principalActivityProofOfLicense.pdf\",\"validUntilRevoked\":true},\"vat\":\"BE1022188823\"},\"incorporationStatus\":{\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"incorporationStatus\":\"00\",\"kycDatasetId\":\"cee32b15-531f-4923-9e11-f2004bc24bd3\",\"metaData\":{\"verifiedAt\":1601360975679}},\"principalActivity\":{\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"kycDatasetId\":\"cee32b15-531f-4923-9e11-f2004bc24bd3\",\"metaData\":{\"verifiedAt\":1601360975679},\"principalActivityExplanation\":\"custom explanation\",\"principalActivityProofOfLicense\":{\"expiryDate\":\"1979-01-01\",\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"issueDate\":\"1979-01-01\",\"name\":\"FileName for_principalActivityProofOfLicense.pdf\",\"validUntilRevoked\":true},\"principalCodeOfActivity\":\"73110\"},\"principalActivity2025\":{\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"kycDatasetId\":\"cee32b15-531f-4923-9e11-f2004bc24bd3\",\"metaData\":{\"verifiedAt\":1601360975679},\"principalActivityExplanation\":\"custom explanation\",\"principalActivityProofOfLicense\":{\"expiryDate\":\"1979-01-01\",\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"issueDate\":\"1979-01-01\",\"name\":\"FileName for_principalActivityProofOfLicense.pdf\",\"validUntilRevoked\":true},\"principalCodeOfActivity\":\"73110\"},\"secondaryActivity\":{\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"kycDatasetId\":\"cee32b15-531f-4923-9e11-f2004bc24bd3\",\"metaData\":{\"verifiedAt\":1601360975679},\"secondaryActivityExplanation\":\"custom explanation\",\"secondaryActivityProofOfLicense\":{\"expiryDate\":\"1979-01-01\",\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"issueDate\":\"1979-01-01\",\"name\":\"FileName for_principalActivityProofOfLicense.pdf\",\"validUntilRevoked\":true},\"secondaryCodeOfActivity\":\"23700\"},\"secondaryActivity2025\":{\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"kycDatasetId\":\"cee32b15-531f-4923-9e11-f2004bc24bd3\",\"metaData\":{\"verifiedAt\":1601360975679},\"secondaryActivityExplanation\":\"custom explanation\",\"secondaryActivityProofOfLicense\":{\"expiryDate\":\"1979-01-01\",\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"issueDate\":\"1979-01-01\",\"name\":\"FileName for_principalActivityProofOfLicense.pdf\",\"validUntilRevoked\":true},\"secondaryCodeOfActivity\":\"23910\"},\"statutes\":{\"bylawsPublications\":{\"expiryDate\":\"1979-01-01\",\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"issueDate\":\"1979-01-01\",\"name\":\"FileName for_principalActivityProofOfLicense.pdf\",\"validUntilRevoked\":true},\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"kycDatasetId\":\"cee32b15-531f-4923-9e11-f2004bc24bd3\",\"metaData\":{\"verifiedAt\":1601360975679}}},\"id\":\"cee32b15-531f-4923-9e11-f2004bc24bd3\",\"type\":\"dataset-core-domain\"}}"
+                "example": {
+                  "data": {
+                    "attributes": {
+                      "addressOfficial": {
+                        "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                        "kycDatasetId": "cee32b15-531f-4923-9e11-f2004bc24bd3",
+                        "metaData": {
+                          "verifiedAt": 1601360975679
+                        },
+                        "officialAddressCountry": "BE",
+                        "officialAddressMailbox": "2",
+                        "officialAddressNumber": "1",
+                        "officialAddressStreet": "Kerkstraat",
+                        "officialAddressTownCity": "Brussel",
+                        "officialAddressZipCode": "1000"
+                      },
+                      "companyCd": {
+                        "countryOfIncorporation": "BE",
+                        "enterpriseNumber": "1022188823",
+                        "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                        "kycDatasetId": "cee32b15-531f-4923-9e11-f2004bc24bd3",
+                        "legalForm": "610",
+                        "legalFormExplanation": "Explanation of the legalForm",
+                        "legalName": "Coffee corp.",
+                        "metaData": {
+                          "verifiedAt": 1601360975679
+                        }
+                      },
+                      "contactCompany": {
+                        "entityEmailAddress": [
+                          "kube@isabel.be"
+                        ],
+                        "entityFixedTelephone": [
+                          {
+                            "number": "00449329593421"
+                          }
+                        ],
+                        "entityMobilePhone": [
+                          {
+                            "number": "00449329593421"
+                          }
+                        ],
+                        "entityWebsite": [
+                          "www.kube.be"
+                        ],
+                        "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                        "kycDatasetId": "cee32b15-531f-4923-9e11-f2004bc24bd3",
+                        "metaData": {
+                          "verifiedAt": 1601360975679
+                        }
+                      },
+                      "foreignRevenues": {
+                        "doesTheClientHaveRevenuesOutsideBelgium": true,
+                        "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                        "kycDatasetId": "cee32b15-531f-4923-9e11-f2004bc24bd3",
+                        "metaData": {
+                          "verifiedAt": 1601360975679
+                        }
+                      },
+                      "incorporationInformation": {
+                        "copyOfTheRoyalDecree": {
+                          "expiryDate": "1979-01-01",
+                          "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                          "issueDate": "1979-01-01",
+                          "name": "FileName for_principalActivityProofOfLicense.pdf",
+                          "validUntilRevoked": true
+                        },
+                        "entityLanguage": "NL",
+                        "id": "9a055bf2-3428-4ac4-a70c-e4292220cbda",
+                        "incorporationDate": "1979-01-01",
+                        "judgementFromTheCourt": {
+                          "expiryDate": "1979-01-01",
+                          "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                          "issueDate": "1979-01-01",
+                          "name": "FileName for_principalActivityProofOfLicense.pdf",
+                          "validUntilRevoked": true
+                        },
+                        "kycDatasetId": "cee32b15-531f-4923-9e11-f2004bc24bd3",
+                        "metaData": {
+                          "verifiedAt": 1601360975679
+                        },
+                        "proofOfRecognitionAsMutuality": {
+                          "expiryDate": "1979-01-01",
+                          "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                          "issueDate": "1979-01-01",
+                          "name": "FileName for_principalActivityProofOfLicense.pdf",
+                          "validUntilRevoked": true
+                        },
+                        "vat": "BE1022188823"
+                      },
+                      "incorporationStatus": {
+                        "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                        "incorporationStatus": "00",
+                        "kycDatasetId": "cee32b15-531f-4923-9e11-f2004bc24bd3",
+                        "metaData": {
+                          "verifiedAt": 1601360975679
+                        }
+                      },
+                      "principalActivity": {
+                        "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                        "kycDatasetId": "cee32b15-531f-4923-9e11-f2004bc24bd3",
+                        "metaData": {
+                          "verifiedAt": 1601360975679
+                        },
+                        "principalActivityExplanation": "custom explanation",
+                        "principalActivityProofOfLicense": {
+                          "expiryDate": "1979-01-01",
+                          "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                          "issueDate": "1979-01-01",
+                          "name": "FileName for_principalActivityProofOfLicense.pdf",
+                          "validUntilRevoked": true
+                        },
+                        "principalCodeOfActivity": "73110"
+                      },
+                      "principalActivity2025": {
+                        "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                        "kycDatasetId": "cee32b15-531f-4923-9e11-f2004bc24bd3",
+                        "metaData": {
+                          "verifiedAt": 1601360975679
+                        },
+                        "principalActivityExplanation": "custom explanation",
+                        "principalActivityProofOfLicense": {
+                          "expiryDate": "1979-01-01",
+                          "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                          "issueDate": "1979-01-01",
+                          "name": "FileName for_principalActivityProofOfLicense.pdf",
+                          "validUntilRevoked": true
+                        },
+                        "principalCodeOfActivity": "73110"
+                      },
+                      "secondaryActivity": {
+                        "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                        "kycDatasetId": "cee32b15-531f-4923-9e11-f2004bc24bd3",
+                        "metaData": {
+                          "verifiedAt": 1601360975679
+                        },
+                        "secondaryActivityExplanation": "custom explanation",
+                        "secondaryActivityProofOfLicense": {
+                          "expiryDate": "1979-01-01",
+                          "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                          "issueDate": "1979-01-01",
+                          "name": "FileName for_principalActivityProofOfLicense.pdf",
+                          "validUntilRevoked": true
+                        },
+                        "secondaryCodeOfActivity": "23700"
+                      },
+                      "secondaryActivity2025": {
+                        "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                        "kycDatasetId": "cee32b15-531f-4923-9e11-f2004bc24bd3",
+                        "metaData": {
+                          "verifiedAt": 1601360975679
+                        },
+                        "secondaryActivityExplanation": "custom explanation",
+                        "secondaryActivityProofOfLicense": {
+                          "expiryDate": "1979-01-01",
+                          "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                          "issueDate": "1979-01-01",
+                          "name": "FileName for_principalActivityProofOfLicense.pdf",
+                          "validUntilRevoked": true
+                        },
+                        "secondaryCodeOfActivity": "23910"
+                      },
+                      "statutes": {
+                        "bylawsPublications": {
+                          "expiryDate": "1979-01-01",
+                          "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                          "issueDate": "1979-01-01",
+                          "name": "FileName for_principalActivityProofOfLicense.pdf",
+                          "validUntilRevoked": true
+                        },
+                        "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                        "kycDatasetId": "cee32b15-531f-4923-9e11-f2004bc24bd3",
+                        "metaData": {
+                          "verifiedAt": 1601360975679
+                        }
+                      }
+                    },
+                    "id": "cee32b15-531f-4923-9e11-f2004bc24bd3",
+                    "type": "dataset-core-domain"
+                  }
+                }
               }
             }
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "<p>The core domain that consists of the sections incorporationStatus, companyCd, incorporationInformation, addressOfficial, contactCompany, statutes, principalActivity, secondaryActivity, principalActivity2025, secondaryActivity2025, foreignRevenues.</p>"
       }
     },
     "/datasets/{id}/domains/extended": {
@@ -124,8 +420,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "string",
-            "format": "uuid"
+            "type": "string"
           }
         }
       ],
@@ -143,11 +438,290 @@
                 "schema": {
                   "$ref": "#/components/schemas/extendedDomain_single"
                 },
-                "example": "{\"data\":{\"attributes\":{\"legalRepresentatives\":[{\"id\":\"7ec7ff93-a1ad-4994-82eb-30ea336176a5\",\"mandate\":{\"endOfMandate\":\"2032-11-06\",\"legalRepresentativeFunction\":\"10011\",\"validUntilRevoked\":false},\"metaData\":{\"verifiedAt\":1601360975679},\"naturalPerson\":{\"address\":{\"country\":\"BE\",\"mailBox\":\"B\",\"metaData\":{\"verifiedAt\":1764058988623},\"number\":\"174\",\"proofOfAddress\":\"3570536e-06a2-44ae-9ec8-a28b86fced52\",\"street\":\"Rue Picard\",\"townCity\":\"Molenbeek-Saint-Jean\",\"zipCode\":\"1180\"},\"attributes\":{\"civilStatus\":\"1\",\"juridicalStatus\":\"1\",\"language\":\"NL\",\"metaData\":{\"verifiedAt\":1764058988623},\"sex\":\"M\"},\"contact\":{\"email\":\"Johndoe@isabel.be\",\"fixedPhoneNumber\":{\"number\":\"003211998724\"},\"metaData\":{\"verifiedAt\":1764058988623},\"mobilePhoneNumber\":{\"number\":\"0032474741985\"}},\"fatcaCrs\":{\"certificateOfLossOfNationalityOfTheUnitedStates\":null,\"metaData\":{\"verifiedAt\":1764058988623},\"taxResidences\":[{\"countryOfTaxResidence\":\"BE\",\"taxIdNumberTin\":\"91020713528\"}],\"w8BenForm\":null},\"governmentRegistrationNumbers\":{\"civicRegistrationNumberNrn\":\"91020713528\",\"metaData\":{\"verifiedAt\":1764058988623}},\"identity\":{\"cityTownOfBirth\":\"Oosterzele\",\"countryOfBirth\":\"BE\",\"dateOfBirth\":\"1991-02-07\",\"firstName\":\"John\",\"lastName\":\"Doe\",\"metaData\":{\"verifiedAt\":1764058988623},\"nationality\":[\"BE\"],\"nextFirstNames\":[\"Merel\",\"Stef\"]},\"metaData\":{\"verifiedAt\":1764058988623},\"naturalPersonId\":\"2f9d4885-6af8-415a-a266-1f8e8dc3df5d\",\"politicallyExposedPerson\":{\"isPoliticallyExposedPerson\":false,\"metaData\":{\"verifiedAt\":1764058988623},\"typeOfPoliticallyExposedPerson\":null},\"proofOfId\":{\"expirationDate\":\"2029-09-27\",\"idPhoto\":\"29947b47-c163-407c-98f5-26f752d0fad5\",\"metaData\":{\"verifiedAt\":1764058988623},\"passportNumberIdCardNumber\":\"592579423622\",\"proofOfIdentity\":\"33947b47-c163-407c-98f5-26f752d0fad5\",\"signature\":\"11947b47-c163-407c-98f5-26f752d0fad5\",\"typeOfProof\":\"2\"},\"proxyId\":null,\"role\":\"LEGAL_REPRESENTATIVE\"},\"representsRelatedLegalEntity\":{\"coreDomain\":{\"addressOfficial\":{\"id\":\"c9c0a140-5d77-4e02-8042-5c2ad4e2d638\",\"kycDatasetId\":\"45ffe2a0-344a-4ae8-be4f-0921bf37e6cc\",\"metaData\":{\"verifiedAt\":1764058988623},\"officialAddressCountry\":\"BE\",\"officialAddressMailbox\":\"A\",\"officialAddressNumber\":\"16\",\"officialAddressStreet\":\"Rijksweg\",\"officialAddressTownCity\":\"Bornem\",\"officialAddressZipCode\":\"2880\"},\"companyCd\":{\"countryOfIncorporation\":\"BE\",\"enterpriseNumber\":\"1022077716\",\"id\":\"88bb9281-2973-46d5-8492-bab82567ffa1\",\"kycDatasetId\":\"45ffe2a0-344a-4ae8-be4f-0921bf37e6cc\",\"legalForm\":\"610\",\"legalFormExplanation\":null,\"legalName\":\"Related Isa\",\"metaData\":{\"verifiedAt\":1764058988623}}},\"kycDatasetId\":\"cee32b15-531f-4923-9e11-f2004bc24bd3\"}}],\"uboOrgChart\":{\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"kycDatasetId\":\"cee32b15-531f-4923-9e11-f2004bc24bd3\",\"metaData\":{\"verifiedAt\":1601360975679},\"proofOfOwnership\":{\"expiryDate\":\"1979-01-01\",\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"issueDate\":\"1979-01-01\",\"name\":\"FileName for_proofOfOwnership.pdf\",\"validUntilRevoked\":true},\"uboOrgChart\":{\"expiryDate\":\"1979-01-01\",\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"issueDate\":\"1979-01-01\",\"name\":\"FileName for_uboOrgChart.pdf\",\"validUntilRevoked\":true},\"uboOrgChartPresent\":true},\"ultimateBeneficialOwners\":{\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"kycDatasetId\":\"cee32b15-531f-4923-9e11-f2004bc24bd3\",\"metaData\":{\"verifiedAt\":1601360975679},\"ultimateBeneficialOwners\":[{\"naturalPerson\":{\"address\":{\"country\":\"BE\",\"mailBox\":\"B\",\"metaData\":{\"verifiedAt\":1764058988623},\"number\":\"174\",\"proofOfAddress\":\"3570536e-06a2-44ae-9ec8-a28b86fced52\",\"street\":\"Rue Picard\",\"townCity\":\"Molenbeek-Saint-Jean\",\"zipCode\":\"1180\"},\"contact\":{\"email\":\"Jane@isabeltest.be\",\"fixedPhoneNumber\":{\"number\":\"003211998724\"},\"metaData\":{\"verifiedAt\":1764058988623},\"mobilePhoneNumber\":{\"number\":\"0032474741985\"}},\"fatcaCrs\":{\"certificateOfLossOfNationalityOfTheUnitedStates\":\"2270536e-06a2-44ae-9ec8-a28b86fced23\",\"metaData\":{\"verifiedAt\":1764058988623},\"taxResidences\":[{\"countryOfTaxResidence\":\"BE\",\"taxIdNumberTin\":\"91020713528\"}],\"w8BenForm\":\"1170536e-06a2-44ae-9ec8-a28b86fced54\"},\"governmentRegistrationNumbers\":{\"civicRegistrationNumberNrn\":\"91020713528\",\"metaData\":{\"verifiedAt\":1764058988623}},\"identity\":{\"cityTownOfBirth\":\"Oosterzele\",\"countryOfBirth\":\"BE\",\"dateOfBirth\":\"1991-02-07\",\"firstName\":\"Jane\",\"lastName\":\"Doe\",\"metaData\":{\"verifiedAt\":1764058988623},\"nationality\":[\"BE\"],\"nextFirstNames\":[\"Merel\",\"Stef\"]},\"metaData\":{\"verifiedAt\":1764058988623},\"naturalPersonId\":\"2f9d4885-6af8-415a-a266-1f8e8dc3df5d\",\"politicallyExposedPerson\":{\"isPoliticallyExposedPerson\":false,\"metaData\":{\"verifiedAt\":1764058988623},\"typeOfPoliticallyExposedPerson\":null},\"proofOfId\":{\"expirationDate\":\"2045-09-27\",\"idPhoto\":\"29947b47-c163-407c-98f5-26f752d0fad5\",\"metaData\":{\"verifiedAt\":1764058988623},\"passportNumberIdCardNumber\":\"592579423622\",\"proofOfIdentity\":\"29947b47-c163-407c-98f5-26f752d0fad5\",\"signature\":\"11928fa3-b6c0-4c94-9262-d4eb60c5e4a2\",\"typeOfProof\":\"2\"},\"proxyId\":null,\"role\":\"UBO\"},\"typeOfControl\":{\"categoryOfPersons\":\"Category description\",\"totalPercentageSharesUnderControlOfUbo\":50,\"typeOfUbo\":\"1\",\"uboFunction\":\"CEO\"}}]}},\"id\":\"cee32b15-531f-4923-9e11-f2004bc24bd3\",\"type\":\"dataset-extended-domain\"}}"
+                "example": {
+                  "data": {
+                    "attributes": {
+                      "legalRepresentatives": [
+                        {
+                          "id": "7ec7ff93-a1ad-4994-82eb-30ea336176a5",
+                          "mandate": {
+                            "endOfMandate": "2032-11-06",
+                            "legalRepresentativeFunction": "10011",
+                            "validUntilRevoked": false
+                          },
+                          "metaData": {
+                            "verifiedAt": 1601360975679
+                          },
+                          "naturalPerson": {
+                            "address": {
+                              "country": "BE",
+                              "mailBox": "B",
+                              "metaData": {
+                                "verifiedAt": 1764058988623
+                              },
+                              "number": "174",
+                              "proofOfAddress": "3570536e-06a2-44ae-9ec8-a28b86fced52",
+                              "street": "Rue Picard",
+                              "townCity": "Molenbeek-Saint-Jean",
+                              "zipCode": "1180"
+                            },
+                            "attributes": {
+                              "civilStatus": "1",
+                              "juridicalStatus": "1",
+                              "language": "NL",
+                              "metaData": {
+                                "verifiedAt": 1764058988623
+                              },
+                              "sex": "M"
+                            },
+                            "contact": {
+                              "email": "Johndoe@isabel.be",
+                              "fixedPhoneNumber": {
+                                "number": "003211998724"
+                              },
+                              "metaData": {
+                                "verifiedAt": 1764058988623
+                              },
+                              "mobilePhoneNumber": {
+                                "number": "0032474741985"
+                              }
+                            },
+                            "fatcaCrs": {
+                              "certificateOfLossOfNationalityOfTheUnitedStates": null,
+                              "metaData": {
+                                "verifiedAt": 1764058988623
+                              },
+                              "taxResidences": [
+                                {
+                                  "countryOfTaxResidence": "BE",
+                                  "taxIdNumberTin": "91020713528"
+                                }
+                              ],
+                              "w8BenForm": null
+                            },
+                            "governmentRegistrationNumbers": {
+                              "civicRegistrationNumberNrn": "91020713528",
+                              "metaData": {
+                                "verifiedAt": 1764058988623
+                              }
+                            },
+                            "identity": {
+                              "cityTownOfBirth": "Oosterzele",
+                              "countryOfBirth": "BE",
+                              "dateOfBirth": "1991-02-07",
+                              "firstName": "John",
+                              "lastName": "Doe",
+                              "metaData": {
+                                "verifiedAt": 1764058988623
+                              },
+                              "nationality": [
+                                "BE"
+                              ],
+                              "nextFirstNames": [
+                                "Merel",
+                                "Stef"
+                              ]
+                            },
+                            "metaData": {
+                              "verifiedAt": 1764058988623
+                            },
+                            "naturalPersonId": "2f9d4885-6af8-415a-a266-1f8e8dc3df5d",
+                            "politicallyExposedPerson": {
+                              "isPoliticallyExposedPerson": false,
+                              "metaData": {
+                                "verifiedAt": 1764058988623
+                              },
+                              "typeOfPoliticallyExposedPerson": null
+                            },
+                            "proofOfId": {
+                              "expirationDate": "2029-09-27",
+                              "idPhoto": "29947b47-c163-407c-98f5-26f752d0fad5",
+                              "metaData": {
+                                "verifiedAt": 1764058988623
+                              },
+                              "passportNumberIdCardNumber": "592579423622",
+                              "proofOfIdentity": "33947b47-c163-407c-98f5-26f752d0fad5",
+                              "signature": "11947b47-c163-407c-98f5-26f752d0fad5",
+                              "typeOfProof": "2"
+                            },
+                            "proxyId": null,
+                            "role": "LEGAL_REPRESENTATIVE"
+                          },
+                          "representsRelatedLegalEntity": {
+                            "coreDomain": {
+                              "addressOfficial": {
+                                "id": "c9c0a140-5d77-4e02-8042-5c2ad4e2d638",
+                                "kycDatasetId": "45ffe2a0-344a-4ae8-be4f-0921bf37e6cc",
+                                "metaData": {
+                                  "verifiedAt": 1764058988623
+                                },
+                                "officialAddressCountry": "BE",
+                                "officialAddressMailbox": "A",
+                                "officialAddressNumber": "16",
+                                "officialAddressStreet": "Rijksweg",
+                                "officialAddressTownCity": "Bornem",
+                                "officialAddressZipCode": "2880"
+                              },
+                              "companyCd": {
+                                "countryOfIncorporation": "BE",
+                                "enterpriseNumber": "1022077716",
+                                "id": "88bb9281-2973-46d5-8492-bab82567ffa1",
+                                "kycDatasetId": "45ffe2a0-344a-4ae8-be4f-0921bf37e6cc",
+                                "legalForm": "610",
+                                "legalFormExplanation": null,
+                                "legalName": "Related Isa",
+                                "metaData": {
+                                  "verifiedAt": 1764058988623
+                                }
+                              }
+                            },
+                            "kycDatasetId": "cee32b15-531f-4923-9e11-f2004bc24bd3"
+                          }
+                        }
+                      ],
+                      "uboOrgChart": {
+                        "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                        "kycDatasetId": "cee32b15-531f-4923-9e11-f2004bc24bd3",
+                        "metaData": {
+                          "verifiedAt": 1601360975679
+                        },
+                        "proofOfOwnership": {
+                          "expiryDate": "1979-01-01",
+                          "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                          "issueDate": "1979-01-01",
+                          "name": "FileName for_proofOfOwnership.pdf",
+                          "validUntilRevoked": true
+                        },
+                        "uboOrgChart": {
+                          "expiryDate": "1979-01-01",
+                          "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                          "issueDate": "1979-01-01",
+                          "name": "FileName for_uboOrgChart.pdf",
+                          "validUntilRevoked": true
+                        },
+                        "uboOrgChartPresent": true
+                      },
+                      "ultimateBeneficialOwners": {
+                        "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                        "kycDatasetId": "cee32b15-531f-4923-9e11-f2004bc24bd3",
+                        "metaData": {
+                          "verifiedAt": 1601360975679
+                        },
+                        "ultimateBeneficialOwners": [
+                          {
+                            "naturalPerson": {
+                              "address": {
+                                "country": "BE",
+                                "mailBox": "B",
+                                "metaData": {
+                                  "verifiedAt": 1764058988623
+                                },
+                                "number": "174",
+                                "proofOfAddress": "3570536e-06a2-44ae-9ec8-a28b86fced52",
+                                "street": "Rue Picard",
+                                "townCity": "Molenbeek-Saint-Jean",
+                                "zipCode": "1180"
+                              },
+                              "contact": {
+                                "email": "Jane@isabeltest.be",
+                                "fixedPhoneNumber": {
+                                  "number": "003211998724"
+                                },
+                                "metaData": {
+                                  "verifiedAt": 1764058988623
+                                },
+                                "mobilePhoneNumber": {
+                                  "number": "0032474741985"
+                                }
+                              },
+                              "fatcaCrs": {
+                                "certificateOfLossOfNationalityOfTheUnitedStates": "2270536e-06a2-44ae-9ec8-a28b86fced23",
+                                "metaData": {
+                                  "verifiedAt": 1764058988623
+                                },
+                                "taxResidences": [
+                                  {
+                                    "countryOfTaxResidence": "BE",
+                                    "taxIdNumberTin": "91020713528"
+                                  }
+                                ],
+                                "w8BenForm": "1170536e-06a2-44ae-9ec8-a28b86fced54"
+                              },
+                              "governmentRegistrationNumbers": {
+                                "civicRegistrationNumberNrn": "91020713528",
+                                "metaData": {
+                                  "verifiedAt": 1764058988623
+                                }
+                              },
+                              "identity": {
+                                "cityTownOfBirth": "Oosterzele",
+                                "countryOfBirth": "BE",
+                                "dateOfBirth": "1991-02-07",
+                                "firstName": "Jane",
+                                "lastName": "Doe",
+                                "metaData": {
+                                  "verifiedAt": 1764058988623
+                                },
+                                "nationality": [
+                                  "BE"
+                                ],
+                                "nextFirstNames": [
+                                  "Merel",
+                                  "Stef"
+                                ]
+                              },
+                              "metaData": {
+                                "verifiedAt": 1764058988623
+                              },
+                              "naturalPersonId": "2f9d4885-6af8-415a-a266-1f8e8dc3df5d",
+                              "politicallyExposedPerson": {
+                                "isPoliticallyExposedPerson": false,
+                                "metaData": {
+                                  "verifiedAt": 1764058988623
+                                },
+                                "typeOfPoliticallyExposedPerson": null
+                              },
+                              "proofOfId": {
+                                "expirationDate": "2045-09-27",
+                                "idPhoto": "29947b47-c163-407c-98f5-26f752d0fad5",
+                                "metaData": {
+                                  "verifiedAt": 1764058988623
+                                },
+                                "passportNumberIdCardNumber": "592579423622",
+                                "proofOfIdentity": "29947b47-c163-407c-98f5-26f752d0fad5",
+                                "signature": "11928fa3-b6c0-4c94-9262-d4eb60c5e4a2",
+                                "typeOfProof": "2"
+                              },
+                              "proxyId": null,
+                              "role": "UBO"
+                            },
+                            "typeOfControl": {
+                              "categoryOfPersons": "Category description",
+                              "totalPercentageSharesUnderControlOfUbo": 50,
+                              "typeOfUbo": "1",
+                              "uboFunction": "CEO"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "id": "cee32b15-531f-4923-9e11-f2004bc24bd3",
+                    "type": "dataset-extended-domain"
+                  }
+                }
               }
             }
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "<p>The extended domain that consists of ultimate beneficial owners, legal representatives and the ultimate beneficial owner organisational chart.</p>"
       }
     },
     "/datasets/{id}/domains/stock": {
@@ -157,8 +731,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "string",
-            "format": "uuid"
+            "type": "string"
           }
         }
       ],
@@ -176,11 +749,48 @@
                 "schema": {
                   "$ref": "#/components/schemas/stockDomain_single"
                 },
-                "example": "{\"data\":{\"attributes\":{\"stockInfo\":{\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"isListedOrAffiliate\":true,\"kycDatasetId\":\"cee32b15-531f-4923-9e11-f2004bc24bd3\",\"metaData\":{\"verifiedAt\":1601360975679},\"statusIfListedOrAffiliate\":\"Listed itself\",\"stockExchangeProofList\":[{\"evidence\":{\"expiryDate\":\"2028-01-01\",\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"issueDate\":\"2023-01-01\",\"name\":\"stock_exchange_proof.pdf\",\"validUntilRevoked\":true},\"stockExchange\":\"XNAS\"}]}},\"id\":\"cee32b15-531f-4923-9e11-f2004bc24bd3\",\"type\":\"dataset-stock-domain\"}}"
+                "example": {
+                  "data": {
+                    "attributes": {
+                      "stockInfo": {
+                        "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                        "isListedOrAffiliate": true,
+                        "kycDatasetId": "cee32b15-531f-4923-9e11-f2004bc24bd3",
+                        "metaData": {
+                          "verifiedAt": 1601360975679
+                        },
+                        "statusIfListedOrAffiliate": "Listed itself",
+                        "stockExchangeProofList": [
+                          {
+                            "evidence": {
+                              "expiryDate": "2028-01-01",
+                              "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                              "issueDate": "2023-01-01",
+                              "name": "stock_exchange_proof.pdf",
+                              "validUntilRevoked": true
+                            },
+                            "stockExchange": "XNAS"
+                          }
+                        ]
+                      }
+                    },
+                    "id": "cee32b15-531f-4923-9e11-f2004bc24bd3",
+                    "type": "dataset-stock-domain"
+                  }
+                }
               }
             }
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "<p>The stock exchange domain contains the information necessary for a legal entity which is listed on a stock exchange or which is affiliated to a company listed on a stock exchange.</p>"
       }
     },
     "/datasets/{id}/domains/tax": {
@@ -190,8 +800,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "string",
-            "format": "uuid"
+            "type": "string"
           }
         }
       ],
@@ -209,11 +818,86 @@
                 "schema": {
                   "$ref": "#/components/schemas/taxDomain_single"
                 },
-                "example": "{\"data\":{\"attributes\":{\"taxFatcaCrs\":{\"crsStatus\":\"1\",\"crsSubStatus\":\"1\",\"fatcaCrsSelfCertifyList\":[{\"evidence\":{\"expiryDate\":\"1979-01-01\",\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"issueDate\":\"1979-01-01\",\"name\":\"self_certification.pdf\",\"validUntilRevoked\":true},\"fatcaCrsSelfCertificationType\":\"1\"}],\"fatcaStatus\":\"1\",\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"kycDatasetId\":\"cee32b15-531f-4923-9e11-f2004bc24bd3\",\"metaData\":{\"verifiedAt\":1601360975679}},\"taxInfo\":{\"attachFilledInFormW9\":{\"expiryDate\":\"1979-01-01\",\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"issueDate\":\"1979-01-01\",\"name\":\"w9_form.pdf\",\"validUntilRevoked\":true},\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"kycDatasetId\":\"cee32b15-531f-4923-9e11-f2004bc24bd3\",\"metaData\":{\"verifiedAt\":1601360975679},\"proofOfTaxAddressBeingDifferent\":{\"expiryDate\":\"1979-01-01\",\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"issueDate\":\"1979-01-01\",\"name\":\"proof_of_tax_address.pdf\",\"validUntilRevoked\":true},\"reasonableExplanationOfTaxAddressBeingDifferent\":\"custom explanation\",\"taxResidences\":[{\"countryOfTaxResidence\":\"BE\",\"tinNumber\":\"911-21-4321\"}]},\"taxLei\":{\"id\":\"f6d2192c-934a-4dd1-a3ba-26137b1fd622\",\"kycDatasetId\":\"cee32b15-531f-4923-9e11-f2004bc24bd3\",\"legalEntityIdentifierLei\":\"529900C55IBES85NSV53\",\"metaData\":{\"verifiedAt\":1601360975679},\"validityDateOfLei\":\"1979-01-01\"}},\"id\":\"cee32b15-531f-4923-9e11-f2004bc24bd3\",\"type\":\"dataset-tax-domain\"}}"
+                "example": {
+                  "data": {
+                    "attributes": {
+                      "taxFatcaCrs": {
+                        "crsStatus": "1",
+                        "crsSubStatus": "1",
+                        "fatcaCrsSelfCertifyList": [
+                          {
+                            "evidence": {
+                              "expiryDate": "1979-01-01",
+                              "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                              "issueDate": "1979-01-01",
+                              "name": "self_certification.pdf",
+                              "validUntilRevoked": true
+                            },
+                            "fatcaCrsSelfCertificationType": "1"
+                          }
+                        ],
+                        "fatcaStatus": "1",
+                        "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                        "kycDatasetId": "cee32b15-531f-4923-9e11-f2004bc24bd3",
+                        "metaData": {
+                          "verifiedAt": 1601360975679
+                        }
+                      },
+                      "taxInfo": {
+                        "attachFilledInFormW9": {
+                          "expiryDate": "1979-01-01",
+                          "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                          "issueDate": "1979-01-01",
+                          "name": "w9_form.pdf",
+                          "validUntilRevoked": true
+                        },
+                        "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                        "kycDatasetId": "cee32b15-531f-4923-9e11-f2004bc24bd3",
+                        "metaData": {
+                          "verifiedAt": 1601360975679
+                        },
+                        "proofOfTaxAddressBeingDifferent": {
+                          "expiryDate": "1979-01-01",
+                          "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                          "issueDate": "1979-01-01",
+                          "name": "proof_of_tax_address.pdf",
+                          "validUntilRevoked": true
+                        },
+                        "reasonableExplanationOfTaxAddressBeingDifferent": "custom explanation",
+                        "taxResidences": [
+                          {
+                            "countryOfTaxResidence": "BE",
+                            "tinNumber": "911-21-4321"
+                          }
+                        ]
+                      },
+                      "taxLei": {
+                        "id": "f6d2192c-934a-4dd1-a3ba-26137b1fd622",
+                        "kycDatasetId": "cee32b15-531f-4923-9e11-f2004bc24bd3",
+                        "legalEntityIdentifierLei": "529900C55IBES85NSV53",
+                        "metaData": {
+                          "verifiedAt": 1601360975679
+                        },
+                        "validityDateOfLei": "1979-01-01"
+                      }
+                    },
+                    "id": "cee32b15-531f-4923-9e11-f2004bc24bd3",
+                    "type": "dataset-tax-domain"
+                  }
+                }
               }
             }
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "<p>The Tax domain contains the information related to the tax situation of the main legal entity.</p>"
       }
     },
     "/datasets/{id}/evidences/{evidenceId}": {
@@ -223,8 +907,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "string",
-            "format": "uuid"
+            "type": "string"
           }
         },
         {
@@ -232,8 +915,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "string",
-            "format": "uuid"
+            "type": "string"
           }
         }
       ],
@@ -254,8 +936,26 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "Returns the raw evidence document as  application/pdf . May return a 404 Not Found status code if the dataset or evidence does not exist. Returns a 401 Unauthorized status code if the request is not authenticated, and a 500 Internal Server Error status code in case of an unexpected error."
+          },
+          "401": {
+            "description": "Returns the raw evidence document as  application/pdf . May return a 404 Not Found status code if the dataset or evidence does not exist. Returns a 401 Unauthorized status code if the request is not authenticated, and a 500 Internal Server Error status code in case of an unexpected error."
+          },
+          "500": {
+            "description": "Returns the raw evidence document as  application/pdf . May return a 404 Not Found status code if the dataset or evidence does not exist. Returns a 401 Unauthorized status code if the request is not authenticated, and a 500 Internal Server Error status code in case of an unexpected error."
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
           }
-        }
+        },
+        "description": "<p>A document referenced by UUID from a legal entity's or natural person's data. KUBE only exchanges evidence documents as PDF files.</p>",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/datasets/{id}/naturalPersons/{naturalPersonId}/evidences/{evidenceId}": {
@@ -265,8 +965,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "string",
-            "format": "uuid"
+            "type": "string"
           }
         },
         {
@@ -274,8 +973,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "string",
-            "format": "uuid"
+            "type": "string"
           }
         },
         {
@@ -283,8 +981,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "string",
-            "format": "uuid"
+            "type": "string"
           }
         }
       ],
@@ -305,8 +1002,26 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "Returns the raw evidence document as  application/pdf . May return a 404 Not Found status code if the dataset, natural person, or evidence does not exist. Returns a 401 Unauthorized status code if the request is not authenticated, and a 500 Internal Server Error status code in case of an unexpected error."
+          },
+          "401": {
+            "description": "Returns the raw evidence document as  application/pdf . May return a 404 Not Found status code if the dataset, natural person, or evidence does not exist. Returns a 401 Unauthorized status code if the request is not authenticated, and a 500 Internal Server Error status code in case of an unexpected error."
+          },
+          "500": {
+            "description": "Returns the raw evidence document as  application/pdf . May return a 404 Not Found status code if the dataset, natural person, or evidence does not exist. Returns a 401 Unauthorized status code if the request is not authenticated, and a 500 Internal Server Error status code in case of an unexpected error."
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
           }
-        }
+        },
+        "description": "<p>A document referenced by UUID from a legal entity's or natural person's data. KUBE only exchanges evidence documents as PDF files.</p>",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/enterprises/{id}": {
@@ -334,11 +1049,28 @@
                 "schema": {
                   "$ref": "#/components/schemas/enterprise_single"
                 },
-                "example": "{\"data\":{\"attributes\":{\"kycEnterpriseType\":\"full-enterprise\"},\"id\":\"1022188823\",\"type\":\"enterprise\"}}"
+                "example": {
+                  "data": {
+                    "attributes": {
+                      "kycEnterpriseType": "full-enterprise"
+                    },
+                    "id": "1022188823",
+                    "type": "enterprise"
+                  }
+                }
               }
             }
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "<p>An enterprise is a legal entity that is on KUBE, recognised by its enterprise number. KUBE keeps track of all legal entities in the ecosystem to prevent that different datasets of the same legal entity exist within KUBE.</p>"
       }
     },
     "/enterprises/{id}/grant": {
@@ -366,11 +1098,60 @@
                 "schema": {
                   "$ref": "#/components/schemas/grant_single"
                 },
-                "example": "{\"data\":{\"attributes\":{},\"id\":\"cee32b15-531f-4923-9e11-f2004bc24bd3\",\"type\":\"kyc-dataset-id\"}}"
+                "example": {
+                  "data": {
+                    "attributes": {},
+                    "id": "cee32b15-531f-4923-9e11-f2004bc24bd3",
+                    "type": "kyc-dataset-id"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "grant"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  }
+                },
+                "required": [
+                  "data"
+                ]
+              },
+              "example": {
+                "data": {
+                  "type": "grant"
+                }
               }
             }
           }
-        }
+        },
+        "description": "<p>A KUBE consumer only has access to the KYC datasets on KUBE, i.e. legal entities, related legal entities & related natural persons, for which he holds the corresponding access grant. The access grant mechanism is regulated under the ‘legitimate interest’ principle of the GDPR juridical framework. A KUBE Member can call upon the ‘legitimate interest’ principle if he has a business relationship with the legal entity or the legal entity expresses the desire to start a business relationship with the KUBE conbsumer.</p>"
       },
       "delete": {
         "tags": [
@@ -381,8 +1162,17 @@
         "responses": {
           "204": {
             "description": "The grant was successfully deleted."
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "<p>A KUBE consumer only has access to the KYC datasets on KUBE, i.e. legal entities, related legal entities & related natural persons, for which he holds the corresponding access grant. The access grant mechanism is regulated under the ‘legitimate interest’ principle of the GDPR juridical framework. A KUBE Member can call upon the ‘legitimate interest’ principle if he has a business relationship with the legal entity or the legal entity expresses the desire to start a business relationship with the KUBE conbsumer.</p>"
       }
     },
     "/enterprises/{id}/kycDatasetId": {
@@ -410,9 +1200,108 @@
                 "schema": {
                   "$ref": "#/components/schemas/kycDataset_single"
                 },
-                "example": "{\"data\":{\"attributes\":{},\"id\":\"cee32b15-531f-4923-9e11-f2004bc24bd3\",\"type\":\"kyc-dataset-id\"}}"
+                "example": {
+                  "data": {
+                    "attributes": {},
+                    "id": "cee32b15-531f-4923-9e11-f2004bc24bd3",
+                    "type": "kyc-dataset-id"
+                  }
+                }
               }
             }
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "<p>A dataset for a legal entity in KUBE with common data that is checked and validated upon exchange to KUBE.</p>"
+      }
+    },
+    "/oauth2/token": {
+      "post": {
+        "operationId": "requestTokens",
+        "summary": "Request tokens",
+        "tags": [
+          "OAuth"
+        ],
+        "description": "Request tokens using HTTP Basic client authentication and mutual TLS. Authorization-code and refresh-token bodies are form-encoded. See the product quickstart for credential setup.",
+        "security": [
+          {
+            "clientBasic": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "grant_type": {
+                    "type": "string",
+                    "enum": [
+                      "client_credentials"
+                    ]
+                  }
+                },
+                "required": [
+                  "grant_type"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OAuth token response. Refresh tokens are included only when applicable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "access_token": {
+                      "type": "string",
+                      "description": "Bearer credential for subsequent API calls."
+                    },
+                    "token_type": {
+                      "type": "string"
+                    },
+                    "expires_in": {
+                      "type": "integer",
+                      "description": "Lifetime in seconds. Use the returned value."
+                    },
+                    "refresh_token": {
+                      "type": "string",
+                      "description": "Returned for customer authorization and renewal flows where applicable."
+                    },
+                    "scope": {
+                      "type": "string"
+                    },
+                    "refresh_expires_in": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "access_token",
+                    "token_type",
+                    "expires_in"
+                  ]
+                },
+                "example": {
+                  "access_token": "example-access-token",
+                  "token_type": "Bearer",
+                  "expires_in": 1800
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Token request failed. Check client credentials, grant parameters and token validity. See [error recovery](/fundamentals/errors)."
           }
         }
       }
@@ -433,7 +1322,6 @@
           },
           "id": {
             "type": "string",
-            "format": "uuid",
             "description": "Unique identifier for the accessToken"
           },
           "attributes": {
@@ -518,7 +1406,6 @@
           },
           "id": {
             "type": "string",
-            "format": "uuid",
             "description": "Unique identifier for the grant"
           },
           "attributes": {
@@ -548,7 +1435,6 @@
           },
           "id": {
             "type": "string",
-            "format": "uuid",
             "description": "Unique identifier for the kycDataset"
           },
           "attributes": {
@@ -578,7 +1464,6 @@
           },
           "id": {
             "type": "string",
-            "format": "uuid",
             "description": "Unique identifier for the domain"
           },
           "attributes": {
@@ -586,7 +1471,97 @@
             "properties": {
               "coreDomain": {
                 "description": "The basic domain that consists of the sections incorporationStatus, companyCd, incorporationInformation, addressOfficial, contactCompany, statutes, principalActivity, secondaryActivity, principalActivity2025, secondaryActivity2025, foreignRevenues.",
-                "type": "object"
+                "type": "object",
+                "properties": {
+                  "addressOfficial": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "companyCd": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "contactCompany": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "foreignRevenues": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "incorporationInformation": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "incorporationStatus": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "principalActivity": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "principalActivity2025": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "secondaryActivity": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "secondaryActivity2025": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "statutes": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
               },
               "enterpriseNumber": {
                 "description": "The business identifier for the legal entity, i.e. the enterprise number known via the Crossroads Bank for Enterprises of Belgium.",
@@ -594,15 +1569,83 @@
               },
               "extendedDomain": {
                 "description": "The extended domain that consists of the sections legalRepresentatives, ultimateBeneficialOwners, uboOrgChart.",
-                "type": "object"
+                "type": "object",
+                "properties": {
+                  "legalRepresentatives": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "verifiedAt": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  },
+                  "uboOrgChart": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "ultimateBeneficialOwners": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
               },
               "stockDomain": {
                 "description": "The stock domain that consists of the section stockInfo.",
-                "type": "object"
+                "type": "object",
+                "properties": {
+                  "stockInfo": {
+                    "type": "object",
+                    "properties": {
+                      "isListedOrAffiliate": {
+                        "type": "boolean"
+                      },
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
               },
               "taxDomain": {
                 "description": "The tax domain that consists of the sections taxInfo, taxLei, taxFatcaCrs.",
-                "type": "object"
+                "type": "object",
+                "properties": {
+                  "taxFatcaCrs": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "taxInfo": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "taxLei": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
               }
             }
           }
@@ -629,7 +1672,6 @@
           },
           "id": {
             "type": "string",
-            "format": "uuid",
             "description": "Unique identifier for the coreDomain"
           },
           "attributes": {
@@ -637,47 +1679,489 @@
             "properties": {
               "addressOfficial": {
                 "description": "The official address of a legal person as stated in the most up-to-date version of the articles of association of the legal person (or equivalent documents). It consists at least of street name and number, post code, town/city/village and country.",
-                "type": "object"
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "kycDatasetId": {
+                    "type": "string"
+                  },
+                  "metaData": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "officialAddressCountry": {
+                    "type": "string"
+                  },
+                  "officialAddressMailbox": {
+                    "type": "string"
+                  },
+                  "officialAddressNumber": {
+                    "type": "string"
+                  },
+                  "officialAddressStreet": {
+                    "type": "string"
+                  },
+                  "officialAddressTownCity": {
+                    "type": "string"
+                  },
+                  "officialAddressZipCode": {
+                    "type": "string"
+                  }
+                }
               },
               "companyCd": {
                 "description": "The corporate information of the legal entity. It consists of countryOfIncorporation, enterpriseNumber, legalForm, legalFormExplanation and legalName.",
-                "type": "object"
+                "type": "object",
+                "properties": {
+                  "countryOfIncorporation": {
+                    "type": "string"
+                  },
+                  "enterpriseNumber": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "kycDatasetId": {
+                    "type": "string"
+                  },
+                  "legalForm": {
+                    "type": "string"
+                  },
+                  "legalFormExplanation": {
+                    "type": "string"
+                  },
+                  "legalName": {
+                    "type": "string"
+                  },
+                  "metaData": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
               },
               "contactCompany": {
                 "description": "The contact details of the legal entity. It consists of the emailaddress, fixed telephone number and mobile telephone number for the legal entity.",
-                "type": "object"
+                "type": "object",
+                "properties": {
+                  "entityEmailAddress": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "entityFixedTelephone": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "number": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "entityMobilePhone": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "number": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "entityWebsite": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "kycDatasetId": {
+                    "type": "string"
+                  },
+                  "metaData": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
               },
               "foreignRevenues": {
                 "description": "A boolean indicating whether the legal entity has revenues outside of Belgium.",
-                "type": "object"
+                "type": "object",
+                "properties": {
+                  "doesTheClientHaveRevenuesOutsideBelgium": {
+                    "type": "boolean"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "kycDatasetId": {
+                    "type": "string"
+                  },
+                  "metaData": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
               },
               "incorporationInformation": {
                 "description": "The general information on the incorporation of the legal entity. It consists of the VAT number, incorporation date, official language of the legal entity, proof of recognition as mutuality, copy of the Royal decree for non-profits and judgement of the court.",
-                "type": "object"
+                "type": "object",
+                "properties": {
+                  "copyOfTheRoyalDecree": {
+                    "type": "object",
+                    "properties": {
+                      "expiryDate": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "issueDate": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "validUntilRevoked": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "entityLanguage": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "incorporationDate": {
+                    "type": "string"
+                  },
+                  "judgementFromTheCourt": {
+                    "type": "object",
+                    "properties": {
+                      "expiryDate": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "issueDate": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "validUntilRevoked": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "kycDatasetId": {
+                    "type": "string"
+                  },
+                  "metaData": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "proofOfRecognitionAsMutuality": {
+                    "type": "object",
+                    "properties": {
+                      "expiryDate": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "issueDate": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "validUntilRevoked": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "vat": {
+                    "type": "string"
+                  }
+                }
               },
               "incorporationStatus": {
                 "description": "The incorporation status of the legal entity.",
-                "type": "object"
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "incorporationStatus": {
+                    "type": "string"
+                  },
+                  "kycDatasetId": {
+                    "type": "string"
+                  },
+                  "metaData": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
               },
               "principalActivity": {
                 "description": "The NACE code of the main economic sector in which the entity operates, based on NACE 2008. A proof and an explanation may be present.",
-                "type": "object"
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "kycDatasetId": {
+                    "type": "string"
+                  },
+                  "metaData": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "principalActivityExplanation": {
+                    "type": "string"
+                  },
+                  "principalActivityProofOfLicense": {
+                    "type": "object",
+                    "properties": {
+                      "expiryDate": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "issueDate": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "validUntilRevoked": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "principalCodeOfActivity": {
+                    "type": "string"
+                  }
+                }
               },
               "principalActivity2025": {
                 "description": "The NACE code of the main economic sector in which the entity operates, based on NACE 2025. A proof and an explanation may be present.",
-                "type": "object"
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "kycDatasetId": {
+                    "type": "string"
+                  },
+                  "metaData": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "principalActivityExplanation": {
+                    "type": "string"
+                  },
+                  "principalActivityProofOfLicense": {
+                    "type": "object",
+                    "properties": {
+                      "expiryDate": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "issueDate": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "validUntilRevoked": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "principalCodeOfActivity": {
+                    "type": "string"
+                  }
+                }
               },
               "secondaryActivity": {
                 "description": "The NACE code of the secondary economic sector in which the entity operates, based on NACE 2008. A proof and an explanation may be present.",
-                "type": "object"
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "kycDatasetId": {
+                    "type": "string"
+                  },
+                  "metaData": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "secondaryActivityExplanation": {
+                    "type": "string"
+                  },
+                  "secondaryActivityProofOfLicense": {
+                    "type": "object",
+                    "properties": {
+                      "expiryDate": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "issueDate": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "validUntilRevoked": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "secondaryCodeOfActivity": {
+                    "type": "string"
+                  }
+                }
               },
               "secondaryActivity2025": {
                 "description": "The NACE code of the secondary economic sector in which the entity operates, based on NACE 2025. A proof and an explanation may be present.",
-                "type": "object"
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "kycDatasetId": {
+                    "type": "string"
+                  },
+                  "metaData": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "secondaryActivityExplanation": {
+                    "type": "string"
+                  },
+                  "secondaryActivityProofOfLicense": {
+                    "type": "object",
+                    "properties": {
+                      "expiryDate": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "issueDate": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "validUntilRevoked": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "secondaryCodeOfActivity": {
+                    "type": "string"
+                  }
+                }
               },
               "statutes": {
                 "description": "The bylaws and publications of the legal entity.",
-                "type": "object"
+                "type": "object",
+                "properties": {
+                  "bylawsPublications": {
+                    "type": "object",
+                    "properties": {
+                      "expiryDate": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "issueDate": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "validUntilRevoked": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "kycDatasetId": {
+                    "type": "string"
+                  },
+                  "metaData": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
               }
             }
           }
@@ -704,7 +2188,6 @@
           },
           "id": {
             "type": "string",
-            "format": "uuid",
             "description": "Unique identifier for the extendedDomain"
           },
           "attributes": {
@@ -714,16 +2197,706 @@
                 "description": "The list of legal representatives to the main legal entity. This can either be a natural person or a related legal entity for which a natural person is legal representative.",
                 "type": "array",
                 "items": {
-                  "type": "object"
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "mandate": {
+                      "type": "object",
+                      "properties": {
+                        "endOfMandate": {
+                          "type": "string"
+                        },
+                        "legalRepresentativeFunction": {
+                          "type": "string"
+                        },
+                        "validUntilRevoked": {
+                          "type": "boolean"
+                        }
+                      }
+                    },
+                    "metaData": {
+                      "type": "object",
+                      "properties": {
+                        "verifiedAt": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "naturalPerson": {
+                      "type": "object",
+                      "properties": {
+                        "address": {
+                          "type": "object",
+                          "properties": {
+                            "country": {
+                              "type": "string"
+                            },
+                            "mailBox": {
+                              "type": "string"
+                            },
+                            "metaData": {
+                              "type": "object",
+                              "properties": {
+                                "verifiedAt": {
+                                  "type": "integer"
+                                }
+                              }
+                            },
+                            "number": {
+                              "type": "string"
+                            },
+                            "proofOfAddress": {
+                              "type": "string"
+                            },
+                            "street": {
+                              "type": "string"
+                            },
+                            "townCity": {
+                              "type": "string"
+                            },
+                            "zipCode": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "attributes": {
+                          "type": "object",
+                          "properties": {
+                            "civilStatus": {
+                              "type": "string"
+                            },
+                            "juridicalStatus": {
+                              "type": "string"
+                            },
+                            "language": {
+                              "type": "string"
+                            },
+                            "metaData": {
+                              "type": "object",
+                              "properties": {
+                                "verifiedAt": {
+                                  "type": "integer"
+                                }
+                              }
+                            },
+                            "sex": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "contact": {
+                          "type": "object",
+                          "properties": {
+                            "email": {
+                              "type": "string"
+                            },
+                            "fixedPhoneNumber": {
+                              "type": "object",
+                              "properties": {
+                                "number": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "metaData": {
+                              "type": "object",
+                              "properties": {
+                                "verifiedAt": {
+                                  "type": "integer"
+                                }
+                              }
+                            },
+                            "mobilePhoneNumber": {
+                              "type": "object",
+                              "properties": {
+                                "number": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "fatcaCrs": {
+                          "type": "object",
+                          "properties": {
+                            "certificateOfLossOfNationalityOfTheUnitedStates": {
+                              "nullable": true
+                            },
+                            "metaData": {
+                              "type": "object",
+                              "properties": {
+                                "verifiedAt": {
+                                  "type": "integer"
+                                }
+                              }
+                            },
+                            "taxResidences": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "countryOfTaxResidence": {
+                                    "type": "string"
+                                  },
+                                  "taxIdNumberTin": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            },
+                            "w8BenForm": {
+                              "nullable": true
+                            }
+                          }
+                        },
+                        "governmentRegistrationNumbers": {
+                          "type": "object",
+                          "properties": {
+                            "civicRegistrationNumberNrn": {
+                              "type": "string"
+                            },
+                            "metaData": {
+                              "type": "object",
+                              "properties": {
+                                "verifiedAt": {
+                                  "type": "integer"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "identity": {
+                          "type": "object",
+                          "properties": {
+                            "cityTownOfBirth": {
+                              "type": "string"
+                            },
+                            "countryOfBirth": {
+                              "type": "string"
+                            },
+                            "dateOfBirth": {
+                              "type": "string"
+                            },
+                            "firstName": {
+                              "type": "string"
+                            },
+                            "lastName": {
+                              "type": "string"
+                            },
+                            "metaData": {
+                              "type": "object",
+                              "properties": {
+                                "verifiedAt": {
+                                  "type": "integer"
+                                }
+                              }
+                            },
+                            "nationality": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "nextFirstNames": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "metaData": {
+                          "type": "object",
+                          "properties": {
+                            "verifiedAt": {
+                              "type": "integer"
+                            }
+                          }
+                        },
+                        "naturalPersonId": {
+                          "type": "string"
+                        },
+                        "politicallyExposedPerson": {
+                          "type": "object",
+                          "properties": {
+                            "isPoliticallyExposedPerson": {
+                              "type": "boolean"
+                            },
+                            "metaData": {
+                              "type": "object",
+                              "properties": {
+                                "verifiedAt": {
+                                  "type": "integer"
+                                }
+                              }
+                            },
+                            "typeOfPoliticallyExposedPerson": {
+                              "nullable": true
+                            }
+                          }
+                        },
+                        "proofOfId": {
+                          "type": "object",
+                          "properties": {
+                            "expirationDate": {
+                              "type": "string"
+                            },
+                            "idPhoto": {
+                              "type": "string"
+                            },
+                            "metaData": {
+                              "type": "object",
+                              "properties": {
+                                "verifiedAt": {
+                                  "type": "integer"
+                                }
+                              }
+                            },
+                            "passportNumberIdCardNumber": {
+                              "type": "string"
+                            },
+                            "proofOfIdentity": {
+                              "type": "string"
+                            },
+                            "signature": {
+                              "type": "string"
+                            },
+                            "typeOfProof": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "proxyId": {
+                          "nullable": true
+                        },
+                        "role": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "representsRelatedLegalEntity": {
+                      "type": "object",
+                      "properties": {
+                        "coreDomain": {
+                          "type": "object",
+                          "properties": {
+                            "addressOfficial": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "kycDatasetId": {
+                                  "type": "string"
+                                },
+                                "metaData": {
+                                  "type": "object",
+                                  "properties": {
+                                    "verifiedAt": {
+                                      "type": "integer"
+                                    }
+                                  }
+                                },
+                                "officialAddressCountry": {
+                                  "type": "string"
+                                },
+                                "officialAddressMailbox": {
+                                  "type": "string"
+                                },
+                                "officialAddressNumber": {
+                                  "type": "string"
+                                },
+                                "officialAddressStreet": {
+                                  "type": "string"
+                                },
+                                "officialAddressTownCity": {
+                                  "type": "string"
+                                },
+                                "officialAddressZipCode": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "companyCd": {
+                              "type": "object",
+                              "properties": {
+                                "countryOfIncorporation": {
+                                  "type": "string"
+                                },
+                                "enterpriseNumber": {
+                                  "type": "string"
+                                },
+                                "id": {
+                                  "type": "string"
+                                },
+                                "kycDatasetId": {
+                                  "type": "string"
+                                },
+                                "legalForm": {
+                                  "type": "string"
+                                },
+                                "legalFormExplanation": {
+                                  "nullable": true
+                                },
+                                "legalName": {
+                                  "type": "string"
+                                },
+                                "metaData": {
+                                  "type": "object",
+                                  "properties": {
+                                    "verifiedAt": {
+                                      "type": "integer"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "kycDatasetId": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
                 }
               },
               "uboOrgChart": {
                 "description": "The organizational chart that contains the structure of the company in relation to its Beneficial and Ultimate Beneficial Owners.",
-                "type": "object"
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "kycDatasetId": {
+                    "type": "string"
+                  },
+                  "metaData": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "proofOfOwnership": {
+                    "type": "object",
+                    "properties": {
+                      "expiryDate": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "issueDate": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "validUntilRevoked": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "uboOrgChart": {
+                    "type": "object",
+                    "properties": {
+                      "expiryDate": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "issueDate": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "validUntilRevoked": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "uboOrgChartPresent": {
+                    "type": "boolean"
+                  }
+                }
               },
               "ultimateBeneficialOwners": {
                 "description": "The list of ultimate beneficial owners. This can either be a natural person or in some rare cases, a category of persons.",
-                "type": "object"
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "kycDatasetId": {
+                    "type": "string"
+                  },
+                  "metaData": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "ultimateBeneficialOwners": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "naturalPerson": {
+                          "type": "object",
+                          "properties": {
+                            "address": {
+                              "type": "object",
+                              "properties": {
+                                "country": {
+                                  "type": "string"
+                                },
+                                "mailBox": {
+                                  "type": "string"
+                                },
+                                "metaData": {
+                                  "type": "object",
+                                  "properties": {
+                                    "verifiedAt": {
+                                      "type": "integer"
+                                    }
+                                  }
+                                },
+                                "number": {
+                                  "type": "string"
+                                },
+                                "proofOfAddress": {
+                                  "type": "string"
+                                },
+                                "street": {
+                                  "type": "string"
+                                },
+                                "townCity": {
+                                  "type": "string"
+                                },
+                                "zipCode": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "contact": {
+                              "type": "object",
+                              "properties": {
+                                "email": {
+                                  "type": "string"
+                                },
+                                "fixedPhoneNumber": {
+                                  "type": "object",
+                                  "properties": {
+                                    "number": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "metaData": {
+                                  "type": "object",
+                                  "properties": {
+                                    "verifiedAt": {
+                                      "type": "integer"
+                                    }
+                                  }
+                                },
+                                "mobilePhoneNumber": {
+                                  "type": "object",
+                                  "properties": {
+                                    "number": {
+                                      "type": "string"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "fatcaCrs": {
+                              "type": "object",
+                              "properties": {
+                                "certificateOfLossOfNationalityOfTheUnitedStates": {
+                                  "type": "string"
+                                },
+                                "metaData": {
+                                  "type": "object",
+                                  "properties": {
+                                    "verifiedAt": {
+                                      "type": "integer"
+                                    }
+                                  }
+                                },
+                                "taxResidences": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "countryOfTaxResidence": {
+                                        "type": "string"
+                                      },
+                                      "taxIdNumberTin": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  }
+                                },
+                                "w8BenForm": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "governmentRegistrationNumbers": {
+                              "type": "object",
+                              "properties": {
+                                "civicRegistrationNumberNrn": {
+                                  "type": "string"
+                                },
+                                "metaData": {
+                                  "type": "object",
+                                  "properties": {
+                                    "verifiedAt": {
+                                      "type": "integer"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "identity": {
+                              "type": "object",
+                              "properties": {
+                                "cityTownOfBirth": {
+                                  "type": "string"
+                                },
+                                "countryOfBirth": {
+                                  "type": "string"
+                                },
+                                "dateOfBirth": {
+                                  "type": "string"
+                                },
+                                "firstName": {
+                                  "type": "string"
+                                },
+                                "lastName": {
+                                  "type": "string"
+                                },
+                                "metaData": {
+                                  "type": "object",
+                                  "properties": {
+                                    "verifiedAt": {
+                                      "type": "integer"
+                                    }
+                                  }
+                                },
+                                "nationality": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "nextFirstNames": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            },
+                            "metaData": {
+                              "type": "object",
+                              "properties": {
+                                "verifiedAt": {
+                                  "type": "integer"
+                                }
+                              }
+                            },
+                            "naturalPersonId": {
+                              "type": "string"
+                            },
+                            "politicallyExposedPerson": {
+                              "type": "object",
+                              "properties": {
+                                "isPoliticallyExposedPerson": {
+                                  "type": "boolean"
+                                },
+                                "metaData": {
+                                  "type": "object",
+                                  "properties": {
+                                    "verifiedAt": {
+                                      "type": "integer"
+                                    }
+                                  }
+                                },
+                                "typeOfPoliticallyExposedPerson": {
+                                  "nullable": true
+                                }
+                              }
+                            },
+                            "proofOfId": {
+                              "type": "object",
+                              "properties": {
+                                "expirationDate": {
+                                  "type": "string"
+                                },
+                                "idPhoto": {
+                                  "type": "string"
+                                },
+                                "metaData": {
+                                  "type": "object",
+                                  "properties": {
+                                    "verifiedAt": {
+                                      "type": "integer"
+                                    }
+                                  }
+                                },
+                                "passportNumberIdCardNumber": {
+                                  "type": "string"
+                                },
+                                "proofOfIdentity": {
+                                  "type": "string"
+                                },
+                                "signature": {
+                                  "type": "string"
+                                },
+                                "typeOfProof": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "proxyId": {
+                              "nullable": true
+                            },
+                            "role": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "typeOfControl": {
+                          "type": "object",
+                          "properties": {
+                            "categoryOfPersons": {
+                              "type": "string"
+                            },
+                            "totalPercentageSharesUnderControlOfUbo": {
+                              "type": "integer"
+                            },
+                            "typeOfUbo": {
+                              "type": "string"
+                            },
+                            "uboFunction": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
               }
             }
           }
@@ -750,7 +2923,6 @@
           },
           "id": {
             "type": "string",
-            "format": "uuid",
             "description": "Unique identifier for the taxDomain"
           },
           "attributes": {
@@ -758,15 +2930,166 @@
             "properties": {
               "taxFatcaCrs": {
                 "description": "FATCA and CRS information on the main legal entity. It consists of the CRS status, CRS substatus, FATCA status, FATCA self certification type and FATCA self certification document.",
-                "type": "object"
+                "type": "object",
+                "properties": {
+                  "crsStatus": {
+                    "type": "string"
+                  },
+                  "crsSubStatus": {
+                    "type": "string"
+                  },
+                  "fatcaCrsSelfCertifyList": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "evidence": {
+                          "type": "object",
+                          "properties": {
+                            "expiryDate": {
+                              "type": "string"
+                            },
+                            "id": {
+                              "type": "string"
+                            },
+                            "issueDate": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "validUntilRevoked": {
+                              "type": "boolean"
+                            }
+                          }
+                        },
+                        "fatcaCrsSelfCertificationType": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "fatcaStatus": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "kycDatasetId": {
+                    "type": "string"
+                  },
+                  "metaData": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
               },
               "taxInfo": {
                 "description": "General information on tax for the main legal entity. It consists of the countries of tax residence and its corresponding Tax Identification Number, the W-9 document and specified proof and information when the tax address is different from the country of the official address.",
-                "type": "object"
+                "type": "object",
+                "properties": {
+                  "attachFilledInFormW9": {
+                    "type": "object",
+                    "properties": {
+                      "expiryDate": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "issueDate": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "validUntilRevoked": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "kycDatasetId": {
+                    "type": "string"
+                  },
+                  "metaData": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "proofOfTaxAddressBeingDifferent": {
+                    "type": "object",
+                    "properties": {
+                      "expiryDate": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "issueDate": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "validUntilRevoked": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "reasonableExplanationOfTaxAddressBeingDifferent": {
+                    "type": "string"
+                  },
+                  "taxResidences": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "countryOfTaxResidence": {
+                          "type": "string"
+                        },
+                        "tinNumber": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
               },
               "taxLei": {
                 "description": "The Legal Entity Identifier of the main legal entity and the validity thereof.",
-                "type": "object"
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "kycDatasetId": {
+                    "type": "string"
+                  },
+                  "legalEntityIdentifierLei": {
+                    "type": "string"
+                  },
+                  "metaData": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "validityDateOfLei": {
+                    "type": "string"
+                  }
+                }
               }
             }
           }
@@ -793,7 +3116,6 @@
           },
           "id": {
             "type": "string",
-            "format": "uuid",
             "description": "Unique identifier for the stockDomain"
           },
           "attributes": {
@@ -801,7 +3123,60 @@
             "properties": {
               "stockInfo": {
                 "description": "A boolean indicating whether the main legal entity is listed on a stock exchange. When the boolean indicates true, it will be specified whether the main legal entity is listed itself or whether it is an affiliate of a listed company. In case it is lsted itself, the MIC of the relevant exchanges will be present. A proof of the listing may be present.",
-                "type": "object"
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "isListedOrAffiliate": {
+                    "type": "boolean"
+                  },
+                  "kycDatasetId": {
+                    "type": "string"
+                  },
+                  "metaData": {
+                    "type": "object",
+                    "properties": {
+                      "verifiedAt": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "statusIfListedOrAffiliate": {
+                    "type": "string"
+                  },
+                  "stockExchangeProofList": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "evidence": {
+                          "type": "object",
+                          "properties": {
+                            "expiryDate": {
+                              "type": "string"
+                            },
+                            "id": {
+                              "type": "string"
+                            },
+                            "issueDate": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "validUntilRevoked": {
+                              "type": "boolean"
+                            }
+                          }
+                        },
+                        "stockExchange": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
               }
             }
           }
@@ -858,12 +3233,23 @@
         }
       }
     },
-    "securitySchemes": {}
+    "securitySchemes": {
+      "clientBasic": {
+        "type": "http",
+        "scheme": "basic",
+        "description": "OAuth client ID and secret from the Developer Portal. Mutual TLS is also required."
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Access token returned by the client-credentials token request. Mutual TLS is also required."
+      }
+    }
   },
   "tags": [
     {
       "name": "Access Token",
-      "description": "<p>This is an OAuth access token. You will use an access token in the Authorization header of your API calls.</p><p>After a certain period, the access token will expire. When this happens, you should use your <a href='https://documentation.isabel.eu/kube-kyc-consumer/api#refresh-token'>refresh token</a> to <a href='#create-access-token'>create a new access token</a>.</p>"
+      "description": "An OAuth client-credentials access token. Request a new token when needed; this flow does not use a customer refresh token."
     },
     {
       "name": "Core Domain",
@@ -904,6 +3290,10 @@
     {
       "name": "Tax Domain",
       "description": "<p>The Tax domain contains the information related to the tax situation of the main legal entity.</p>"
+    },
+    {
+      "name": "OAuth",
+      "description": "OAuth token requests use form encoding. See the product quickstart and /fundamentals/authentication for setup and renewal."
     }
   ]
 }

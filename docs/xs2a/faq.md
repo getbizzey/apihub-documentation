@@ -74,7 +74,7 @@ XS2A exposes its own standard, homogenizing the numerous types of open banking i
 
 ## Which types of payment are supported by XS2A?
 
-XS2A currently supports SEPA Credit Transfers (SCT). In the future, we will add other types of payments such as Instant payments, standing orders, bulk payments, True International Payments and domestic payments (non-SEPA). This roadmap will be dependent on the capabilities of the financial institutions to offer these types of payment through their open banking interface.
+XS2A supports single, periodic and bulk payment initiation where the selected financial institution supports the requested type. Check `paymentsEnabled`, `periodicPaymentsEnabled`, `bulkPaymentsEnabled` and the product-type attributes of the [financial institution](/xs2a/api/financial-institution). See the [payment workflow](/xs2a/workflows/payments) for authorization and status handling.
 
 ## Which SCA methods are supported by XS2A?
 

@@ -42,7 +42,7 @@ For a more detailed description of the account information services of Ponto Con
 
 ### Payment Initiation
 
-Ponto Connect allows you to create single and bulk payments in Ponto for your customer, for the accounts that have been authorized by the customer in the Ponto domain. The precondition is that you have been granted the optional ‘pi’ scope at the time you initiated the [access authorization flow](/ponto-connect/workflows/access-authorization). Another condition is that the concerned bank supports payment initiation and/or bulk payment initiation through its PSD2 interface. You can verify that condition upfront by checking the value of the `paymentsEnabled` and `bulkPaymentsEnabled` parameters for this [financial institution](/ponto-connect/api/ponto-connect) in our API.
+Ponto Connect allows you to create single and bulk payments in Ponto for your customer, for the accounts that have been authorized by the customer in the Ponto domain. The precondition is that you have been granted the optional ‘pi’ scope at the time you initiated the [access authorization flow](/ponto-connect/workflows/access-authorization). Another condition is that the concerned bank supports payment initiation and/or bulk payment initiation through its PSD2 interface. You can verify that condition upfront by checking the value of the `paymentsEnabled` and `bulkPaymentsEnabled` parameters for this [financial institution](/ponto-connect/api/financial-institution) in our API.
 
 Your customer must sign each single and bulk payment with the relevant bank directly from Ponto to complete the payment initiation flow. Note that payment signature will only be enabled in Ponto after your customer has requested payments in their Ponto dashboard and, except for the sandbox, Isabel has verified the details of your customer’s organization with official sources. You can also let your customer request payments directly from your software, by using our [Payment Activation Request](/ponto-connect/api/payment-activation-request) endpoint (please refer to our [workflow documentation](/ponto-connect/workflows/payment-activation) for the details). Note that when your customer requests payments, they must provide details about the organization’s legal representatives and beneficial owners.
 
@@ -56,7 +56,7 @@ Our main objective at Isabel API Hub is to facilitate your implementation of our
 
 ### Comprehensive documentation
 
-On our [documentation website](/), we guide you step by step and deliver advice to help you otpimize your product implementation.
+On our [documentation website](/), we guide you step by step and deliver advice to help you optimize your product implementation.
 
 ### Dev portal
 
@@ -82,7 +82,7 @@ In the above drawing:
 - **Financial institution** is a data source for Ponto Connect.
 - **Your customer** is the client of a financial institution and has one or several bank accounts. Your customer has personalized security credentials (e.g., card reader, card, login, password, pin code…) to authenticate with the financial institution and authorize access to their bank accounts.
 
-1.  Your testing journey starts with the creation of a sandbox application in your personal space or in your team, in your Isabel API Hub developer portal (read more in our [getting started guide](/ponto-connect/getting-started#introduction)).
+1.  Your testing journey starts with the creation of a sandbox application in your personal space or in your team, in your Isabel API Hub developer portal (read more in our [getting started guide](/ponto-connect/getting-started)).
 
 2.  Financial institutions are the source of the account data, either in real life or in the sandbox. The credentials used by your application to authenticate with Isabel API Hub will determine whether your application connects to real financial institutions or fake ones in the sandbox. With sandbox credentials, you can retrieve the list of fake financial institutions through our API. The sandbox of an organization is pre-provisioned with fake bank accounts linked to our fake financial institutions. Each bank account contains randomly created fake transactions.
 
@@ -100,7 +100,7 @@ Remarks:
 
 - If you want to test our [Ponto for representatives](/ponto-connect/overview#scene) feature in the sandbox, you must create two separate organizations in two different Ponto accounts. It is not possible to give a mandate to your own organizations. In the sandbox, you can grant the representative role to your organization yourself via the organization settings (click to receive an invitation link that you can use to receive sandbox mandates).
 
-### Librairies
+### Libraries
 
 You can consult and use our [open-source client libraries](https://github.com/ibanity) to construct your client application.
 
@@ -108,32 +108,10 @@ You can consult and use our [open-source client libraries](https://github.com/ib
 
 We offer [various support channels](/support/service-desk) through which you can directly interact with our development team (to receive technical advice), or share with our development community.
 
-## Version 2 Migration Guide {#version-migration-guide}
+## Upgrading an existing integration {#version-migration-guide}
 
-In this guide we describe the important steps to migrate from Ponto Connect version 1 to version 2.
+See the [version 2 migration guide](/ponto-connect/migration-v2) for historical changes. New integrations should follow the current [quickstart](/ponto-connect/getting-started).
 
-### Version management
+## Integration path
 
-First of all, you can manage the version used by default via our developer portal or override this default for a specific call via the `Accept` HTTP header.
-
-During the transition period both version of the API will be available, and you will be able to choose the date at which you want to switch.
-
-For more details on how versioning works on Isabel API Hub, [click here](/fundamentals/versioning#non-breaking-changes)
-
-### Step 1 - Update your account information implementation.
-
-With V2, **you are not allowed to create account information synchronizations in the background anymore** (i.e., when your customer is not actively requesting it). Ponto is now [synchronizing account information 4 times a day automatically](/ponto-connect/workflows/account-information).
-
-For most use cases, this means that you can simplify your implementation by removing the code that was creating the synchronizations in the background and only keep the part that is listing the account details and transactions.
-
-We advise you to implement our [webhooks](/ponto-connect/workflows/account-information#webhooks) feature to be notified of the output when a synchronization finished.
-
-When the user is [actively requesting it](/ponto-connect/workflows/account-information#initiating-synchronization-requests), you *may* still trigger a synchronization yourself. In that case the new `customerIpAddress` attribute is now mandatory when creating a [synchronization](/ponto-connect/api/create-synchronization). You can create a maximum of **50 synchronizations** per day per account, the limit between two **attended** synchronizations was reduced from 30 minutes in V1 to 5 minutes in V2.
-
-### Step 2 - Migrate your HTTP signature implementation
-
-The deprecated `rsa-sha256` signature scheme isn’t supported anymore. If you are still signing your requests with this scheme you should migrate to [hs2019](/fundamentals/security#http-signature) instead
-
-### Step 3 - Deploy your new implementation
-
-Once ready, you should deploy your new implementation and start using version 2 by updating it on the developer portal (in the settings tab of the Ponto Connect product).
+Start with the [sandbox quickstart](/ponto-connect/getting-started), implement the workflows relevant to your application, then complete [go-live activation](/ponto-connect/go-live). Use the [authentication overview](/fundamentals/authentication) for credential differences and [testing checklist](/fundamentals/testing) to validate recovery scenarios.

@@ -9,7 +9,7 @@ Please refer to [our reach page](https://myponto.com/en/reach).
 
 We are continuously working on adding new financial institutions to our portfolio.
 
-At run time, your application can fetch the list of financial institutions connected to Ponto Connect and their details via [the list financial institutions endpoint](/ponto-connect/api/ponto-connect).
+At run time, your application can fetch the list of financial institutions connected to Ponto Connect and their details via [the list financial institutions endpoint](/ponto-connect/api/list-organization-financial-institutions).
 
 ## My favorite financial institution is not yet available through Ponto Connect. What can I do?
 
@@ -37,7 +37,7 @@ At the beginning of the month, we bill integrations based on the number of bank 
 If you initiate payments, we also charge:
 
 - The number of payments you created through this integration during the previous month.
-- A recurrent fee per bank account used to initiate payments during the previous month.
+- The number of bulk payments you created through this integration during the previous month.
 
 [Learn more about how we bill integrations](/ponto-connect/integrations/billing) in Ponto Connect.
 
@@ -56,7 +56,7 @@ See [this FAQ item](/ponto-connect/faq#how-can-i-revoke-an-integration) to under
 
 The best option is to use a client access token and the organization id of your customer integration [to revoke an integration](/ponto-connect/api/delete-organization-integration).
 
-To request your client access token, you can simply call [this endpoint](/ponto-connect/api/ponto-connect).
+To request your client access token, you can simply call [this endpoint](/ponto-connect/api/request-tokens).
 
 **Important**: it is [good practice](/ponto-connect/integrations/lifecycle#managing-integrations-information) to record the organization id of your customer integration **as soon as your customer has completed the** [access authorization flow](/ponto-connect/workflows/access-authorization).
 

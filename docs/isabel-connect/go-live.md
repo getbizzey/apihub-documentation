@@ -3,6 +3,16 @@ title: "Isabel Connect Go Live"
 sidebar_label: "Go Live"
 ---
 
+## Activation checklist
+
+- [ ] Complete end-to-end user linking and payment/report tests in Beta.
+- [ ] Request a separate Production application and register its redirect URIs.
+- [ ] Arrange signature-certificate approval and the applicable certificate type.
+- [ ] Configure live OAuth credentials and verify account access.
+
+Complete the shared [production readiness checks](/fundamentals/go-live#4-verify-launch-readiness) as well as the procedure below.
+
+
 ## Beta environment {#beta}
 
 Once your sandbox tests are completed, the next step is to gain access to Isabel Connect Beta and test your end-to-end flow (including user linking this time), with Isabel 6 Beta data (similar to production data).

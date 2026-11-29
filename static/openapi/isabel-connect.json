@@ -3,7 +3,7 @@
   "info": {
     "title": "Isabel Connect",
     "version": "2",
-    "description": "For more info, please refer to the documentation: https://documentation.isabel.eu/isabel-connect/"
+    "description": "Start with the [Isabel Connect quickstart](/isabel-connect/getting-started) to configure credentials and make your first sandbox request.\n\nBase URL: `https://api.ibanity.com/isabel-connect`. All requests require a client TLS certificate. See [authentication and environments](/fundamentals/authentication) for tokens and request-signing requirements, and [API conventions](/fundamentals/api-conventions) for encoding, pagination and retries.\n\nFor service capabilities, see the [product overview](/isabel-connect/overview)."
   },
   "servers": [
     {
@@ -27,9 +27,89 @@
                 "schema": {
                   "$ref": "#/components/schemas/accountReport_collection"
                 },
-                "example": "{\"data\":[{\"attributes\":{\"fileBankFormatType\":\"DIVXML\",\"accountReferences\":[\"BE46153123456736\",\"BE56153987654388EUR\",\"BE56153987654388USD\"],\"accountReferencesAndCurrencies\":[{\"currency\":\"EUR\",\"accountReference\":\"BE46153123456736\"},{\"currency\":\"EUR\",\"accountReference\":\"BE56153987654388EUR\"},{\"currency\":\"USD\",\"accountReference\":\"BE56153987654388USD\"}],\"fileFormat\":\"CODA\",\"fileName\":\"CODA_20242309_3accounts\",\"fileSize\":29680,\"financialInstitutionName\":\"GringotBank\",\"receivedAt\":\"2018-10-09T03:55:00.710\"},\"id\":\"1234001\",\"links\":{\"self\":{\"meta\":{\"contentType\":\"text/plain\"},\"href\":\"https://api.development.ibanity.net/isabel-connect/account-reports/1234001\"}},\"type\":\"accountReport\"},{\"attributes\":{\"fileBankFormatType\":\"DIVXML\",\"accountReferences\":[\"BE46153123456736\"],\"accountReferencesAndCurrencies\":[{\"currency\":\"EUR\",\"accountReference\":\"BE46153123456736\"}],\"fileFormat\":\"CODA\",\"fileName\":\"CODA_20181010_BE46153123456736\",\"fileSize\":17546,\"financialInstitutionName\":\"MetaBank\",\"receivedAt\":\"2018-10-10T04:05:00.710\"},\"id\":\"12345002\",\"links\":{\"self\":{\"meta\":{\"contentType\":\"text/plain\"},\"href\":\"https://api.development.ibanity.net/isabel-connect/account-reports/12345002\"}},\"type\":\"accountReport\"}],\"meta\":{\"paging\":{\"offset\":0,\"total\":2}}}"
+                "example": {
+                  "data": [
+                    {
+                      "attributes": {
+                        "fileBankFormatType": "DIVXML",
+                        "accountReferences": [
+                          "BE46153123456736",
+                          "BE56153987654388EUR",
+                          "BE56153987654388USD"
+                        ],
+                        "accountReferencesAndCurrencies": [
+                          {
+                            "currency": "EUR",
+                            "accountReference": "BE46153123456736"
+                          },
+                          {
+                            "currency": "EUR",
+                            "accountReference": "BE56153987654388EUR"
+                          },
+                          {
+                            "currency": "USD",
+                            "accountReference": "BE56153987654388USD"
+                          }
+                        ],
+                        "fileFormat": "CODA",
+                        "fileName": "CODA_20242309_3accounts",
+                        "fileSize": 29680,
+                        "financialInstitutionName": "GringotBank",
+                        "receivedAt": "2018-10-09T03:55:00.710"
+                      },
+                      "id": "1234001",
+                      "links": {
+                        "self": {
+                          "meta": {
+                            "contentType": "text/plain"
+                          },
+                          "href": "https://api.development.ibanity.net/isabel-connect/account-reports/1234001"
+                        }
+                      },
+                      "type": "accountReport"
+                    },
+                    {
+                      "attributes": {
+                        "fileBankFormatType": "DIVXML",
+                        "accountReferences": [
+                          "BE46153123456736"
+                        ],
+                        "accountReferencesAndCurrencies": [
+                          {
+                            "currency": "EUR",
+                            "accountReference": "BE46153123456736"
+                          }
+                        ],
+                        "fileFormat": "CODA",
+                        "fileName": "CODA_20181010_BE46153123456736",
+                        "fileSize": 17546,
+                        "financialInstitutionName": "MetaBank",
+                        "receivedAt": "2018-10-10T04:05:00.710"
+                      },
+                      "id": "12345002",
+                      "links": {
+                        "self": {
+                          "meta": {
+                            "contentType": "text/plain"
+                          },
+                          "href": "https://api.development.ibanity.net/isabel-connect/account-reports/12345002"
+                        }
+                      },
+                      "type": "accountReport"
+                    }
+                  ],
+                  "meta": {
+                    "paging": {
+                      "offset": 0,
+                      "total": 2
+                    }
+                  }
+                }
               }
             }
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
           }
         },
         "parameters": [
@@ -55,7 +135,7 @@
             "in": "query",
             "name": "after",
             "schema": {
-              "type": "number"
+              "type": "string"
             },
             "description": "Identifier of an account report that serves as a cursor, limiting results to account reports which have been received and processed after it. In practice, you can provide your last-processed ID to retrieve only the newer account reports.<br><br><strong>Note:</strong> the <code>id</code> is not a sequence number, it is to be considered as random. The <code>after</code> parameter must be the <code>id</code> of the last report file in the response. Selecting an <code>id</code> for the <code>after</code> parameter based on other logics (e.g., sorting by the partner) will result in unexpected behavior of the API. <a href='https://documentation.isabel.eu/isabel-connect/2/products#important-remark-concerning-the-after-query-parameter'>Read more</a>.",
             "required": false
@@ -65,7 +145,8 @@
           {
             "oAuth": []
           }
-        ]
+        ],
+        "description": "<p>This object provides details about an account report. From the <a href='#list-account-reports'>list</a> endpoint, you will receive a collection of the account report objects for the corresponding customer.</p><p>Unlike other endpoints, the <a href='#get-account-report'>get</a> endpoint will return the contents of the account report file instead of a json object. You can also find a link to the report in the account report object <a href='#account-report-links'>links</a>.</p>"
       }
     },
     "/account-reports/{id}": {
@@ -75,8 +156,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "string",
-            "format": "uuid"
+            "type": "string"
           }
         }
       ],
@@ -90,20 +170,28 @@
           "200": {
             "description": "accountReport",
             "content": {
-              "application/json": {
+              "application/octet-stream": {
                 "schema": {
-                  "$ref": "#/components/schemas/accountReport_single"
-                },
-                "example": "0000018101?00005        ING-REFERTC-LOGIC TEST IBS 6 CODA___BIC00001   00427604308 01005                                       2\n12002BE34914785203490                  EUR0000000002369640271212C-LOGIC TEST IBS 6 CODA___ZICHTREKENING                      001\n2100010001ING-000000000000000010000000000100000100210106060080Dit is mijn vrije mededeli g                         05061000110 1\n2200010002Dit is het vervolg van mijn vrije mededeling.        Referte van de cli?nt.             BIC11100                   0 1\n2300010003290021239785 EUR BE                  C-LOGIC N.V.                       Nog een beetje vervolg mededeling.         0 0\n3100010001ING-00000000000000001104060080Dit is mijn mededeling van type 3. Mag enkel als parameter aanstaat.                 1 1\n3200010002Dit is het vervolg van mijn mededeling van type 3. Mag uiteraard ook alleen maar als parameter aanstaat.           1 1\n3300010003En ten slotte ook nog de rest van mijn mededeling van type 3. Alleen als parameter aansta.                         0 0\n8001BE34914785203490                  EUR000000002332100018101?                                                                0\n9               000008245124587542000542124578412000                                                                           1"
+                  "type": "string",
+                  "format": "binary",
+                  "description": "Account report file in its original format."
+                }
               }
             }
+          },
+          "404": {
+            "description": "Returns an account report or a  404 ."
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
           }
         },
         "security": [
           {
             "oAuth": []
           }
-        ]
+        ],
+        "description": "<p>This object provides details about an account report. From the <a href='#list-account-reports'>list</a> endpoint, you will receive a collection of the account report objects for the corresponding customer.</p><p>Unlike other endpoints, the <a href='#get-account-report'>get</a> endpoint will return the contents of the account report file instead of a json object. You can also find a link to the report in the account report object <a href='#account-report-links'>links</a>.</p>"
       }
     },
     "/accounts": {
@@ -122,9 +210,25 @@
                 "schema": {
                   "$ref": "#/components/schemas/account_collection"
                 },
-                "example": "{\"data\":[{\"id\":\"93ecb1fdbfb7848e7b7896c0f2d207aed3d8b4c1\",\"type\":\"account\"}],\"meta\":{\"paging\":{\"offset\":0,\"total\":1}}}"
+                "example": {
+                  "data": [
+                    {
+                      "id": "93ecb1fdbfb7848e7b7896c0f2d207aed3d8b4c1",
+                      "type": "account"
+                    }
+                  ],
+                  "meta": {
+                    "paging": {
+                      "offset": 0,
+                      "total": 1
+                    }
+                  }
+                }
               }
             }
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
           }
         },
         "parameters": [
@@ -151,7 +255,8 @@
           {
             "oAuth": []
           }
-        ]
+        ],
+        "description": "<p>This is an object representing a customer account. This object will provide details about the account, including the reference and the currency.</p><p>An account has related transactions and balances.</p><p>The account API endpoints are customer specific and therefore can only be accessed by providing the corresponding <a href='#access-token'>access token</a>.</p></p>"
       }
     },
     "/accounts/{accountId}/balances": {
@@ -161,8 +266,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "string",
-            "format": "uuid"
+            "type": "string"
           }
         }
       ],
@@ -180,9 +284,53 @@
                 "schema": {
                   "$ref": "#/components/schemas/balance_collection"
                 },
-                "example": "{\"data\":[{\"attributes\":{\"amount\":123456.78,\"datetime\":\"2018-10-12T22:46:32.417\",\"subtype\":\"CLBD\"},\"type\":\"balance\"},{\"attributes\":{\"amount\":133456.78,\"datetime\":\"2018-10-12T22:46:32.417\",\"subtype\":\"CLAV\"},\"type\":\"balance\"},{\"attributes\":{\"amount\":223456.78,\"datetime\":\"2018-10-15T08:34:17.417\",\"subtype\":\"ITBD\"},\"type\":\"balance\"},{\"attributes\":{\"amount\":233456.78,\"datetime\":\"2018-10-15T08:34:17.417\",\"subtype\":\"ITAV\"},\"type\":\"balance\"}],\"meta\":{\"paging\":{\"offset\":0,\"total\":4}}}"
+                "example": {
+                  "data": [
+                    {
+                      "attributes": {
+                        "amount": 123456.78,
+                        "datetime": "2018-10-12T22:46:32.417",
+                        "subtype": "CLBD"
+                      },
+                      "type": "balance"
+                    },
+                    {
+                      "attributes": {
+                        "amount": 133456.78,
+                        "datetime": "2018-10-12T22:46:32.417",
+                        "subtype": "CLAV"
+                      },
+                      "type": "balance"
+                    },
+                    {
+                      "attributes": {
+                        "amount": 223456.78,
+                        "datetime": "2018-10-15T08:34:17.417",
+                        "subtype": "ITBD"
+                      },
+                      "type": "balance"
+                    },
+                    {
+                      "attributes": {
+                        "amount": 233456.78,
+                        "datetime": "2018-10-15T08:34:17.417",
+                        "subtype": "ITAV"
+                      },
+                      "type": "balance"
+                    }
+                  ],
+                  "meta": {
+                    "paging": {
+                      "offset": 0,
+                      "total": 4
+                    }
+                  }
+                }
               }
             }
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
           }
         },
         "parameters": [
@@ -209,7 +357,8 @@
           {
             "oAuth": []
           }
-        ]
+        ],
+        "description": "<p>This is an object representing a balance related to a customer's account.</p>"
       }
     },
     "/accounts/{accountId}/intraday-transactions": {
@@ -219,8 +368,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "string",
-            "format": "uuid"
+            "type": "string"
           }
         }
       ],
@@ -238,9 +386,57 @@
                 "schema": {
                   "$ref": "#/components/schemas/intradayTransaction_collection"
                 },
-                "example": "{\"data\":[{\"attributes\":{\"status\":\"booked\",\"amount\":34555,\"additionalInformation\":\"CODA:9978\\r\\nfirst line of transaction message.\",\"counterpartAccountReference\":\"BE21210123456703\",\"counterpartFinancialInstitutionBic\":\"GEBABEBB\",\"counterpartName\":\"MYBESTCLIENT 2\",\"endToEndId\":\"UNIQUE CODE CUSTOMER 2\",\"executionDate\":\"2026-09-24\",\"internalId\":\"UNIQUE CODE BANK\",\"remittanceInformation\":\"123456789002\",\"remittanceInformationType\":\"structured-be\",\"valueDate\":\"2026-09-24\"},\"id\":\"14e2bff5-e365-4bc7-bf48-76b7bcd464e9\",\"type\":\"intradayTransaction\"},{\"attributes\":{\"status\":\"booked\",\"amount\":-145,\"additionalInformation\":\"CODA:9978\\r\\nfirst line of transaction message.\",\"counterpartAccountReference\":\"BE56300694353788\",\"counterpartFinancialInstitutionBic\":null,\"counterpartName\":\"MY SUPPLIER 2\",\"endToEndId\":null,\"executionDate\":\"2018-10-15\",\"internalId\":null,\"remittanceInformation\":\"Invoice 12234\",\"remittanceInformationType\":\"unstructured\",\"valueDate\":\"2018-10-14\"},\"id\":\"7d79a28e-b45d-4595-b98e-7c18871ee208\",\"type\":\"intradayTransaction\"}],\"meta\":{\"paging\":{\"offset\":0,\"total\":2}}}"
+                "example": {
+                  "data": [
+                    {
+                      "attributes": {
+                        "status": "booked",
+                        "amount": 34555,
+                        "additionalInformation": "CODA:9978\r\nfirst line of transaction message.",
+                        "counterpartAccountReference": "BE21210123456703",
+                        "counterpartFinancialInstitutionBic": "GEBABEBB",
+                        "counterpartName": "MYBESTCLIENT 2",
+                        "endToEndId": "UNIQUE CODE CUSTOMER 2",
+                        "executionDate": "2026-09-24",
+                        "internalId": "UNIQUE CODE BANK",
+                        "remittanceInformation": "123456789002",
+                        "remittanceInformationType": "structured-be",
+                        "valueDate": "2026-09-24"
+                      },
+                      "id": "14e2bff5-e365-4bc7-bf48-76b7bcd464e9",
+                      "type": "intradayTransaction"
+                    },
+                    {
+                      "attributes": {
+                        "status": "booked",
+                        "amount": -145,
+                        "additionalInformation": "CODA:9978\r\nfirst line of transaction message.",
+                        "counterpartAccountReference": "BE56300694353788",
+                        "counterpartFinancialInstitutionBic": null,
+                        "counterpartName": "MY SUPPLIER 2",
+                        "endToEndId": null,
+                        "executionDate": "2018-10-15",
+                        "internalId": null,
+                        "remittanceInformation": "Invoice 12234",
+                        "remittanceInformationType": "unstructured",
+                        "valueDate": "2018-10-14"
+                      },
+                      "id": "7d79a28e-b45d-4595-b98e-7c18871ee208",
+                      "type": "intradayTransaction"
+                    }
+                  ],
+                  "meta": {
+                    "paging": {
+                      "offset": 0,
+                      "total": 2
+                    }
+                  }
+                }
               }
             }
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
           }
         },
         "parameters": [
@@ -267,7 +463,8 @@
           {
             "oAuth": []
           }
-        ]
+        ],
+        "description": "<p>This is an object representing an intraday account transaction. This object will give you the details of the intraday transaction, including its amount and execution date.</p><p>At the end of the day, intraday transactions will be converted to transactions by the financial institution. The transactions will never be available as transactions and intraday transactions at the same time.</p><p><strong>Important</strong>: The ID of the intraday transaction might be different from the ID of the corresponding <a href='#transaction'>transaction</a>.</p>"
       }
     },
     "/accounts/{accountId}/transactions": {
@@ -277,8 +474,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "string",
-            "format": "uuid"
+            "type": "string"
           }
         }
       ],
@@ -296,9 +492,75 @@
                 "schema": {
                   "$ref": "#/components/schemas/transaction_collection"
                 },
-                "example": "{\"data\":[{\"attributes\":{\"status\":\"booked\",\"amount\":80000,\"additionalInformation\":\"CODA:9978\\r\\nfirst line of transaction message.\",\"counterpartAccountReference\":\"BE21210123456703\",\"counterpartFinancialInstitutionBic\":\"GEBABEBB\",\"counterpartName\":\"MYBESTCLIENT\",\"endToEndId\":\"UNIQUE CODE CUSTOMER\",\"executionDate\":\"2018-10-15\",\"internalId\":\"UNIQUE CODE BANK\",\"remittanceInformation\":\"123456789002\",\"remittanceInformationType\":\"structured-be\",\"valueDate\":\"2018-10-15\"},\"id\":\"14e2bff5-e365-4bc7-bf48-76b7bcd464e9\",\"type\":\"transaction\"},{\"attributes\":{\"status\":\"booked\",\"amount\":40000,\"additionalInformation\":\"CODA:9978\\r\\nfirst line of transaction message.\",\"counterpartAccountReference\":\"BE58400101010179\",\"counterpartFinancialInstitutionBic\":\"KREDBEBB\",\"counterpartName\":\"MYGOODCLIENT\",\"endToEndId\":null,\"executionDate\":\"2018-10-15\",\"internalId\":null,\"remittanceInformation\":\"FREE COMMUNICATION\",\"remittanceInformationType\":\"unstructured\",\"valueDate\":\"2018-10-15\"},\"id\":\"29b0f52e-a389-4ff8-88e1-cc30c12b789f\",\"type\":\"transaction\"},{\"attributes\":{\"status\":\"booked\",\"amount\":-20000,\"additionalInformation\":\"CODA:9978\\r\\nfirst line of transaction message.\",\"counterpartAccountReference\":\"BE56300694353788\",\"counterpartFinancialInstitutionBic\":null,\"counterpartName\":\"MY SUPPLIER\",\"endToEndId\":null,\"executionDate\":\"2018-10-15\",\"internalId\":null,\"remittanceInformation\":\"999000000171\",\"remittanceInformationType\":\"structured-be\",\"valueDate\":\"2018-10-15\"},\"id\":\"7d79a28e-b45d-4595-b98e-7c18871ee208\",\"type\":\"transaction\"}],\"meta\":{\"paging\":{\"offset\":0,\"total\":3}}}"
+                "example": {
+                  "data": [
+                    {
+                      "attributes": {
+                        "status": "booked",
+                        "amount": 80000,
+                        "additionalInformation": "CODA:9978\r\nfirst line of transaction message.",
+                        "counterpartAccountReference": "BE21210123456703",
+                        "counterpartFinancialInstitutionBic": "GEBABEBB",
+                        "counterpartName": "MYBESTCLIENT",
+                        "endToEndId": "UNIQUE CODE CUSTOMER",
+                        "executionDate": "2018-10-15",
+                        "internalId": "UNIQUE CODE BANK",
+                        "remittanceInformation": "123456789002",
+                        "remittanceInformationType": "structured-be",
+                        "valueDate": "2018-10-15"
+                      },
+                      "id": "14e2bff5-e365-4bc7-bf48-76b7bcd464e9",
+                      "type": "transaction"
+                    },
+                    {
+                      "attributes": {
+                        "status": "booked",
+                        "amount": 40000,
+                        "additionalInformation": "CODA:9978\r\nfirst line of transaction message.",
+                        "counterpartAccountReference": "BE58400101010179",
+                        "counterpartFinancialInstitutionBic": "KREDBEBB",
+                        "counterpartName": "MYGOODCLIENT",
+                        "endToEndId": null,
+                        "executionDate": "2018-10-15",
+                        "internalId": null,
+                        "remittanceInformation": "FREE COMMUNICATION",
+                        "remittanceInformationType": "unstructured",
+                        "valueDate": "2018-10-15"
+                      },
+                      "id": "29b0f52e-a389-4ff8-88e1-cc30c12b789f",
+                      "type": "transaction"
+                    },
+                    {
+                      "attributes": {
+                        "status": "booked",
+                        "amount": -20000,
+                        "additionalInformation": "CODA:9978\r\nfirst line of transaction message.",
+                        "counterpartAccountReference": "BE56300694353788",
+                        "counterpartFinancialInstitutionBic": null,
+                        "counterpartName": "MY SUPPLIER",
+                        "endToEndId": null,
+                        "executionDate": "2018-10-15",
+                        "internalId": null,
+                        "remittanceInformation": "999000000171",
+                        "remittanceInformationType": "structured-be",
+                        "valueDate": "2018-10-15"
+                      },
+                      "id": "7d79a28e-b45d-4595-b98e-7c18871ee208",
+                      "type": "transaction"
+                    }
+                  ],
+                  "meta": {
+                    "paging": {
+                      "offset": 0,
+                      "total": 3
+                    }
+                  }
+                }
               }
             }
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
           }
         },
         "parameters": [
@@ -343,7 +605,8 @@
           {
             "oAuth": []
           }
-        ]
+        ],
+        "description": "<p>This is an object representing an account transaction. This object will give you the details of the financial transaction, including its amount and execution date.</p><p>Unlike an <a href='#intraday-transaction'>intraday transaction</a>, this is an end-of-day object which will not change.</p>"
       }
     },
     "/accounts/{id}": {
@@ -353,8 +616,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "string",
-            "format": "uuid"
+            "type": "string"
           }
         }
       ],
@@ -372,16 +634,39 @@
                 "schema": {
                   "$ref": "#/components/schemas/account_single"
                 },
-                "example": "{\"data\":{\"attributes\":{\"description\":\"current account\",\"reference\":\"BE96153112434405\",\"currency\":\"EUR\",\"country\":\"BE\",\"financialInstitutionBic\":\"KREDBEBB\",\"holderAddress\":\"STREET NUMBER, ZIPCODE CITY\",\"holderAddressCountry\":\"BE\",\"holderName\":\"COMPANY\",\"referenceType\":\"IBAN\"},\"id\":\"93ecb1fdbfb7848e7b7896c0f2d207aed3d8b4c1\",\"type\":\"account\"}}"
+                "example": {
+                  "data": {
+                    "attributes": {
+                      "description": "current account",
+                      "reference": "BE96153112434405",
+                      "currency": "EUR",
+                      "country": "BE",
+                      "financialInstitutionBic": "KREDBEBB",
+                      "holderAddress": "STREET NUMBER, ZIPCODE CITY",
+                      "holderAddressCountry": "BE",
+                      "holderName": "COMPANY",
+                      "referenceType": "IBAN"
+                    },
+                    "id": "93ecb1fdbfb7848e7b7896c0f2d207aed3d8b4c1",
+                    "type": "account"
+                  }
+                }
               }
             }
+          },
+          "404": {
+            "description": "Returns an  account  resource or a  404 ."
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
           }
         },
         "security": [
           {
             "oAuth": []
           }
-        ]
+        ],
+        "description": "<p>This is an object representing a customer account. This object will provide details about the account, including the reference and the currency.</p><p>An account has related transactions and balances.</p><p>The account API endpoints are customer specific and therefore can only be accessed by providing the corresponding <a href='#access-token'>access token</a>.</p></p>"
       }
     },
     "/bulk-payment-initiation-requests": {
@@ -400,9 +685,20 @@
                 "schema": {
                   "$ref": "#/components/schemas/bulkPaymentInitiationRequest_single"
                 },
-                "example": "{\"data\":{\"attributes\":{\"status\":\"not-processed\"},\"id\":\"90000410224108\",\"type\":\"bulkPaymentInitiationRequest\"}}"
+                "example": {
+                  "data": {
+                    "attributes": {
+                      "status": "not-processed"
+                    },
+                    "id": "90000410224108",
+                    "type": "bulkPaymentInitiationRequest"
+                  }
+                }
               }
             }
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
           }
         },
         "parameters": [
@@ -447,7 +743,19 @@
           {
             "oAuth": []
           }
-        ]
+        ],
+        "description": "Upload a raw PAIN XML payment file to Isabel 6. Save the returned ID to follow upload status. The customer must subsequently sign the file in Isabel 6. See /isabel-connect/workflows/payment-initiation.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/xml": {
+              "schema": {
+                "type": "string",
+                "description": "Complete PAIN XML payment file. Send its raw bytes; see supported formats and limits in the overview."
+              }
+            }
+          }
+        }
       }
     },
     "/bulk-payment-initiation-requests/notifications": {
@@ -466,16 +774,55 @@
                 "schema": {
                   "$ref": "#/components/schemas/paymentNotification_collection"
                 },
-                "example": "{\"data\":[{\"attributes\":{\"createdAt\":\"2026-06-04T14:30:00.000Z\",\"notificationId\":\"17e2bff5-e365-4bc7-bf48-76b7bcd464e9\"},\"id\":\"14e2bff5-e365-4bc7-bf48-76b7bcd464e9\",\"type\":\"isabelConnect.payment.status.updated\",\"relationships\":{\"payment\":{\"data\":{\"id\":\"90000036388319\",\"type\":\"bulkPayment\"}}}},{\"attributes\":{\"createdAt\":\"2026-06-27T14:30:00.000Z\",\"notificationId\":\"18e2bff5-e365-4bc7-bf48-1232312zefze\"},\"id\":\"14e2bff5-e365-4bc7-bf48-1232312zefze\",\"type\":\"isabelConnect.payment.status.updated\",\"relationships\":{\"payment\":{\"data\":{\"id\":\"90000036323845\",\"type\":\"bulkPayment\"}}}}]}"
+                "example": {
+                  "data": [
+                    {
+                      "attributes": {
+                        "createdAt": "2026-06-04T14:30:00.000Z",
+                        "notificationId": "17e2bff5-e365-4bc7-bf48-76b7bcd464e9"
+                      },
+                      "id": "14e2bff5-e365-4bc7-bf48-76b7bcd464e9",
+                      "type": "isabelConnect.payment.status.updated",
+                      "relationships": {
+                        "payment": {
+                          "data": {
+                            "id": "90000036388319",
+                            "type": "bulkPayment"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "attributes": {
+                        "createdAt": "2026-06-27T14:30:00.000Z",
+                        "notificationId": "18e2bff5-e365-4bc7-bf48-1232312zefze"
+                      },
+                      "id": "14e2bff5-e365-4bc7-bf48-1232312zefze",
+                      "type": "isabelConnect.payment.status.updated",
+                      "relationships": {
+                        "payment": {
+                          "data": {
+                            "id": "90000036323845",
+                            "type": "bulkPayment"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
               }
             }
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
           }
         },
         "security": [
           {
             "oAuth": []
           }
-        ]
+        ],
+        "description": "<p>This is an object representing a <a href='https://library.isabel.eu/crm/documents/isabelconnect/PaymentStatusAPIPartnerReference.pdf' target='_blank'>payment status</a> notification received from Isabel. When Isabel processes a bulk payment, it sends notifications to inform you of status updates.</p><p>You can retrieve the list of pending notifications. Use the notification <code>id</code> together with the <a href='#get-payment-status'>Get Payment Status</a> endpoint to retrieve the full pain.002 status report for that notification.</p>"
       }
     },
     "/bulk-payment-initiation-requests/{id}": {
@@ -485,8 +832,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "string",
-            "format": "uuid"
+            "type": "string"
           }
         }
       ],
@@ -504,16 +850,28 @@
                 "schema": {
                   "$ref": "#/components/schemas/bulkPaymentInitiationRequest_single"
                 },
-                "example": "{\"data\":{\"attributes\":{\"status\":\"processed-ok\"},\"id\":\"90000410224108\",\"type\":\"bulkPaymentInitiationRequest\"}}"
+                "example": {
+                  "data": {
+                    "attributes": {
+                      "status": "processed-ok"
+                    },
+                    "id": "90000410224108",
+                    "type": "bulkPaymentInitiationRequest"
+                  }
+                }
               }
             }
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
           }
         },
         "security": [
           {
             "oAuth": []
           }
-        ]
+        ],
+        "description": "<p>This is an object representing a bulk payment initiation request. When you want to request the initiation of payments on behalf of one of your customers, you can create one to start the authorization flow.</p><p>When creating the request, you should provide the payment information by uploading a PAIN xml file. <a href='/isabel-connect/products#bulk-payment-initiation'>Learn more about the supported formats in Isabel Connect</a>.</p>"
       }
     },
     "/bulk-payment-initiation-requests/{id}/payment-status": {
@@ -523,8 +881,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "string",
-            "format": "uuid"
+            "type": "string"
           }
         }
       ],
@@ -538,11 +895,27 @@
           "200": {
             "description": "bulkPaymentInitiationRequest",
             "content": {
-              "application/json": {
+              "application/xml": {
                 "schema": {
-                  "$ref": "#/components/schemas/bulkPaymentInitiationRequest_single"
-                },
-                "example": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n    <Document xmlns=\"urn:iso:std:iso:20022:tech:xsd:pain.002.001.10\">\n      <CstmrPmtStsRpt>\n        <GrpHdr>\n          <MsgId>ISABEL-20260603-0004</MsgId>\n          <CreDtTm>2026-06-03T11:00:00.000</CreDtTm>\n          <InitgPty>\n            <Nm>ISABEL</Nm>\n          </InitgPty>\n        </GrpHdr>\n        <OrgnlGrpInfAndSts>\n          <OrgnlMsgId>MSGID-2026-06-03-004</OrgnlMsgId>\n          <OrgnlMsgNmId>pain.001.001.09</OrgnlMsgNmId>\n          <!-- No GrpSts: status is held at C-level -->\n        </OrgnlGrpInfAndSts>\n        <OrgnlPmtInfAndSts>\n          <OrgnlPmtInfId>PMTINF-001</OrgnlPmtInfId>\n          <PmtInfSts>PDNG</PmtInfSts>\n          <StsRsnInf>\n            <Rsn>\n              <Prtry>ISABEL_TO_SIGN</Prtry>\n            </Rsn>\n          </StsRsnInf>\n          <TxInfAndSts>\n            <OrgnlEndToEndId>E2E-REF-001</OrgnlEndToEndId>\n            <!-- No TxSts or StsRsnInf: no bank status yet -->\n            <SplmtryData>\n              <PlcAndNm>Isabel</PlcAndNm>\n              <Envlp>\n                <I6BankingFileReference>90000036388323</I6BankingFileReference>\n              </Envlp>\n            </SplmtryData>\n          </TxInfAndSts>\n          <TxInfAndSts>\n            <OrgnlEndToEndId>E2E-REF-002</OrgnlEndToEndId>\n            <!-- No TxSts or StsRsnInf: no bank status yet -->\n            <SplmtryData>\n              <PlcAndNm>Isabel</PlcAndNm>\n              <Envlp>\n                <I6BankingFileReference>90000036388323</I6BankingFileReference>\n              </Envlp>\n            </SplmtryData>\n          </TxInfAndSts>\n        </OrgnlPmtInfAndSts>\n      </CstmrPmtStsRpt>\n    </Document>"
+                  "type": "string",
+                  "description": "pain.002.001.10 payment status report."
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed. Inspect the HTTP status, response body and request ID. See the error recovery guide in the [error recovery guide](/fundamentals/errors). Error payloads vary by product and upstream provider."
+          },
+          "204": {
+            "description": "No newer status for this notification.",
+            "headers": {
+              "X-Notification-Status": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "upToDate"
+                  ]
+                }
               }
             }
           }
@@ -562,7 +935,165 @@
           {
             "oAuth": []
           }
-        ]
+        ],
+        "description": "<p>This is an object representing a bulk payment initiation request. When you want to request the initiation of payments on behalf of one of your customers, you can create one to start the authorization flow.</p><p>When creating the request, you should provide the payment information by uploading a PAIN xml file. <a href='/isabel-connect/products#bulk-payment-initiation'>Learn more about the supported formats in Isabel Connect</a>.</p>"
+      }
+    },
+    "/oauth2/token": {
+      "post": {
+        "operationId": "requestTokens",
+        "summary": "Request tokens",
+        "tags": [
+          "OAuth"
+        ],
+        "description": "Request tokens using HTTP Basic client authentication and mutual TLS. Authorization-code and refresh-token bodies are form-encoded. See the product quickstart for credential setup.",
+        "security": [
+          {
+            "clientBasic": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "grant_type": {
+                        "type": "string",
+                        "enum": [
+                          "authorization_code"
+                        ]
+                      },
+                      "code": {
+                        "type": "string"
+                      },
+                      "redirect_uri": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "grant_type",
+                      "code",
+                      "redirect_uri"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "grant_type": {
+                        "type": "string",
+                        "enum": [
+                          "refresh_token"
+                        ]
+                      },
+                      "refresh_token": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "grant_type",
+                      "refresh_token"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OAuth token response. Refresh tokens are included only when applicable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "access_token": {
+                      "type": "string",
+                      "description": "Bearer credential for subsequent API calls."
+                    },
+                    "token_type": {
+                      "type": "string"
+                    },
+                    "expires_in": {
+                      "type": "integer",
+                      "description": "Lifetime in seconds. Use the returned value."
+                    },
+                    "refresh_token": {
+                      "type": "string",
+                      "description": "Returned for customer authorization and renewal flows where applicable."
+                    },
+                    "scope": {
+                      "type": "string"
+                    },
+                    "refresh_expires_in": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "access_token",
+                    "token_type",
+                    "expires_in"
+                  ]
+                },
+                "example": {
+                  "access_token": "example-access-token",
+                  "token_type": "Bearer",
+                  "expires_in": 1800,
+                  "refresh_token": "example-refresh-token"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Token request failed. Check client credentials, grant parameters and token validity. See [error recovery](/fundamentals/errors)."
+          }
+        }
+      }
+    },
+    "/oauth2/revoke": {
+      "post": {
+        "operationId": "revokeToken",
+        "summary": "Revoke refresh token",
+        "tags": [
+          "OAuth"
+        ],
+        "description": "Revoke the integration token. This terminates the Isabel user session and invalidates all its refresh tokens.",
+        "security": [
+          {
+            "clientBasic": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string",
+                    "description": "Refresh token to revoke."
+                  }
+                },
+                "required": [
+                  "token"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Revocation request processed."
+          },
+          "default": {
+            "description": "Revocation failed. Inspect the response and follow /fundamentals/errors."
+          }
+        }
       }
     }
   },
@@ -581,7 +1112,6 @@
           },
           "id": {
             "type": "string",
-            "format": "uuid",
             "description": "Unique identifier for the bulkPaymentInitiationRequest"
           },
           "attributes": {
@@ -616,7 +1146,6 @@
           },
           "id": {
             "type": "string",
-            "format": "uuid",
             "description": "Unique identifier for the paymentNotification"
           },
           "attributes": {
@@ -660,16 +1189,11 @@
           },
           "id": {
             "type": "string",
-            "format": "uuid",
             "description": "Unique identifier for the account"
           },
           "attributes": {
             "type": "object",
             "properties": {
-              "description": {
-                "description": "Description of the account",
-                "type": "string"
-              },
               "reference": {
                 "description": "Financial institution's internal reference for this account",
                 "type": "string"
@@ -701,6 +1225,11 @@
               "referenceType": {
                 "description": "Type of financial institution reference (either <code>IBAN</code> or <code>unknown</code>)",
                 "type": "string"
+              },
+              "description": {
+                "type": "string",
+                "description": "Description of the account",
+                "nullable": true
               }
             }
           }
@@ -728,8 +1257,7 @@
       "balance": {
         "type": "object",
         "required": [
-          "type",
-          "id"
+          "type"
         ],
         "properties": {
           "type": {
@@ -738,7 +1266,6 @@
           },
           "id": {
             "type": "string",
-            "format": "uuid",
             "description": "Unique identifier for the balance"
           },
           "attributes": {
@@ -785,7 +1312,6 @@
           },
           "id": {
             "type": "string",
-            "format": "uuid",
             "description": "Unique identifier for the accountReport"
           },
           "attributes": {
@@ -806,7 +1332,15 @@
                 "description": "References and associated currency of the corresponding accounts",
                 "type": "array",
                 "items": {
-                  "type": "object"
+                  "type": "object",
+                  "properties": {
+                    "currency": {
+                      "type": "string"
+                    },
+                    "accountReference": {
+                      "type": "string"
+                    }
+                  }
                 }
               },
               "fileFormat": {
@@ -866,7 +1400,6 @@
           },
           "id": {
             "type": "string",
-            "format": "uuid",
             "description": "Unique identifier for the transaction"
           },
           "attributes": {
@@ -890,7 +1423,8 @@
               },
               "counterpartFinancialInstitutionBic": {
                 "description": "BIC for the counterpart's financial institution",
-                "type": "string"
+                "type": "string",
+                "nullable": true
               },
               "counterpartName": {
                 "description": "Legal name of the counterpart",
@@ -898,7 +1432,8 @@
               },
               "endToEndId": {
                 "description": "Identifier assigned by the initiating party to identify the transaction. This identification is passed on, unchanged, throughout the entire end-to-end chain. Limited to 35 characters in the set <code>a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N O P Q R S T U V W X Y Z 0 1 2 3 4 5 6 7 8 9 / - ? : ( ) . , ' + Space</code> to ensure it is not rejected by the financial institution.",
-                "type": "string"
+                "type": "string",
+                "nullable": true
               },
               "executionDate": {
                 "description": "Date representing the moment the intraday transaction has been recorded",
@@ -907,7 +1442,8 @@
               },
               "internalId": {
                 "description": "Financial institution's reference for the transaction",
-                "type": "string"
+                "type": "string",
+                "nullable": true
               },
               "remittanceInformation": {
                 "description": "Content of the remittance information (aka communication)",
@@ -950,7 +1486,6 @@
           },
           "id": {
             "type": "string",
-            "format": "uuid",
             "description": "Unique identifier for the intradayTransaction"
           },
           "attributes": {
@@ -974,7 +1509,8 @@
               },
               "counterpartFinancialInstitutionBic": {
                 "description": "BIC for the counterpart's financial institution",
-                "type": "string"
+                "type": "string",
+                "nullable": true
               },
               "counterpartName": {
                 "description": "Legal name of the counterpart",
@@ -982,7 +1518,8 @@
               },
               "endToEndId": {
                 "description": "Identifier assigned by the initiating party to identify the transaction. This identification is passed on, unchanged, throughout the entire end-to-end chain. Limited to 35 characters in the set <code>a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N O P Q R S T U V W X Y Z 0 1 2 3 4 5 6 7 8 9 / - ? : ( ) . , ' + Space</code> to ensure it is not rejected by the financial institution.",
-                "type": "string"
+                "type": "string",
+                "nullable": true
               },
               "executionDate": {
                 "description": "Date representing the moment the intraday transaction has been recorded",
@@ -991,7 +1528,8 @@
               },
               "internalId": {
                 "description": "Financial institution's reference for the transaction",
-                "type": "string"
+                "type": "string",
+                "nullable": true
               },
               "remittanceInformation": {
                 "description": "Content of the remittance information (aka communication)",
@@ -1029,14 +1567,19 @@
         "flows": {
           "authorizationCode": {
             "authorizationUrl": "https://auth.beta.isabel.be/auth/realms/isabel/protocol/openid-connect/auth",
-            "tokenUrl": "/oauth2/token",
+            "tokenUrl": "https://api.ibanity.com/isabel-connect/oauth2/token",
             "scopes": {
               "AI": "Grant access to account information (balances and transactions)",
               "PI": "Allow to request payment initiations",
-              "offline_access": "Request a long lived refresh token, allowing to access the data for more than 15 minutes (the TTL of an access token)"
+              "offline_access": "Request a refresh token for access beyond the initial access-token lifetime. Read expires_in from the token response."
             }
           }
         }
+      },
+      "clientBasic": {
+        "type": "http",
+        "scheme": "basic",
+        "description": "OAuth client ID and secret from the Developer Portal. Mutual TLS is also required."
       }
     }
   },
@@ -1068,6 +1611,10 @@
     {
       "name": "Transaction",
       "description": "<p>This is an object representing an account transaction. This object will give you the details of the financial transaction, including its amount and execution date.</p><p>Unlike an <a href='https://documentation.isabel.eu/isabel-connect/api#intraday-transaction'>intraday transaction</a>, this is an end-of-day object which will not change.</p>"
+    },
+    {
+      "name": "OAuth",
+      "description": "OAuth token requests use form encoding. See the product quickstart and /fundamentals/authentication for setup and renewal."
     }
   ]
 }

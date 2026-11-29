@@ -19,7 +19,7 @@ Production: `https://auth.isabel.be/auth/realms/isabel/protocol/openid-connect/a
 - `redirect_uri` is one of the allowed redirect URIs that you specified in the security tab of your Isabel Connect product in you live application. Isabel 6 will redirect the user to this URI at the end of Step 2.
 - `response_type=code` indicates that your server expects to receive an authorization code from Isabel 6’s OAuth server.
 - `scope` indicates the Isabel Connect services for which the user will be requested to consent in Isabel 6’s domain. The possible values are AI if you only need to access account information and `PI` if you want to be able to request payment initiations. `AI` and `PI` can be requested together or alone following your use case. Finally, you should request the `offline_access` scope as well if you need to get a long lived refresh token, allowing you to request new access tokens for a longer period without user interaction. You should separate the scope with url-encoded spaces when requesting more than one, e.g. `scope=AI%20PI%20offline_access&...`
-- `state` is whatever string you deem relevant and that will be returned as it is by Isabel 6’s OAuth server.
+- `state` is a fresh, unpredictable value saved for this user’s pending linking flow. Require the returned state to match before exchanging the code.
 - `ui_locales` determines the language. The allowed values are `en`, `fr`, `nl` and `de`.
 
 ## Step 2 {#user-linking-step-2}
@@ -28,7 +28,7 @@ In the Isabel domain, the user gives consent to share his Isabel 6 data with you
 
 ## Step 3 {#user-linking-step-3}
 
-With the authorization code, [request the initial refresh token](/isabel-connect/api/isabel-connect) as described in our API reference. The `client_id` and the `client_secret` are provided in the security tab of your Isabel Connect product in your live application. Isabel 6’s OAuth server returns a refresh token and an access token that you can use to obtain the user’s bank account data or to initiate payments in his name. You receive a new refresh token each time you [exchange it for a new access token](/isabel-connect/api/isabel-connect).
+With the authorization code, [request the initial refresh token](/isabel-connect/api/request-tokens) as described in our API reference. The `client_id` and the `client_secret` are provided in the security tab of your Isabel Connect product in your live application. Isabel 6’s OAuth server returns a refresh token and an access token that you can use to obtain the user’s bank account data or to initiate payments in his name. You receive a new refresh token each time you [exchange it for a new access token](/isabel-connect/api/request-tokens).
 
 Remark:
 

@@ -1,36 +1,109 @@
 ---
-title: "Ponto Connect Getting Started"
-sidebar_label: "Getting Started"
+title: Ponto Connect quickstart
+sidebar_label: Getting Started
 ---
 
-## Introduction
+Authorize a Ponto sandbox organization, exchange the authorization code and retrieve its bank accounts. This walkthrough uses the `ai` and `name` scopes plus `offline_access` for renewal.
 
-Before we start integrating Ponto Connect, make sure that you have created a sandbox application in the [developer portal](https://developer.isabel.eu) and set up Isabel API Hub within your own application, as described in our [Fundamentals Getting Started](/fundamentals/getting-started) guide.
+## Before you begin
 
-[Read more to understand how our sandbox works](/ponto-connect/overview#development-resources).
+Complete [sandbox setup](/fundamentals/getting-started) and activate Ponto Connect. Copy its OAuth client ID and secret into `IBANITY_CLIENT_ID` and `IBANITY_CLIENT_SECRET` in your server environment.
 
-## In the Developer Portal
+### Register a redirect URI {#redirect}
 
-### Set Redirect URIs {#redirect}
+In the product's **Security** tab, register the callback handled by your application, for example `http://localhost:3001/ponto/callback`. Set the identical value in `IBANITY_REDIRECT_URI`. Your callback must validate `state`, handle provider errors and exchange a successful authorization code on your server.
 
-The security tab allows you to manage your redirect URIs. You need to whitelist your application’s redirect URIs in the developer portal before you can use them as a parameter in the access authorization flow. Create a redirect URI by specifying a name and the actual redirect URI you want to use.
+### Prepare a sandbox organization {#oauth}
 
-In our case, as we are building an application on our local machine, we will provide a local URL. You can of course use the URL of your application deployed in a development or test environment… you probably get the idea.
+Use a Ponto sandbox organization with sandbox bank accounts. No billing information or live bank account is required for this test. See [sandbox behavior](/ponto-connect/overview#development-resources). The simulated challenge response is `123456`.
 
-### OAuth2 Credentials {#oauth}
+## 1. Generate state and PKCE values
 
-The security tab also contains the OAuth credentials (`client_id` and `client_secret`) for your application. You will have to pass them in your OAuth API calls to Ponto Connect.
+Generate fresh values for each pending authorization. Store the state, verifier and redirect URI in the user's server-side session until the callback completes:
 
-![Screenshot of Ponto Connect security tab](/img/docs/ponto-connect-screenshot.png)
+```python
+import base64
+import hashlib
+import secrets
+import urllib.parse
 
-## In Your Application
+state = secrets.token_urlsafe(32)
+verifier = secrets.token_urlsafe(64)
+challenge = base64.urlsafe_b64encode(
+    hashlib.sha256(verifier.encode('ascii')).digest()
+).rstrip(b'=').decode('ascii')
 
-### Access Authorization
+# Persist state and verifier in the initiating user's server-side session.
+def authorization_url(client_id, redirect_uri):
+    query = urllib.parse.urlencode({
+        'client_id': client_id,
+        'redirect_uri': redirect_uri,
+        'response_type': 'code',
+        'scope': 'ai name offline_access',
+        'state': state,
+        'code_challenge': challenge,
+        'code_challenge_method': 'S256',
+    })
+    return 'https://sandbox-authorization.myponto.com/oauth2/auth?' + query
+```
 
-For more information about the access authorization process, please refer to our [product documentation](/ponto-connect/workflows/access-authorization).
+Redirect the user to that URL. After consent, require the returned state to match the session's saved state before exchanging the code. On a provider error, show the cancellation/failure and allow a fresh attempt. See the full [authorization workflow](/ponto-connect/workflows/access-authorization).
 
-It is not necessary to enter any billing information or to add live bank accounts to your Ponto organization to test the authorization process in the sandbox environment.
+## 2. Exchange the authorization code
 
-### Explore our API {#explore-api}
+Set `IBANITY_AUTHORIZATION_CODE` to the callback's `code` and `IBANITY_CODE_VERIFIER` to the verifier saved for that same flow:
 
-That is it. You can now explore the [API documentation](/ponto-connect/api/ponto-connect) and start building the future of financial services! Should you have any problems, do not hesitate to contact our [Service Desk](/support/service-desk).
+```bash
+curl --silent --show-error --fail-with-body \
+  --cert "$IBANITY_CERTIFICATE_PATH:$IBANITY_PASSPHRASE" \
+  --key "$IBANITY_KEY_PATH" \
+  --user "$IBANITY_CLIENT_ID:$IBANITY_CLIENT_SECRET" \
+  --header 'Content-Type: application/x-www-form-urlencoded' \
+  --header 'Accept: application/json' \
+  --data-urlencode 'grant_type=authorization_code' \
+  --data-urlencode "client_id=$IBANITY_CLIENT_ID" \
+  --data-urlencode "code=$IBANITY_AUTHORIZATION_CODE" \
+  --data-urlencode "redirect_uri=$IBANITY_REDIRECT_URI" \
+  --data-urlencode "code_verifier=$IBANITY_CODE_VERIFIER" \
+  "$IBANITY_API_BASE/ponto-connect/oauth2/token" \
+  --output ponto-token.json
+```
+
+Store `access_token`, `refresh_token` and the expiry based on `expires_in` securely. Keep the local token file out of version control and remove it after testing.
+
+```bash
+export IBANITY_ACCESS_TOKEN="$(python3 -c 'import json; print(json.load(open("ponto-token.json"))["access_token"])')"
+```
+
+## 3. Identify the organization and list accounts
+
+```bash
+curl --silent --show-error --fail-with-body \
+  --cert "$IBANITY_CERTIFICATE_PATH:$IBANITY_PASSPHRASE" \
+  --key "$IBANITY_KEY_PATH" \
+  --header "Authorization: Bearer $IBANITY_ACCESS_TOKEN" \
+  --header 'Accept: application/json' \
+  "$IBANITY_API_BASE/ponto-connect/userinfo"
+
+curl --silent --show-error --fail-with-body \
+  --cert "$IBANITY_CERTIFICATE_PATH:$IBANITY_PASSPHRASE" \
+  --key "$IBANITY_KEY_PATH" \
+  --header "Authorization: Bearer $IBANITY_ACCESS_TOKEN" \
+  --header 'Accept: application/vnd.api+json' \
+  "$IBANITY_API_BASE/ponto-connect/accounts"
+```
+
+Save user info's `sub` as the organization ID. Save the account IDs from `data` for [transaction retrieval](/ponto-connect/api/list-transactions). An empty account list can mean the customer has not shared any bank accounts with this integration.
+
+## 4. Renew access safely
+
+POST to the token URL with `grant_type=refresh_token`, `client_id` and the saved `refresh_token`, with the same Basic authentication and mTLS options. Each refresh token is single-use. Serialize refreshes per organization and persist the replacement token before continuing other work.
+
+For application-level operations such as [deleting an expired integration](/ponto-connect/api/delete-organization-integration), request a **client access token** using `grant_type=client_credentials`. It represents your application and does not replace the customer's token for account access. See [token request schemas](/ponto-connect/api/request-tokens).
+
+## Next steps
+
+- [Collect account information](/ponto-connect/workflows/account-information) and use webhooks to process background updates.
+- Review [integration lifecycle](/ponto-connect/integrations/lifecycle) and [billing](/ponto-connect/integrations/billing) before implementing disconnect.
+- Add payment scopes and [payment activation](/ponto-connect/workflows/payment-activation) if needed.
+- Complete [go-live onboarding](/ponto-connect/go-live).

@@ -26,7 +26,7 @@ To properly administrate your set of integrations, we advise you to:
 
 ## Creation of an Integration {#managing-integrations-create}
 
-A fully functional integration is materialized by a valid refresh token. You receive your initial refresh token after your customer has completed the [access authorization process](/ponto-connect/workflows/access-authorization), and you receive a new refresh token each time you call our API [to obtain an access token](/ponto-connect/api/ponto-connect). With your access tokens, you can then collect your customer’s [account information](/ponto-connect/workflows/account-information#fetching-account-information-from-ponto) or [create payments](/ponto-connect/workflows/payment-initiation) in Ponto, for the bank accounts [added to the scope of your integration](#managing-integrations-accounts) by your customer.
+A fully functional integration is materialized by a valid refresh token. You receive your initial refresh token after your customer has completed the [access authorization process](/ponto-connect/workflows/access-authorization), and you receive a new refresh token each time you call our API [to obtain an access token](/ponto-connect/api/request-tokens). With your access tokens, you can then collect your customer’s [account information](/ponto-connect/workflows/account-information#fetching-account-information-from-ponto) or [create payments](/ponto-connect/workflows/payment-initiation) in Ponto, for the bank accounts [added to the scope of your integration](#managing-integrations-accounts) by your customer.
 
 Keep in mind that a refresh token expires after 90 days, and that it can be revoked explicitly [by your software or by your customer](#managing-integrations-delete). If this happens, your integration is disabled and the connection between your software and the Ponto account of your customer [must be recreated](/ponto-connect/workflows/access-authorization) if necessary.
 
@@ -77,18 +77,18 @@ You may need this information during the lifecycle of your integration, especial
 
 You will find in this section useful tips about the usage of tokens with Ponto Connect:
 
-- [Access tokens](/ponto-connect/api/ponto-connect) are valid for 30 minutes.
+- [Access tokens](/ponto-connect/api/request-tokens) are valid for 30 minutes.
 - Refresh and access tokens are linked to organizations in Ponto, not to customers.
 - One and only one refresh token is valid for your app (Oauth2 client) per organization.
 - A refresh token can be used only once. Once used, it is immediately invalidated and you receive a new refresh token in exchange.
 - You must use the refresh token before it expires (within 90 days), but you can refresh them indefinitely.
 - As refresh tokens are only valid once, you should avoid race conditions in your code that would try to use the same refresh token in parallel. If you have multiple distributed workers, you will need a distributed mutex around the refreshing procedure. The same access token can then be used by several workers to fetch the account data or to initiate payments.
 - Pro tip: Make sure that the refresh token is renewed outside of the main database transaction. Otherwise, a bug in your code parsing the account information might rollback the DB transaction and forget the new refresh token.
-- When a refresh token is used/revoked/invalidated, your customer must redo the [access authorization process](/ponto-connect/workflows/access-authorization) to restore your access.
+- When a refresh token is revoked or invalidated, or its replacement is lost after rotation, your customer must redo the [access authorization process](/ponto-connect/workflows/access-authorization) to restore your access.
 
 ## Webhooks {#managing-integrations-webhooks}
 
-We have listed below the different events related to the management of your set of integrations. You will find additional information about webhooks [in this section](/fundamentals/webhooks). You will find a description of these events in our [API reference](/ponto-connect/api/ponto-connect).
+We have listed below the different events related to the management of your set of integrations. You will find additional information about webhooks [in this section](/fundamentals/webhooks). You will find a description of these events in our [event catalogue](/fundamentals/webhook-events).
 
 - `integration.created`
 - `integration.revoked`

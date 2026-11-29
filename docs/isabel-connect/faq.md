@@ -41,11 +41,7 @@ Isabel Connect extends cloud-based ERP, accounting and business applications wit
 
 ## Which features are expected to be available in the future?
 
-Isabel is constantly working on the enhancement of Isabel Connect. Following features are expected soon:
-
-- Follow up if a payment has been executed by the bank
-- Allow authorization of payments from within your application
-- Obtain a risk score for a beneficiary account
+Use the [payment notification list](/isabel-connect/api/list-payment-notifications) and [payment status endpoint](/isabel-connect/api/get-payment-status) to follow available payment status reports. Your customer still signs uploaded payment files in Isabel 6. Contact the [Service Desk](/support/service-desk) for availability questions about additional capabilities.
 
 ## Which financial institutions can be accessed through Isabel Connect?
 

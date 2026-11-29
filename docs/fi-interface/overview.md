@@ -6,9 +6,7 @@ sidebar_position: 1
 
 The **Financial Institution Interface** lets payment service providers (PSPs) exchange payment data with the Isabel 6 eBanking system through Isabel API Hub.
 
-:::note
-The original documentation site does not (yet) publish a Services page for this product. This overview summarises the capabilities described in the [API reference](/fi-interface/api/fi-interface).
-:::
+Follow the [banking-file exchange workflow](/fi-interface/workflow) to see where each endpoint fits in the PSP integration.
 
 ## Services
 

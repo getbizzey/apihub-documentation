@@ -53,16 +53,15 @@ export default function Home(): React.JSX.Element {
       <header className={styles.hero}>
         <div className="container">
           <Heading as="h1" className={styles.heroTitle}>
-            Your API Hub
+            Build with Isabel API Hub
           </Heading>
           <p className={styles.heroLead}>
-            Isabel API Hub is your single point of entry to all the APIs exposed by Isabel. Integrate our extensive set
-            of financial services and optimise the execution of critical business processes through a single API
-            gateway.
+            Connect bank accounts, initiate payments, verify invoices and retrieve KYC data.
+            Choose a service and build your first sandbox integration.
           </p>
           <div className={styles.heroButtons}>
-            <Link className="button button--primary button--lg" to="/fundamentals/getting-started">
-              Get started
+            <Link className="button button--primary button--lg" to="/fundamentals/choose-a-product">
+              Choose your integration
             </Link>
             <Link className={`button button--outline button--lg ${styles.heroSecondary}`} to="https://developer.isabel.eu">
               Developer Portal
@@ -73,16 +72,20 @@ export default function Home(): React.JSX.Element {
 
       <main className="container margin-vert--xl">
         <section className="margin-bottom--xl">
-          <p>
-            A cornerstone of Isabel API Hub is the <Link to="https://developer.isabel.eu">developer portal</Link>. It
-            offers a private space dedicated to testing your applications (through your personalised sandbox) and a
-            one-stop shop where you can subscribe to our different products.
-          </p>
-          <p>
-            Our documentation is structured per product. The <Link to="/fundamentals/getting-started">Fundamentals</Link>{" "}
-            section holds information common to all products; any product-specific deviation is mentioned in that
-            product's pages.
-          </p>
+          <Heading as="h2">What do you want to build?</Heading>
+          <div className={styles.grid}>
+            {[
+              ["Retrieve bank transactions", "Compare XS2A, Isabel Connect and Ponto Connect.", "/fundamentals/choose-a-product#bank-data-and-payments"],
+              ["Initiate payments", "Choose direct bank payments or an Isabel 6 payment-file integration.", "/fundamentals/choose-a-product#bank-data-and-payments"],
+              ["Check invoices and beneficiaries", "Screen invoices and verify beneficiary details with Checkr.", "/checkr/getting-started"],
+              ["Retrieve company KYC data", "Request access to verified company data and evidence documents.", "/kube-kyc-consumer/getting-started"],
+            ].map(([title, description, to]) => (
+              <Link key={title} className={styles.taskCard} to={to}>
+                <Heading as="h3">{title}</Heading><p>{description}</p>
+              </Link>
+            ))}
+          </div>
+          <p>Already chosen a product? <Link to="/fundamentals/getting-started">Set up your sandbox</Link>, then follow its quickstart below.</p>
         </section>
 
         <Heading as="h2">Our Products</Heading>
@@ -110,7 +113,7 @@ export default function Home(): React.JSX.Element {
 
         <section className={styles.support}>
           <Heading as="h2">Need some help?</Heading>
-          <p>With great APIs comes a great support team. Find support information for all of Isabel API Hub's services.</p>
+          <p>Find troubleshooting steps and contact details for the developer support team.</p>
           <Link className="button button--primary" to="/support">
             Support
           </Link>

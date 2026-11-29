@@ -1,36 +1,49 @@
 ---
-title: "Go Live"
-sidebar_position: 2
+title: Go live checklist
+description: Prepare production credentials, complete product activation and verify your first live request.
 ---
 
-You must gain access to production to kick off your operations and start serving your customers. Isabel API Hub is designed to make moving from sandbox to live effortless.
+Complete your product's onboarding process after validating the sandbox integration. Some products require Beta or Integration testing before Production.
 
-If you have not done so already, you will first need to create a team in the [developer portal](https://developer.isabel.eu) to create a live application. Creating a team is a simple process. We ask you to provide some details about your company in an online form which will expedite the product activation process. You can also [invite other developers to your team](/support/developer-portal#if-you-want-to-share-your-isabel-api-hub-application-details-with-other-developers) to share access to your application details.
+## 1. Create a team and live application
 
-![Screenshot of Financial Institution dropdown](/img/docs/team-form-screenshot.png)
+- [ ] Create a team in the [Developer Portal](https://developer.isabel.eu) with your company details.
+- [ ] Add a second team administrator and ensure team members retain their two-factor recovery codes.
+- [ ] Create a live application in the team space and request the product/environment you need.
+- [ ] Complete the commercial and product-specific activation requirements below.
 
-In your team space, you can create a live application and request products for this application. Click to view your newly created live application. You should end up on the product overview tab for the application. To continue, click to request access to the product of your choice.
+![Developer Portal team creation](/img/docs/team-form-screenshot.png)
 
-![Screenshot of Developer Portal Application Overview](/img/docs/application-overview-screenshot.png)
+## 2. Complete product activation
 
-Do not forget to check our [Security section](/fundamentals/security) to learn more about how to implement the necessary security requirements for exchanging live data with Isabel API Hub.
+| Product | Required stages and next actions |
+| --- | --- |
+| [XS2A](/xs2a/go-live) | Confirm eligibility, obtain qualified certificates, complete bank registration and generate application/signature credentials |
+| [Isabel Connect](/isabel-connect/go-live) | Complete Beta testing, then request Production; arrange signature certificate approval and any applicable third-party certificate |
+| [Ponto Connect](/ponto-connect/go-live) | Request Live access; register live redirect URIs and arrange payment signing where applicable |
+| [Checkr](/checkr/go-live) | Request Live access and configure the live application's TLS certificate and OAuth credentials |
+| [Kube KYC Consumer](/kube-kyc-consumer/go-live) | Validate in Integration before requesting Production and access to the required datasets |
+| [FI Interface](/fi-interface/go-live) | Validate the configured PSP exchange in Beta, then request Production and certificate approval |
 
-The next steps of the go-live process depend on the product you are activating.
+Contact the [Service Desk](/support/service-desk) for activation status or product-specific timing. Isabel Connect and FI Interface document up to five Belgian business days for signature-certificate approval; begin that step before your planned launch.
 
-[](/xs2a/go-live)
+## 3. Prepare production credentials
 
-#### XS2A
+- [ ] Generate the live private key on your own infrastructure, submit its CSR in the Developer Portal and install the returned TLS certificate.
+- [ ] Create and install a separate signature certificate where required. Confirm its approval before use.
+- [ ] Configure the live OAuth client ID/secret and the correct authorization portal URL.
+- [ ] Register production redirect URIs and verify state/PKCE callback handling where applicable.
+- [ ] Use the correct webhook key set and configure a production webhook URL where supported.
+- [ ] Store credentials in your production secret store and monitor certificate expiry.
 
-Connect to any bank and access account information or initiate payment orders directly from users' bank accounts.
+The API host remains `https://api.ibanity.com`; certificates and product credentials select the environment. Customer authorization and tokens must be established for the production environment. See [authentication and environments](/fundamentals/authentication) and [certificate rotation](/fundamentals/security#certificates-expiration-revocation).
 
-[](/isabel-connect/go-live)
+## 4. Verify launch readiness
 
-#### Isabel Connect
+- [ ] Validate the relevant [failure and recovery scenarios](/fundamentals/testing#scenarios-to-cover).
+- [ ] Confirm pagination, import recovery, idempotency and token-renewal behavior.
+- [ ] Make an authorized production read and confirm it belongs to the intended application and customer context.
+- [ ] Check monitoring for failed requests, delayed synchronizations, webhook deliveries and expiring certificates.
+- [ ] Confirm customer disconnect/revocation and any associated billing cleanup.
 
-Enable Isabel users to aggregate their data and initiate payments across institutions.
-
-[](/ponto-connect/go-live)
-
-#### Ponto Connect
-
-Enable Ponto users to aggregate their data and initiate payments across institutions.
+Follow your product's go-live guide for any additional acceptance steps. Keep sandbox and production configurations separate so that ongoing development remains reproducible.

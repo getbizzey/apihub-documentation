@@ -119,7 +119,7 @@ Due to the different granularity in the financial institutions’ authorization 
 
   You must provide all desired account references (including those you already have access to) in the account information access request.
 
-  For example, if your customer previously granted access to account ‘A’ and you now want to access account ‘B’ as well, you should send: `"requestedAccountReferences": ["A, B"]` in the account information access request. Sending `"requestedAccountReferences": ["B"]` will grant you access to ‘B’ revoke your access to ‘A’.
+  For example, if your customer previously granted access to account ‘A’ and you now want to access account ‘B’ as well, you should send: `"requestedAccountReferences": ["A", "B"]` in the account information access request. Sending `"requestedAccountReferences": ["B"]` will grant you access to ‘B’ and revoke your access to ‘A’.
 
   The same goes for the reauthorization process. If your authorization has expired (usually after 90 days), you must request access to all accounts previously authorized by your customer. Requesting access only to the expired account would revoke your access to the other accounts.
 

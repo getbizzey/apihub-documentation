@@ -5,7 +5,7 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "pnpm gen-api && docusaurus start",
-    "build": "pnpm gen-api && docusaurus build && pnpm verify:mcp",
+    "build": "pnpm gen-api && docusaurus build && pnpm verify:mcp && pnpm verify:docs",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",
@@ -19,7 +19,9 @@
     "gen-api-docs:version": "docusaurus gen-api-docs:version",
     "clean-api-docs:version": "docusaurus clean-api-docs:version",
     "prepare-specs": "node scripts/prepare-specs.mjs",
-    "gen-api": "node scripts/prepare-specs.mjs && docusaurus clean-api-docs all && docusaurus gen-api-docs all"
+    "gen-api": "node scripts/prepare-specs.mjs && docusaurus clean-api-docs all && docusaurus gen-api-docs all",
+    "verify:docs": "node scripts/verify-documentation.mjs",
+    "test": "node --test scripts/*.test.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
@@ -27,6 +29,7 @@
     "@docusaurus/plugin-client-redirects": "3.10.2",
     "@docusaurus/preset-classic": "3.10.2",
     "@docusaurus/theme-common": "3.10.2",
+    "@easyops-cn/docusaurus-search-local": "^0.55.3",
     "@mdx-js/react": "^3.0.0",
     "clsx": "^2.0.0",
     "docusaurus-plugin-mcp-server": "2.7.2",

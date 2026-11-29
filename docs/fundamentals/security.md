@@ -28,7 +28,7 @@ You will notice that the process for generating a live TLS certificate differs f
 
 ### Introduction
 
-In order to improve security, we request that XS2A, Isabel Connect, and Ponto Connect customers sign their HTTP requests for live applications. You can manage your signature certificates by clicking to view your application and select the credentials tab. These certificates guarantee the authenticity and integrity of your API calls. Do not share their private keys!
+Live XS2A and Isabel Connect requests require HTTP signatures. Ponto Connect requires signatures when creating single or bulk payments. See the [authentication matrix](/fundamentals/authentication#credentials-by-product) for product differences. You can manage your signature certificates by clicking to view your application and select the credentials tab. These certificates guarantee the authenticity and integrity of your API calls. Do not share their private keys!
 
 We do not require a signature in the sandbox, to make it easier to get started and get to know the API. However, when you are ready, you can generate a signature certificate for your sandbox application in your Developer Portal and try signing your requests.
 
@@ -43,16 +43,18 @@ If you are using one of our client libraries, then we take care of the signature
 
 ### Signature headers
 
+This example uses the public sample key prefilled in the [signature generator](/support/http-signature-generator). The fixed timestamp illustrates the calculation; use the current time when sending a real request. Hash the exact payload bytes, including whitespace, and sign the resulting signing string.
+
 In order to sign your HTTP requests, you have to add 2 headers to the HTTP request: `Digest`: the digest of the request payload and `Signature`: the actual signature of the request.
 
 ```http
 POST /xs2a/customer-access-tokens HTTP/1.1 
 Host: api.ibanity.com
 Content-Type: application/json
-Digest: SHA-512=z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg==
+Digest: SHA-512=ZVJ9LmCElQs4E6QiWwMUGUqe3c74B6gcXhgj3UIZEUPFkrLoXSGAK2Z2vYN7xKZmOgPEby0xb8RWy5U1eoTGew==
 Ibanity-Idempotency-Key: 61f02718-eeee-46e1-b5eb-e8fd6e799c2d
-Signature: keyId="62f02718-eeee-46e1-b5eb-e8fd6e799c2e",created=1599659223,algorithm="hs2019",headers="(request-target) host digest (created) ibanity-idempotency-key",signature="SjWJWbWN7i0wzBvtPl8rbASWz5xQW6mcJmn+ibttBqtifLN7Sazz6m79cNfwwb8DMJ5cou1s7uEGKKCs+FLEEaDV5lp7q25WqS+lavg7T8hc0GppauB6hbgEKTwblDHYGEtbGmtdHgVCk9SuS13F0hZ8FD0k/5OxEPXe5WozsbM="
-{"data":{"type":"customerAccessToken", "attributes":{"applicationCustomerReference":"15874569"}}}
+Signature: keyId="62f02718-eeee-46e1-b5eb-e8fd6e799c2e",created=1599659223,algorithm="hs2019",headers="(request-target) host digest (created) ibanity-idempotency-key",signature="EKZocUGtbO0WbrKm4FPsqH64yBHU1efytYtQtwaN1ugx8NnqS12ozcuFAAwGKBV4LNJXf3SqyNn9vXKxS9TJo0r8DqKoR/bntjhggz3GwJLztz0aeawzjNG4GdsfudielHWFcEjBBCFOk0HyaovWh3AlZs4BzD7voupA6FfYpmHnalHx46TEZX80Dx75CIa5EMt7BZHxiNvVKDKQR1Twf3m1tns/DC4vmO/N+2n7KhNW3l8HOYAvf0DgfS6jDWbl7lG8aICKsGvYOJjbNWTuYkApRQMRKzyBBa9N1trGR+y9qQvQk4bj2RPrEQ3yszecOybszk4d3jSk/9s9wH9dag=="
+{"data":{"type":"customerAccessToken","attributes":{"applicationCustomerReference":"15874569"}}}
 ```
 
 ### Step 1: Build the `(created)` virtual header
@@ -72,8 +74,8 @@ In order to ensure the payload of your request is also covered by your signature
 
 ```ruby
 raw_payload = "{\"data\":{\"type\":\"customerAccessToken\",\"attributes\":{\"applicationCustomerReference\":\"15874569\"}}}"
-digest = "SHA-512=" + BASE64(SHA512(raw_payload)
-=> "SHA-512=z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg=="
+digest = "SHA-512=" + BASE64(SHA512(raw_payload))
+=> "SHA-512=ZVJ9LmCElQs4E6QiWwMUGUqe3c74B6gcXhgj3UIZEUPFkrLoXSGAK2Z2vYN7xKZmOgPEby0xb8RWy5U1eoTGew=="
 ```
 
 **Debugging tip**: If you receive an `invalidDigestHeader` error, you should check that you are Base64-encoding the binary result of the SHA digest and not the hexadecimal representation of it.
@@ -93,17 +95,17 @@ request_target = method + " " + path
 
 ### Step 4: Build the signing string {#signing-string}
 
-The signing string is the concatenation of the signed header names (in lowercase) and values separated by a carriage return: `\n`.
+The signing string is the concatenation of the signed header names (in lowercase) and values separated by a line feed: `\n`.
 
 You must always sign the following headers: `(request-target)`, `host`, `(created)`, `digest`. If used, you must also sign the `authorization` header and any `ibanity-*` headers, such as `ibanity-idempotency-key`.
 
 ```ruby
 signing_string = "(request-target): post /xs2a/customer-access-tokens\n" +
 "host: api.ibanity.com\n" +
-"digest: SHA-512=z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg==\n" +
+"digest: SHA-512=ZVJ9LmCElQs4E6QiWwMUGUqe3c74B6gcXhgj3UIZEUPFkrLoXSGAK2Z2vYN7xKZmOgPEby0xb8RWy5U1eoTGew==\n" +
 "(created): 1599659223\n" +
 "ibanity-idempotency-key: 61f02718-eeee-46e1-b5eb-e8fd6e799c2d"
-=> "(request-target): post /xs2a/customer-access-tokens\nhost: api.ibanity.com\ndigest: SHA-512=z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg==\n(created): 1599659223\nibanity-idempotency-key: 61f02718-eeee-46e1-b5eb-e8fd6e799c2d"
+=> "(request-target): post /xs2a/customer-access-tokens\nhost: api.ibanity.com\ndigest: SHA-512=ZVJ9LmCElQs4E6QiWwMUGUqe3c74B6gcXhgj3UIZEUPFkrLoXSGAK2Z2vYN7xKZmOgPEby0xb8RWy5U1eoTGew==\n(created): 1599659223\nibanity-idempotency-key: 61f02718-eeee-46e1-b5eb-e8fd6e799c2d"
 ```
 
 **Debugging tip**: If you receive an `invalidSignature` error, you should check that there is no `\n` after the last header in the signing string.
@@ -138,7 +140,7 @@ algorithm = "hs2019"
 headers = "(request-target) host digest (created) ibanity-idempotency-key"
 signature = BASE64(RSA_PSS_SIGN(PRIVATE_KEY, SIGNING_STRING))
 signature_header = "keyId=\"" + key_id + "\"," + "created=" + created + "," + "algorithm=\"hs2019\"," + "headers=\"" + headers + "\"," + "signature=\"" + signature + "\""
-=> "keyId=\"62f02718-eeee-46e1-b5eb-e8fd6e799c2e\",created=1599659223,algorithm=\"hs2019\",headers=\"(request-target) host digest (created) ibanity-idempotency-key\",signature=\"SjWJWbWN7i0wzBvtPl8rbASWz5xQW6mcJmn+ibttBqtifLN7Sazz6m79cNfwwb8DMJ5cou1s7uEGKKCs+FLEEaDV5lp7q25WqS+lavg7T8hc0GppauB6hbgEKTwblDHYGEtbGmtdHgVCk9SuS13F0hZ8FD0k/5OxEPXe5WozsbM=\""
+=> "keyId=\"62f02718-eeee-46e1-b5eb-e8fd6e799c2e\",created=1599659223,algorithm=\"hs2019\",headers=\"(request-target) host digest (created) ibanity-idempotency-key\",signature=\"EKZocUGtbO0WbrKm4FPsqH64yBHU1efytYtQtwaN1ugx8NnqS12ozcuFAAwGKBV4LNJXf3SqyNn9vXKxS9TJo0r8DqKoR/bntjhggz3GwJLztz0aeawzjNG4GdsfudielHWFcEjBBCFOk0HyaovWh3AlZs4BzD7voupA6FfYpmHnalHx46TEZX80Dx75CIa5EMt7BZHxiNvVKDKQR1Twf3m1tns/DC4vmO/N+2n7KhNW3l8HOYAvf0DgfS6jDWbl7lG8aICKsGvYOJjbNWTuYkApRQMRKzyBBa9N1trGR+y9qQvQk4bj2RPrEQ3yszecOybszk4d3jSk/9s9wH9dag==\""
 ```
 
 **Note**: We use the [RSASSA-PSS signature algorithm](https://tools.ietf.org/html/rfc4056). Here are the different parameters values we use in order to generate and verify the signature:

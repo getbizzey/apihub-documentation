@@ -76,7 +76,7 @@ Isabel API Hub development assets:
 
   Our Isabel Connect sandbox contains hard-coded fake data that you can leverage to test your implementation. The Isabel Connect sandbox interface is identical to the live interface (Beta and Production), with the exception of the [user linking flow](/isabel-connect/workflows/user-linking).
 
-  Although it is not currently possible to test the end-to-end user linking flow in the sandbox environment, you can nevertheless test the [refresh token](/isabel-connect/api/isabel-connect) and [access token](/isabel-connect/api/isabel-connect) endpoints using the following fake OAuth2 credentials:
+  Although it is not currently possible to test the end-to-end user linking flow in the sandbox environment, you can nevertheless test the [refresh token](/isabel-connect/api/request-tokens) and [access token](/isabel-connect/api/request-tokens) endpoints using the following fake OAuth2 credentials:
 
   - ­client_id = “valid_client_id”
   - ­client_secret = “valid_client_secret”
@@ -90,3 +90,7 @@ Isabel API Hub development assets:
 - [Service Desk](/support/service-desk)
 
 - [Open-source client libraries](https://github.com/ibanity)
+
+## Integration path
+
+Start with the [sandbox quickstart](/isabel-connect/getting-started), implement the workflows relevant to your application, then complete [go-live activation](/isabel-connect/go-live). Use the [authentication overview](/fundamentals/authentication) for credential differences and [testing checklist](/fundamentals/testing) to validate recovery scenarios.

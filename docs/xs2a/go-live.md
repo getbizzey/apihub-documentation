@@ -3,6 +3,16 @@ title: "XS2A Go Live"
 sidebar_label: "Go Live"
 ---
 
+## Activation checklist
+
+- [ ] Confirm applicable licensing and contractual requirements.
+- [ ] Arrange QWAC/QSealC issuance and bank registrations.
+- [ ] Install separate TLS and signing credentials.
+- [ ] Validate customer authorization and supported bank capabilities.
+
+Complete the shared [production readiness checks](/fundamentals/go-live#4-verify-launch-readiness) as well as the procedure below.
+
+
 ## Procedure
 
 Once your sandbox integration and tests are completed, the next step is to gain access to the XS2A live environment.
@@ -66,4 +76,4 @@ As soon as we receive your QWAC and QSealC, we configure them on your live appli
 
 ### You are ready to go live! {#ready}
 
-Your customers can now start linking their accounts with your application and enjoy the open banking revolution.
+Your customers can now start linking their accounts with your application .

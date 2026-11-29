@@ -13,7 +13,7 @@ At the moment, **only applications using XS2A or Ponto Connect** will be able to
 
 You can register your URL and subscribe to events in the Webhooks tab of the [Developer Portal](https://developer.isabel.eu) application page. Webhooks are available for sandbox and live applications to facilitate the development process.
 
-**Remark**: Note that different keys are used to sign sandbox and live webhook notifications. You should use your application certificate to fetch the correct keys using the [webhooks API](https://documentation.isabel.eu/webhooks/api#list-keys).
+**Remark**: Note that different keys are used to sign sandbox and live webhook notifications. You should use your application certificate to fetch the correct keys using the [webhooks API](/fundamentals/webhook-keys#list-keys).
 
 ## Handling webhooks
 
@@ -21,7 +21,7 @@ When an event you have subscribed to occurs within your Isabel API Hub applicati
 
 You should respond to the webhook with a `200` to indicate that it was received. If we do not receive a `200` response within 5 seconds, we will retry the webhook.
 
-If you have to perform operations on the webhook which may not complete within this time period, you should first respond with a `200` to prevent unnecessary retries.
+Verify the signature, record the event durably, then return `200` within five seconds. Run slower business processing in a worker. If verification or durable receipt fails, do not acknowledge successful receipt.
 
 Details about the subscribed event are sent in the JSON payload of the request. For security, we avoid providing sensitive information in the event payloads, instead providing IDs that can be used to call the relevant endpoints in the Isabel API Hub.
 
@@ -75,11 +75,9 @@ You can filter traffic to your webhook endpoints to only allow requests from the
 
 In order to improve security, we sign every webhook notification and provide this in a [JSON Web Token (JWT)](https://en.wikipedia.org/wiki/JSON_Web_Token) in the `Signature` header. We encourage you to verify the signature of each request before processing it.
 
-```json
-eyJhbGciOiJSUzUxMiIsImtpZCI6InZlcnlfc2VjdXJlX2tleV8yIn0.eyJhdWQiOiJmZjE5YmViMC0xZTY3LTQyZTctOTExNy04YjM2MzVkMzdkN2EiLCJkaWdlc3QiOiJQN0hUQStDenhnd2lyWFRJK3JNZGl4Z2h2d2FrajZuVGxqaCtQNmgwMXBuZTVTbUVHRWJPeTg2Y2FiRk0xQlZxejdkKzJRQyswejdTUmdNcE15VWhNZz09IiwiZXhwIjoxNjM2MDMzODU2LCJpYXQiOjE2MzYwMzM3OTYsImlzcyI6Imh0dHBzOi8vYXBpLmliYW5pdHkubG9jYWxob3N0IiwianRpIjoiODQzODU5MDktZThmNS00MTE0LWJmNzgtOWU5ZTM5OGFhNzkyIn0.or66FzaSKqKLoHnK5HabFpKqQSjPOLOCi3g8aeMsHUi4wlmD29E3duJMdjozwt2FzgaQsJl1Efc-uFyakipTk_NgAdJGDoJLTbE0evaf63peUduMxxLhJ7lq93SmxZhGnA0lWIONeSG38_7LqeB5F_X0uRAOza4PG3AuZo-v3-BIGR7v9KdTd0q0ed9JuHi3dWGOFG0dzuDXEcaCXMPpu8JEOolDNlmG9vijn9vSYP70Uj5N79TYrMKN3Id5zUO27K-H8FhxRhJhEdSwAzsjbGhmC3YyAqIrX4IJKeSXyHEuHWAZe9Rf35MtD06KpcR7W7ml5gww6XNDLYtQf_Yyc91gZ31prcmmrdtLmU7wl7M6CdHoHII8pZTPwad7NGtDxvqgmy_QSFa4JAk8mzTeo-lLuh5cJargjrBfY9hUc98Xy356ae6nQpNGuStzkdXzf2ViY7DZCzGZMMVXWh-Kh5NVa0ZticIzqwOW6a9Twb73bCtMv5hdmlofTfm5gFR7wwFHQUDPbwL1puht0DaLL2-2AjQv1Re0NXvt7iVKXF8EoGClu0W0Xl68ksTa9vwjHZk6Npc77s0h1s96Pkc75YQKj0VVFV2Ii7UNJeQ7u5sMRB8daVaUr5CU_Vo5TDfSFGRm_I0qcmreNkeDSmr_53MFvy3wfQhRvtfFkFLEdlM
-```
+The header value is a compact JWT with three Base64URL-encoded parts: header, claims and signature. The following steps show its decoded structure.
 
-If you are using one of our client libraries, then we take care of the signature verification automatically for you when you build the webhook event object. Otherwise, we explain how to implement it yourself in the following steps. You can find an example implementation in our [Ruby](https://github.com/ibanity/ibanity-ruby/blob/master/lib/ibanity/webhook.rb) client.
+If you are using one of our client libraries, then we take care of the signature verification automatically for you when you build the webhook event object. Otherwise, we explain how to implement it yourself in the following steps. See the [event catalogue](/fundamentals/webhook-events) for exact event names. You can find an example implementation in our [Ruby](https://github.com/ibanity/ibanity-ruby/blob/master/lib/ibanity/webhook.rb) client.
 
 ### Step 1: Identify the signature key used
 
@@ -96,7 +94,7 @@ In order to identify the signature key used to sign the request, you should deco
 
 ### Step 2: Fetch the related signature key details from the webhooks API
 
-Use your application certificate to call the [keys endpoint](https://documentation.isabel.eu/webhooks/api#list-keys) of the webhooks API and find the record with the `kid` identified in step 1.
+Use your application certificate to call the [keys endpoint](/fundamentals/webhook-keys#list-keys) of the webhooks API and find the record with the `kid` identified in step 1.
 
 ```json
 
@@ -147,7 +145,7 @@ Once you have verified the webhook signature, you can safely process the event f
 
 To ensure the continued security of our webhook infrastructure, we will **periodically rotate the keys used to sign webhook notifications**.
 
-Each webhook request includes a `Signature` header containing a JWT. The JWT header specifies a `kid` (key ID), which identifies the signing key used for that specific request. The corresponding public keys are available via the [webhooks API](https://documentation.isabel.eu/webhooks/api#list-keys) and are always signed using the `RS512` algorithm.
+Each webhook request includes a `Signature` header containing a JWT. The JWT header specifies a `kid` (key ID), which identifies the signing key used for that specific request. The corresponding public keys are available via the [webhooks API](/fundamentals/webhook-keys#list-keys) and are always signed using the `RS512` algorithm.
 
 #### What you need to do
 
@@ -155,3 +153,23 @@ Each webhook request includes a `Signature` header containing a JWT. The JWT hea
 - **Avoid hardcoding keys**: The signing key (`kid`) will change from time to time. Hardcoding specific key material will cause verification to fail when keys are rotated.
 - **2-hour safety window**: We guarantee that a new key will be advertised in the `/webhooks/keys` endpoint **at least 2 hours before it is used** to sign webhook requests. This ensures sufficient time for applications to retrieve and prepare for new keys without service disruption.
 - **Safely cache key responses**: You can cache responses from `/webhooks/keys` for **up to 1 hour**.
+
+## Run a local receiver
+
+Download the [Node.js receiver example](/examples/webhook-server.mjs). It uses Node.js 22's built-in HTTP and cryptography modules, pins `RS512`, verifies the audience/issuer/timestamps and raw-body digest, and writes verified events to a local inbox before acknowledging them. A repeated event produces one inbox file.
+
+1. Complete [sandbox certificate setup](/fundamentals/getting-started).
+2. Set `IBANITY_APPLICATION_ID` to your sandbox application's ID.
+3. Save the example as `webhook-server.mjs` and run `node webhook-server.mjs`.
+4. Expose `http://127.0.0.1:4242/webhook` through your development HTTPS forwarding service and register that public URL in the Developer Portal. Use sandbox credentials and events.
+5. Trigger an account synchronization and inspect the delivery log and the `webhook-inbox` directory. Use the Developer Portal's manual retry action to verify duplicate handling.
+
+The receiver stores incoming events; implement a worker that reads this inbox, processes supported event types and records completed event IDs. In production, use a durable queue/database and retain a deduplication ledger when removing inbox files. Keep the receiver within the five-second response budget; monitor storage and key-fetch failures. The example binds only to localhost and expects HTTPS termination at your forwarding service or reverse proxy.
+
+## Delivery and recovery
+
+Notifications may arrive more than once and out of order. Deduplicate using the event's `data.id` within your application/product context. Use the JWT's `jti` to identify the signed delivery; it is not a substitute for the event ID.
+
+Retrieve the related resource to reconcile current state when an older event arrives. Persist processing progress so that a worker can retry after a crash. After an outage, inspect delivery logs, manually replay missed notifications where available, and reconcile the affected resources through the API.
+
+The documentation specifies a five-second acknowledgement deadline and retries on unsuccessful delivery. It does not specify a fixed retry schedule or maximum attempt count. Build recovery around durable receipt, delivery logs and API reconciliation rather than an assumed retry interval.

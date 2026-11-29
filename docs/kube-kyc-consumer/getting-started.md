@@ -1,51 +1,83 @@
 ---
-title: "Kube KYC Consumer Getting Started"
-sidebar_label: "Getting Started"
+title: Kube KYC Consumer quickstart
+sidebar_label: Getting Started
 ---
 
-## Introduction
+Obtain an access token, request a grant and read the domains of a KYC dataset.
 
-Before we start integrating Kube KYC, make sure that you have created a sandbox application in the [developer portal](https://developer.isabel.eu) and set up Ibanity within your own application, as described in our [Fundamentals Getting Started](/fundamentals/getting-started) guide.
+## Before you begin
 
-## In the Developer Portal
+Complete [sandbox setup](/fundamentals/getting-started), activate Kube KYC Consumer, and obtain the product's OAuth client ID and secret from its **Security** tab. Set `IBANITY_CLIENT_ID` and `IBANITY_CLIENT_SECRET` in your server environment.
 
-### OAuth2 Credentials {#oauth}
+**Obtain a sandbox fixture first.** There is no publicly documented stable enterprise number guaranteed to exist in the sandbox. Use the enterprise number provided during onboarding, or ask the [Service Desk](/support/service-desk) for a fixture before implementing the following steps. Set it as `KUBE_ENTERPRISE_NUMBER`.
 
-The security tab also contains the OAuth credentials (`client_id` and `client_secret`) for your application. You will have to pass them in your OAuth API calls to Kube KYC.
-
-![Screenshot of Kube KYC e-invoicing security tab](/img/docs/kube-screenshot-i-p0xu6k.png)
-
-## In Your Application
-
-### Request an access token {#request-access-token}
-
-Kube KYC Consumer uses the OAuth 2 [client credentials grant](https://oauth.net/2/grant-types/client-credentials/). Using the `client_id` and `client_secret` from your sandbox application’s security tab, request an access token:
+## 1. Request an access token {#request-access-token}
 
 ```bash
-curl -s -X POST https://api.ibanity.com/kube-kyc-consumer/oauth2/token \
-  --cert certificate.pem:yourpassphrase \
-  --key private_key.pem \
-  -H "Content-Type: application/x-www-form-urlencoded" \
-  -H "Accept: application/vnd.api+json" \
-  -H "Authorization: Basic base64(client_id:client_secret)" \
-  -d grant_type=client_credentials
+curl --silent --show-error --fail-with-body \
+  --cert "$IBANITY_CERTIFICATE_PATH:$IBANITY_PASSPHRASE" \
+  --key "$IBANITY_KEY_PATH" \
+  --user "$IBANITY_CLIENT_ID:$IBANITY_CLIENT_SECRET" \
+  --header 'Content-Type: application/x-www-form-urlencoded' \
+  --header 'Accept: application/json' \
+  --data-urlencode 'grant_type=client_credentials' \
+  "$IBANITY_API_BASE/kube-kyc-consumer/oauth2/token" \
+  --output kube-token.json
+
+export IBANITY_ACCESS_TOKEN="$(python3 -c 'import json; print(json.load(open("kube-token.json"))["access_token"])')"
 ```
 
-This returns an `access_token` you will pass as a `Bearer` token on every subsequent call. See the full [Access Token reference](/kube-kyc-consumer/api/kube-kyc-consumer) for the response shape.
+The token response contains `access_token`, `token_type` and `expires_in`. Request another client-credentials token when needed. Keep the local token file out of version control and remove it after testing.
 
-![Kube KYC OAuth2 Access Token Flow Diagram](/img/docs/inline-d8d0ce5233.svg)
+## 2. Check the enterprise and request a grant
 
-### End-to-end sandbox walkthrough
+```bash
+curl --silent --show-error --fail-with-body \
+  --cert "$IBANITY_CERTIFICATE_PATH:$IBANITY_PASSPHRASE" \
+  --key "$IBANITY_KEY_PATH" \
+  --header "Authorization: Bearer $IBANITY_ACCESS_TOKEN" \
+  --header 'Accept: application/vnd.api+json' \
+  "$IBANITY_API_BASE/kube-kyc-consumer/enterprises/$KUBE_ENTERPRISE_NUMBER"
+```
 
-Once you have an access token, a full integration exercises the [Check & Grant](/kube-kyc-consumer/workflows/check-grant) and [Domain Preview & Retrieval](/kube-kyc-consumer/workflows/domain-preview-retrieval) workflows in sequence:
+A successful response confirms the enterprise is known. A `404` means it is not available in that environment; check your fixture before continuing.
 
-1.  **Check if the enterprise is on KUBE** — [`GET /enterprises/{enterpriseNumber}`](/kube-kyc-consumer/api/enterprise). A `404` means the enterprise is not yet known to KUBE and the process stops here.
-2.  **Request a grant** — [`POST /enterprises/{enterpriseNumber}/grant`](/kube-kyc-consumer/api/grant). This returns the `kycDatasetId` you will use for every following call.
-3.  **Preview the domains** — [`GET /datasets/{kycDatasetId}/domains`](/kube-kyc-consumer/api/domain). Check the `verifiedAt` timestamp of the sections you care about.
-4.  **Retrieve the domain(s) you need** — one of [`core`](/kube-kyc-consumer/api/core-domain), [`extended`](/kube-kyc-consumer/api/extended-domain), [`tax`](/kube-kyc-consumer/api/tax-domain) or [`stock`](/kube-kyc-consumer/api/stock-domain), depending on your use case (see the [Domain Preview & Retrieval workflow](/kube-kyc-consumer/workflows/domain-preview-retrieval) for what each domain contains).
+```bash
+curl --silent --show-error --fail-with-body \
+  --cert "$IBANITY_CERTIFICATE_PATH:$IBANITY_PASSPHRASE" \
+  --key "$IBANITY_KEY_PATH" \
+  --header "Authorization: Bearer $IBANITY_ACCESS_TOKEN" \
+  --header 'Content-Type: application/vnd.api+json' \
+  --header 'Accept: application/vnd.api+json' \
+  --data-binary '{"data":{"type":"grant"}}' \
+  "$IBANITY_API_BASE/kube-kyc-consumer/enterprises/$KUBE_ENTERPRISE_NUMBER/grant" \
+  --output kube-grant.json
 
-> **Sandbox test data:** at the time of writing, there is no publicly documented, stable enterprise number guaranteed to exist in the sandbox environment for you to test steps 1-4 against. If you don’t have one from onboarding, contact our [Service Desk](/support/service-desk) to request a sandbox fixture enterprise number before you start integrating — this page will be updated once a self-service sandbox fixture is available.
+export KUBE_DATASET_ID="$(python3 -c 'import json; print(json.load(open("kube-grant.json"))["data"]["id"])')"
+```
 
-### Explore our API {#explore-api}
+The grant's `data.id` is the KYC dataset ID. It is different from the enterprise number and is used in subsequent dataset URLs. See [Check & Grant](/kube-kyc-consumer/workflows/check-grant) for access requirements and revocation.
 
-You can now explore the full [API documentation](/kube-kyc-consumer/api/kube-kyc-consumer) and [functional documentation](/kube-kyc-consumer/overview) and start building the future of financial services! Should you have any problems, do not hesitate to contact our [Service Desk](/support/service-desk).
+## 3. Preview and retrieve domain data
+
+```bash
+curl --silent --show-error --fail-with-body \
+  --cert "$IBANITY_CERTIFICATE_PATH:$IBANITY_PASSPHRASE" \
+  --key "$IBANITY_KEY_PATH" \
+  --header "Authorization: Bearer $IBANITY_ACCESS_TOKEN" \
+  --header 'Accept: application/vnd.api+json' \
+  "$IBANITY_API_BASE/kube-kyc-consumer/datasets/$KUBE_DATASET_ID/domains"
+
+curl --silent --show-error --fail-with-body \
+  --cert "$IBANITY_CERTIFICATE_PATH:$IBANITY_PASSPHRASE" \
+  --key "$IBANITY_KEY_PATH" \
+  --header "Authorization: Bearer $IBANITY_ACCESS_TOKEN" \
+  --header 'Accept: application/vnd.api+json' \
+  "$IBANITY_API_BASE/kube-kyc-consumer/datasets/$KUBE_DATASET_ID/domains/core"
+```
+
+The preview exposes sections and their `verifiedAt` values. Retrieve the domains relevant to your use case: core, extended, tax or stock. Data availability varies by dataset; an absent verification timestamp does not establish that the underlying information is current.
+
+## Next steps
+
+[Retrieve evidence PDFs](/kube-kyc-consumer/workflows/domain-preview-retrieval#retrieve-an-evidence-document), [list your portfolio](/kube-kyc-consumer/workflows/portfolio), then complete [Integration and Production onboarding](/kube-kyc-consumer/go-live).

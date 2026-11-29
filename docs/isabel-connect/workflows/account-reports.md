@@ -3,7 +3,7 @@ title: "Account Reports"
 sidebar_position: 5
 ---
 
-All API calls to Isabel Connect require a valid access token. You can create an access token through the [dedicated endpoint](/isabel-connect/api/isabel-connect). The `client_id` and the `client_secret` are provided to you during the activation process of your Isabel Connect application. The refresh token is the one you obtained during the [user linking process](/isabel-connect/workflows/user-linking).
+All API calls to Isabel Connect require a valid access token. You can create an access token through the [dedicated endpoint](/isabel-connect/api/request-tokens). The `client_id` and the `client_secret` are provided to you during the activation process of your Isabel Connect application. The refresh token is the one you obtained during the [user linking process](/isabel-connect/workflows/user-linking).
 
 With this access token, you can then address the following endpoints of our API for account reports:
 
@@ -43,3 +43,9 @@ Here is an example of an optimal implementation:
 | Run 1 | Not used | 96                       | 96                         |
 | Run 2 | 96       | 78965                    | 78965                      |
 | Run 3 | 78965    | 45                       | 45                         |
+
+## Recover an interrupted import
+
+Process every page returned by the list endpoint. Download and persist each report successfully before advancing the committed cursor. If a run fails, restart from the last committed `after` value and deduplicate previously stored reports by their resource ID. Do not reorder IDs or calculate a cursor numerically. Coordinate workers for the same linked user so that one worker cannot advance the cursor past another worker's unfinished downloads.
+
+Store the account report's ID, format, linked user and processing outcome with the downloaded file. Retain the last cursor when a run returns no new reports.

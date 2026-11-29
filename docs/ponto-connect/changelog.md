@@ -36,7 +36,7 @@ sidebar_label: "Changelog"
 
 ## `2022-10-10` {#rel-2022-10-10}
 
-- Add support for new webhook [events](/ponto-connect/api/ponto-connect):
+- Add support for new webhook [events](/fundamentals/webhook-events):
   - `pontoConnect.account.reauthorized`
   - `pontoConnect.integration.created`
   - `pontoConnect.integration.revoked`
@@ -68,7 +68,7 @@ You will find more guidance on how to migrate in our [version 2 migration guide]
 
 ## `2022-01-03` {#rel-2022-01-03}
 
-- Add support for [Webhooks](/fundamentals/webhooks). Webhooks allow you to subscribe to [events](/ponto-connect/api/ponto-connect) happening on the Ponto side and be notified via HTTP instead of polling our API. In this first version we support the following events:
+- Add support for [Webhooks](/fundamentals/webhooks). Webhooks allow you to subscribe to [events](/fundamentals/webhook-events) happening on the Ponto side and be notified via HTTP instead of polling our API. In this first version we support the following events:
 
   - `pontoConnect.account.transactionsCreated`
   - `pontoConnect.account.transactionsUpdated`
@@ -106,8 +106,8 @@ You will find more guidance on how to migrate in our [version 2 migration guide]
 ## `2020-12-03` {#rel-2020-12-03}
 
 - Added a new [revoke account endpoint](/ponto-connect/api/revoke-account). It allows to remove an account from your integration. (The bank account will not be deleted from the Ponto account itself).
-- The [revoke refresh token endpoint](/ponto-connect/api/ponto-connect) now works even if the related organization is currently blocked. It allows you to be sure you wont be charged for that integration if we unblock the organization afterward (because they paid their outstanding invoices).
-- Added a new [delete organization integration endpoint](/ponto-connect/api/delete-organization-integration). It provides an alternative method to revoke the integration (in addition to the [revoke refresh token endpoint](/ponto-connect/api/ponto-connect)). This endpoint remains accessible with a [client access token](/ponto-connect/api/ponto-connect), even if your refresh token is lost or expired.
+- The [revoke refresh token endpoint](/ponto-connect/api/revoke-token) now works even if the related organization is currently blocked. It allows you to be sure you wont be charged for that integration if we unblock the organization afterward (because they paid their outstanding invoices).
+- Added a new [delete organization integration endpoint](/ponto-connect/api/delete-organization-integration). It provides an alternative method to revoke the integration (in addition to the [revoke refresh token endpoint](/ponto-connect/api/revoke-token)). This endpoint remains accessible with a [client access token](/ponto-connect/api/request-tokens), even if your refresh token is lost or expired.
 
 ## `2020-11-05` {#rel-2020-11-05}
 
@@ -130,7 +130,7 @@ You will find more guidance on how to migrate in our [version 2 migration guide]
 ## `2020-05-14` {#rel-2020-05-14}
 
 - Add support for [payment initiation requests](/ponto-connect/workflows/payment-initiation).
-- You can now retrieve the list of [available financial institutions](/ponto-connect/api/ponto-connect) on Ponto. (In addition to the previously existing [list of financial institutions in which an organization has accounts](/ponto-connect/api/list-organization-financial-institutions)).
+- You can now retrieve the list of [available financial institutions](/ponto-connect/api/list-organization-financial-institutions) on Ponto. (In addition to the previously existing [list of financial institutions in which an organization has accounts](/ponto-connect/api/list-organization-financial-institutions)).
 - Replace the misleading **invalid_request** error code when the refresh token is not valid or already used. You will now receive the more specific **invalid_grant** OAuth2 error code instead.
 - You can now [create new transactions in the sandbox accounts](/ponto-connect/api/create-financial-institution-transaction) you have access to. It allows you to create automated tests as well as to test more use cases like structured remittance informations, account balance updates,…
 

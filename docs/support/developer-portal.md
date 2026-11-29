@@ -5,7 +5,7 @@ sidebar_position: 3
 
 ## Your Account
 
-[Creating an account](https://developer.isabel.eu/sign-up) on Isabel API Hub developer portal is as easy as a pie!
+[Create an account](https://developer.isabel.eu/sign-up) to manage applications, credentials and team access.
 
 You need a valid email address and a smart password/passphrase. You must also use a two-factor authentication service like Google Authenticator, to generate the 6-digits verification code required for the login. Finally, during the sign-up process, you will be prompted to download your account recovery codes. We urge you to secure these credentials carefully, since your operations are on the line if you leak them!
 
@@ -21,7 +21,7 @@ We invite you to do it immediately, by accessing your account administration pan
 
 You must use one of the recovery codes that you have downloaded when you signed up, to be able to configure again your 2FA application. A code can only be used once, and using one code invalidates the other recovery codes in your list. Therefore, don’t forget to download your new recovery codes at the end of the procedure!
 
-In case you can no longer access your 2FA application and you do not have your recovery codes, your account is probably lost, and you must create a new one from scratch. Get in touch with our [service desk](/support/service-desk) in this case.
+In case you can no longer access your 2FA application and you do not have your recovery codes, contact the [Service Desk](/support/service-desk) for the account-recovery procedure before creating another account.
 
 ### If you want to delete your Isabel API Hub account
 
@@ -31,7 +31,7 @@ We are sorry that you came to this conclusion and you can get in touch with our 
 
 ### If you want to share your Isabel API Hub application details with other developers
 
-When you create your profile on the [Isabel API HubDeveloper Portal](https://developer.isabel.eu/sign-up), you’ll get your own **Personal** space to create and manage applications.
+When you create your profile on the [Isabel API Hub Developer Portal](https://developer.isabel.eu/sign-up), you’ll get your own **Personal** space to create and manage applications.
 
 When you are ready to share application details with other developers, you can create a **Team**.
 
@@ -53,7 +53,7 @@ In the dashboard navigation of your new team, you’ll see a **Developers** tab.
 
 ![Screenshot of inviting a developer to join a team](/img/docs/invite-developer.png)
 
-From the **Developers** tab, use the **Invite** button to invite a teammate to your team. If they already have an Isabel API Hub account, you can use the email they provided to sign up for the [Isabel API HubDeveloper Portal](https://developer.isabel.eu/sign-up).
+From the **Developers** tab, use the **Invite** button to invite a teammate to your team. If they already have an Isabel API Hub account, you can use the email they provided to sign up for the [Isabel API Hub Developer Portal](https://developer.isabel.eu/sign-up).
 
 **3. Grant your Teammates a role**
 
@@ -78,16 +78,6 @@ Deleting a team requires that the last developer of the team leaves the team:
 
 ![Screenshot of deleting a team by leaving it](/img/docs/delete-team.png)
 
-### Need more help?
+## Next steps
 
-[](/)
-
-#### Meet Isabel API Hub
-
-Isabel API Hub is your single point of entry to all the APIs exposed by Isabel.
-
-[](https://developer.isabel.eu/)
-
-#### Sign-in
-
-Sign-in to the Isabel API Hub developer portal.
+[Set up a sandbox application](/fundamentals/getting-started) or [prepare your team for production](/fundamentals/go-live).

@@ -1,78 +1,92 @@
 ---
-title: "Getting Started"
-sidebar_position: 1
+title: Set up your sandbox
+sidebar_label: Sandbox setup
+description: Configure your developer account, application and client certificate before making your first sandbox request.
 ---
 
-To begin with Isabel API Hub, you need to create a developer account on our [developer portal](https://developer.isabel.eu). [Read more](/support/developer-portal) about the administration of your developer portal account.
+By the end of this guide you will have a sandbox application, a client certificate and a local configuration ready for a product quickstart.
 
-Once signed in on the developer portal, create a sandbox application in your personal space. You can create a team later to share your sandbox and live applications with other developers. Click to view your newly created application. You should end up on the product overview tab for the application.
+## Before you begin
 
-![Screenshot of Developer Portal Application Overview](/img/docs/application-overview-screenshot.png)
+- [Choose a product](/fundamentals/choose-a-product).
+- Install cURL 7.76 or newer. These command examples use Bash or Zsh (macOS, Linux or WSL).
+- Install Python 3 for examples that extract values from JSON responses.
+- Keep certificate files, passphrases and OAuth secrets out of source control.
 
-To continue, simply click to activate the product of your choice.
+## 1. Create your application
 
-When you have an active product, you can now open the application credentials tab. Here you can generate certificates that will authenticate your application to the Isabel API Hub. Each certificate will grant access to all of the application’s activated products.
+1. [Create a Developer Portal account](https://developer.isabel.eu/sign-up) and save your two-factor recovery codes.
+2. Create a **sandbox application** in your personal or team space.
+3. Open the application and activate your chosen product.
 
-Isabel API Hub uses TLS with mutual authentication to secure server-to-server communication (refer to the [Security section](/fundamentals/security) for additional information). For your application to call our API, a valid certificate is needed. In sandbox mode, we generate one for you. You will be required to provide a passphrase for that sandbox certificate. Keep it safe somewhere, as you will need it to integrate with Isabel API Hub.
+![Developer Portal application product overview](/img/docs/application-overview-screenshot.png)
 
-![Screenshot of Developer Portal Application New Certificate Form](/img/docs/new-certificate-screenshot-BQn6d3-Y.png)
+You can [create a team](/support/developer-portal#collaboration) to share access with other developers. A team is required for a live application.
 
-You now need to set up your application.
+## 2. Download a sandbox TLS certificate
 
-Start by storing your certificate somewhere in your application so that it can be used to make requests to Isabel API Hub. In our example, we set some environment variables (using ‘dotenv’) with the passphrase and paths to the certificate and private key, but you are of course free to store that information however you prefer.
+In your application's **Credentials** tab, generate a sandbox TLS certificate. Save the certificate, private key and the passphrase you chose. The certificate authenticates your application and determines which environment it accesses.
+
+![Generate a sandbox client certificate](/img/docs/new-certificate-screenshot-BQn6d3-Y.png)
+
+TLS certificates establish the connection. Some production operations also require a separate signature certificate. See the [authentication overview](/fundamentals/authentication) before preparing a live integration.
+
+## 3. Configure your local shell
+
+Set paths to the files you downloaded. Enter your passphrase when prompted so that it stays out of your shell history:
 
 ```bash
-# /ibanity-environment-variables.env
-IBANITY_CERTIFICATE_PATH=./config/credentials/certificate.pem
-IBANITY_KEY_PATH=./config/credentials/private_key.pem
-IBANITY_PASSPHRASE=yourawesomepassphrase
-IBANITY_API_HOST=api.ibanity.com
+export IBANITY_CERTIFICATE_PATH='./config/credentials/certificate.pem'
+export IBANITY_KEY_PATH='./config/credentials/private_key.pem'
+export IBANITY_API_BASE='https://api.ibanity.com'
+printf 'Certificate passphrase: '
+read -r -s IBANITY_PASSPHRASE
+printf '\n'
+export IBANITY_PASSPHRASE
 ```
 
-Now is time to make a choice about how to access the API. You can either consume the API directly with a simple REST API client or use one of our available wrapper libraries. As this is a quickstart guide, we will choose the latter for faster results, using the [ruby gem](https://github.com/ibanity/ibanity-ruby). You can find all of our open-source libraries [here](https://github.com/ibanity/).
+The same API host serves sandbox and live applications. Use the matching certificate and OAuth credentials for every request. Authorization portals can have different URLs; see [environments](/fundamentals/authentication#environments).
+
+Each quickstart uses these cURL options:
+
+```bash
+curl --silent --show-error --fail-with-body \
+  --cert "$IBANITY_CERTIFICATE_PATH:$IBANITY_PASSPHRASE" \
+  --key "$IBANITY_KEY_PATH" \
+  --header 'Accept: application/vnd.api+json' \
+  "$IBANITY_API_BASE/xs2a/financial-institutions"
+```
+
+This request requires XS2A to be active. For other products, run the request in that product's quickstart below. A successful request returns an HTTP success status and JSON. A TLS error occurs before an API response: check the certificate files, passphrase and environment using the [troubleshooting guide](/fundamentals/errors).
+
+## 4. Run your product quickstart
+
+| Product | First result |
+| --- | --- |
+| [XS2A](/xs2a/getting-started) | List sandbox banks and authorize access to an account |
+| [Isabel Connect](/isabel-connect/getting-started) | Exchange sandbox OAuth credentials and list accounts |
+| [Ponto Connect](/ponto-connect/getting-started) | Authorize a Ponto organization and list its accounts |
+| [Checkr](/checkr/getting-started) | Obtain an access token and run a beneficiary check |
+| [Kube KYC Consumer](/kube-kyc-consumer/getting-started) | Obtain an access token and retrieve a KYC dataset |
+| [FI Interface](/fi-interface/getting-started) | Configure the PSP exchange and retrieve a test banking file |
+
+## Prefer an SDK?
+
+See the [Isabel client libraries](https://github.com/ibanity) for supported products and runtimes. The [Ruby client](https://github.com/ibanity/ibanity-ruby) handles mTLS and request signing; configure it without requiring Rails:
 
 ```bash
 gem install ibanity
 ```
 
-The last step is to configure the gem to initialize the Isabel API Hub library. You wll use these environment variables to do so:
-
 ```ruby
-# /config/initializers/ibanity.rb
+require 'ibanity'
+
 Ibanity.configure do |config|
-  config.certificate    = File.read(
-    File.join(Rails.root, ENV.fetch("IBANITY_CERTIFICATE_PATH"))
-  )
-  config.key            = File.read(File.join(Rails.root, ENV.fetch("IBANITY_KEY_PATH")))
-  config.key_passphrase = ENV["IBANITY_PASSPHRASE"]
-  config.api_host       = ENV.fetch("IBANITY_API_HOST")
+  config.certificate = File.read(ENV.fetch('IBANITY_CERTIFICATE_PATH'))
+  config.key = File.read(ENV.fetch('IBANITY_KEY_PATH'))
+  config.key_passphrase = ENV.fetch('IBANITY_PASSPHRASE')
+  config.api_host = 'api.ibanity.com'
 end
 ```
 
-Note that for some products, you may need to configure additional values. At this stage, you can also configure the [HTTP signature](/fundamentals/security#http-signature) (not mandatory for the sandbox), which is handled by our libraries and required for live applications for XS2A, Isabel Connect & Ponto Connect.
-
-Now that Isabel API Hub is set up in our application, you can move to one of our product-specific getting started guides, where we integrate working features in the sandbox environment.
-
-[](/xs2a/getting-started)
-
-#### XS2A
-
-Connect to any bank and access account information or initiate payment orders directly from users' bank accounts.
-
-[](/isabel-connect/getting-started)
-
-#### Isabel Connect
-
-Enable Isabel users to aggregate their data and initiate payments across institutions.
-
-[](/ponto-connect/getting-started)
-
-#### Ponto Connect
-
-Enable Ponto users to aggregate their data and initiate payments across institutions.
-
-[](/checkr/getting-started)
-
-#### Checkr
-
-An API to check invoices, verify beneficiary account ownership and detect supplier withholding obligations, to help detect and prevent payment fraud
+Configure the product's OAuth credentials and, when required, its signature key separately. Follow the library's README for that product's supported configuration.

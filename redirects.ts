@@ -21,6 +21,7 @@ const fundamentals = ["getting-started", "go-live", "security", "versioning", "w
 const redirects: Redirect[] = [
   ...fundamentals.map((slug) => ({ from: `/${slug}`, to: `/fundamentals/${slug}` })),
   { from: "/http-signature", to: "/fundamentals/security" },
+  { from: ["/webhooks/api", "/webhooks/1/api", "/webhooks/api/curl", "/webhooks/1/api/curl"], to: "/fundamentals/webhook-keys" },
 
   ...products.flatMap((p) => {
     const versions = legacyVersions[p.id] ?? [];

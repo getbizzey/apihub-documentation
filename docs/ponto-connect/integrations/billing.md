@@ -48,4 +48,4 @@ You can keep an eye on the service costs for your customer integration by callin
 You need a `client_access_token` and the `organization_id` related to your customer integration to use this endpoint. These parameters therefore allow you to access the information you need even if your refresh token is revoked or expired.
 
 - It is [good practice](/ponto-connect/integrations/lifecycle) to record the organization id of customer integration as soon as your customer has completed the [access authorization flow](/ponto-connect/workflows/access-authorization). Learn more about [how to recuperate the `organization_id`](/ponto-connect/integrations/lifecycle#managing-integrations-information) related to your customer integration. Note that if your customer has created the integration as a [representative](/ponto-connect/overview#scene), the `organization_id` is the one of the represented organization.
-- To request your client access token, you must simply call [this endpoint](/ponto-connect/api/ponto-connect).
+- To request your client access token, you must simply call [this endpoint](/ponto-connect/api/request-tokens).

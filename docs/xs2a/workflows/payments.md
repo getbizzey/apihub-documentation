@@ -21,7 +21,7 @@ The diagram below depicts the operations that you need to perform to initiate a 
 
     **Important remark**: before you go live with the **TPP-Managed-Authorization-Flow** option, we must whitelist your redirection URI in the financial institutions’ domain. For that purpose, please inform us if you intend to use this alternative flow.
 
-3.  At the very end of the authorization process, which includes the signature of the single (one-off or periodic) or bulk payment, your customer is redirected to your application. From that moment on, you can start polling XS2A to retrieve the status of your single ([one-off](/xs2a/api/create-payment-initiation-request) or [periodic](/xs2a/api/create-periodic-payment-initiation-request)) or [bulk](/xs2a/api/get-bulk-payment-initiation-request) payment initiation request.
+3.  At the very end of the authorization process, which includes the signature of the single (one-off or periodic) or bulk payment, your customer is redirected to your application. From that moment on, you can start polling XS2A to retrieve the status of your single ([one-off](/xs2a/api/get-payment-initiation-request) or [periodic](/xs2a/api/get-periodic-payment-initiation-request)) or [bulk](/xs2a/api/get-bulk-payment-initiation-request) payment initiation request.
 
 **Good to know about bulk payments**:
 
@@ -58,3 +58,9 @@ When polling XS2A to retrieve the status of your single (one-off or periodic) or
 | rejected | Payment initiation or individual transaction included in the payment initiation has been rejected. |
 | unknown | The bank has returned an unexpected status. Please contact our support. |
 | waiting-for-signature | Payment initiation needs multiple authentications, where some but not yet all have been performed. Syntactical and semantical validations are successful. |
+
+## Monitor completion with webhooks
+
+Subscribe to the `xs2a.paymentInitiationRequest.authorizationCompleted` and `xs2a.paymentInitiationRequest.statusUpdated` events to follow single payments. Bulk and periodic payments have corresponding `xs2a.bulkPaymentInitiationRequest.*` and `xs2a.periodicPaymentInitiationRequest.*` events. On receipt, retrieve the resource using its GET endpoint and update your local state. See [webhook verification and delivery handling](/fundamentals/webhooks).
+
+Authorization completion indicates the signature flow completed. Use the payment status to determine the bank's processing outcome; avoid treating every accepted status as settled funds. If polling, use bounded intervals and a timeout with a pending state rather than creating another payment.

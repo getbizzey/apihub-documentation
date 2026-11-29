@@ -11,17 +11,9 @@ The main, mandatory format is Peppol BIS 3.0.
 
 ## Which formats does Checkr support?
 
-Checkr supports:
+Invoice Check accepts raw XML conforming to Peppol BIS 3.0, including conformant UBL.be documents. A generic UBL document must satisfy the Peppol BIS 3.0 validation rules to be scored. JSON invoice submission is not part of the documented request contract.
 
-- Peppol BIS 3.0: Peppol BIS 3.0, UBL.be
-- UBL
-
-Online resources:
-
-- [Peppol documentation](http://docs.peppol.eu/poacc/billing/3.0/)
-- [UBL.BE format](https://www.ubl.be)
-
-Peppol BIS 3.0 is mandatory since April 2019. Checkr also support the UBL.be format which has specific Belgian tax/accounting rules and is Peppol BIS 3 conformant.
+See the [submission example](/checkr/getting-started#3-screen-an-invoice) and [Peppol BIS specifications](https://docs.peppol.eu/poacc/billing/3.0/).
 
 ## What is Peppol and how are documents transferred over the network?
 
