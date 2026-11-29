@@ -1,10 +1,12 @@
 import type * as Preset from "@docusaurus/preset-classic";
 import type { Config } from "@docusaurus/types";
 import type * as Plugin from "@docusaurus/types/src/plugin";
+import type { McpServerPluginOptions } from "docusaurus-plugin-mcp-server";
 import type * as OpenApiPlugin from "docusaurus-plugin-openapi-docs";
 
 import { apiReferencePath, products } from "./products";
 import redirects from "./redirects";
+import { createMcpApiPageMD, createMcpSchemaPageMD } from "./scripts/openapi-mcp";
 
 /**
  * One OpenAPI config per product. Source specs live in static/openapi (also served
@@ -21,6 +23,10 @@ const openApiConfig = Object.fromEntries(
       ...(p.apiInfoSlug ? { infoTemplate: `scripts/templates/${p.id}-info.mdx` } : {}),
       hideSendButton: true, // API Hub requires mTLS + HTTP signatures; browser calls cannot work
       showSchemas: true,
+      markdownGenerators: {
+        createApiPageMD: createMcpApiPageMD,
+        createSchemaPageMD: createMcpSchemaPageMD,
+      },
       sidebarOptions: {
         groupPathsBy: "tag",
         categoryLinkSource: "tag",
@@ -119,6 +125,11 @@ const config: Config = {
           label: "Support",
         },
         {
+          type: "custom-mcpInstall",
+          label: "Install MCP",
+          position: "right",
+        },
+        {
           href: "https://developer.isabel.eu",
           label: "Sign In",
           position: "right",
@@ -173,6 +184,7 @@ const config: Config = {
   } satisfies Preset.ThemeConfig,
 
   plugins: [
+    "./scripts/mcp-dev-plugin.mjs",
     [
       "docusaurus-plugin-openapi-docs",
       {
@@ -182,6 +194,15 @@ const config: Config = {
       } satisfies Plugin.PluginOptions,
     ],
     ["@docusaurus/plugin-client-redirects", { redirects }],
+    [
+      "docusaurus-plugin-mcp-server",
+      {
+        server: {
+          name: "isabel-api-hub-docs",
+          version: "1.0.0",
+        },
+      } satisfies McpServerPluginOptions,
+    ],
   ],
 
   themes: ["docusaurus-theme-openapi-docs"],

@@ -1,0 +1,13 @@
+diff --git a/dist/theme/index.js b/dist/theme/index.js
+index 388f54cf6260d122b2a8d44bad6f909149dce9a2..c761a4fa2377a417bd0a938147d64486a4391056 100644
+--- a/dist/theme/index.js
++++ b/dist/theme/index.js
+@@ -201,7 +201,7 @@ function McpInstallButton({
+     } else {
+       clients = registry.getNativeHttpClients();
+     }
+-    return clients.sort((a, b) => a.displayName.localeCompare(b.displayName));
++    return clientsProp ? clients : clients.sort((a, b) => a.displayName.localeCompare(b.displayName));
+   }, [registry, clientsProp]);
+   const copyToClipboard = useCallback(
+     async (text, clientId, kind) => {
