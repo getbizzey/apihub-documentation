@@ -1,4 +1,5 @@
 import React from "react";
+import clsx from "clsx";
 import OriginalCodeTabs from "@theme-original/ApiExplorer/CodeTabs";
 import useIsBrowser from "@docusaurus/useIsBrowser";
 import { sanitizeTabsChildren, useTabsContextValue } from "@theme/utils/tabsUtils";
@@ -16,41 +17,62 @@ const languageLabels: Record<string, string> = {
   go: "Go",
 };
 
-function LanguageSelect(props: any): React.JSX.Element {
-  const { action, languageSet, children } = props;
+function getLabel({ value, label }: any, { includeVariant, currentLanguage }: any): string {
+  if (includeVariant) {
+    // Tab labels are uppercased by the theme; show the library's own casing.
+    return currentLanguage.variants.find((v: string) => v.toLowerCase() === value) ?? label ?? value;
+  }
+  return languageLabels[value] ?? label ?? value;
+}
+
+function SelectTabs(props: any): React.JSX.Element {
+  const { action, languageSet, children, className, includeVariant, currentLanguage } = props;
   const { selectedValue, selectValue, tabValues } = useTabsContextValue(props);
   const panel = React.Children.toArray(children).find(
     (child: any) => child.props.value === selectedValue,
   );
 
+  // A single library leaves nothing to choose.
+  const showSelect = !includeVariant || tabValues.length > 1;
+
   const handleChange = ({ target }: React.ChangeEvent<HTMLSelectElement>) => {
-    const language = languageSet.find((lang: any) => lang.language === target.value);
+    const name = includeVariant ? currentLanguage.language : target.value;
+    const language = languageSet.find((lang: any) => lang.language === name);
     selectValue(target.value);
+    if (includeVariant) {
+      // Like the theme, remember the choice on the shared language object.
+      language.variant = target.value;
+    }
     action.setSelectedVariant((language.variant ?? language.variants[0]).toLowerCase());
-    action.setSelectedSample(language.sample);
+    action.setSelectedSample?.(language.sample);
     action.setLanguage(language);
   };
 
   return (
-    <div className="tabs-container openapi-tabs__code-container">
-      <label className={styles.label}>
-        Language
-        <select className={styles.select} value={selectedValue} onChange={handleChange}>
-          {tabValues.map(({ value, label }) => (
-            <option key={value} value={value}>
-              {languageLabels[value] ?? label ?? value}
-            </option>
-          ))}
-        </select>
-      </label>
-      {panel && React.cloneElement(panel as React.ReactElement<any>, { className: "margin-top--md" })}
+    <div className={clsx("tabs-container openapi-tabs__code-container", className)}>
+      {showSelect && (
+        <label className={styles.label}>
+          <span className={styles.labelText}>{includeVariant ? "Library" : "Language"}</span>
+          <select className={styles.select} value={selectedValue} onChange={handleChange}>
+            {tabValues.map((tab: any) => (
+              <option key={tab.value} value={tab.value}>
+                {getLabel(tab, props)}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {panel &&
+        React.cloneElement(panel as React.ReactElement<any>, {
+          className: showSelect ? "margin-top--md" : undefined,
+        })}
     </div>
   );
 }
 
 /**
  * The theme uses CodeTabs both for languages and, nested, for each language's
- * variants/samples. Only the language strip becomes a select.
+ * variants/samples. Languages and variants (libraries) become selects.
  */
 export default function CodeTabs(props: any): React.JSX.Element {
   const isBrowser = useIsBrowser();
@@ -59,17 +81,18 @@ export default function CodeTabs(props: any): React.JSX.Element {
     return <OriginalCodeTabs {...props} />;
   }
 
+  let { defaultValue } = props;
   if (props.includeVariant) {
-    // Highlight the configured variant (e.g. Java's Unirest), which is the one
+    // Select the configured variant (e.g. Java's Unirest), which is the one
     // the snippet is generated for, instead of always the first one.
     const { variant, variants } = props.currentLanguage;
-    return <OriginalCodeTabs {...props} defaultValue={(variant ?? variants[0]).toLowerCase()} />;
+    defaultValue = (variant ?? variants[0]).toLowerCase();
   }
 
   // Remount after hydration so the persisted language is applied, like the theme does.
   return (
-    <LanguageSelect key={String(isBrowser)} {...props}>
+    <SelectTabs key={String(isBrowser)} {...props} defaultValue={defaultValue}>
       {sanitizeTabsChildren(props.children)}
-    </LanguageSelect>
+    </SelectTabs>
   );
 }
