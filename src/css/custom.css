@@ -140,3 +140,54 @@
 .navbar-sidebar .navbar-mcp-install.dropdown--show .mcp-install-dropdown__menu {
   display: block;
 }
+
+/* Soft orange notes. */
+.theme-admonition-note.alert--secondary {
+  --ifm-alert-background-color: #fff4e5;
+  --ifm-alert-background-color-highlight: rgba(245, 158, 66, 0.2);
+  --ifm-alert-foreground-color: #663c00;
+  --ifm-alert-border-color: #f59e42;
+}
+
+[data-theme="dark"] .theme-admonition-note.alert--secondary {
+  --ifm-alert-background-color: #3a2a17;
+  --ifm-alert-foreground-color: #ffe2bf;
+}
+
+/* Search dropdown: reset the dark navbar's white text and raise muted-text contrast. */
+:root {
+  --search-local-modal-background: #fff;
+  --search-local-modal-shadow: 0 0 0 1px rgba(28, 16, 66, 0.08), 0 12px 32px rgba(28, 16, 66, 0.2);
+  --search-local-hit-background: #f5f3fb;
+  --search-local-hit-shadow: none;
+  --search-local-hit-color: var(--ifm-font-color-base);
+  --search-local-hit-active-color: #fff;
+  --search-local-muted-color: #5f6675;
+}
+
+[data-theme="dark"] {
+  --search-local-modal-background: #242526;
+  --search-local-modal-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 12px 32px rgba(0, 0, 0, 0.5);
+  --search-local-hit-background: #303133;
+  --search-local-muted-color: #b0b4be;
+}
+
+/* Darker than the dark theme's primary, so white text on the selected hit stays readable. */
+[data-theme="dark"] .navbar__search [class*="dropdownMenu_"] [class*="suggestion_"][class*="cursor_"] {
+  background-color: var(--isabel-purple);
+}
+
+.navbar__search [class*="dropdownMenu_"] {
+  color: var(--ifm-font-color-base);
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+.navbar__search [class*="noResults_"] {
+  text-align: center;
+}
+
+.navbar__search [class*="searchClearButton_"] {
+  color: var(--ifm-navbar-search-input-color);
+  cursor: pointer;
+}

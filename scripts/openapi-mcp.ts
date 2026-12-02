@@ -25,18 +25,34 @@ import { ForAgents } from "docusaurus-plugin-mcp-server/theme";
 `;
 }
 
+const SUMMARY_LENGTH = 240;
+
+/** Plain-text summary of an HTML/Markdown description, safe inside a double-quoted YAML string. */
+function plainSummary(description: string): string {
+  const text = description
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1") // Markdown links
+    .replace(/<\/?(?:a|b|code|em|i|span|strong)\b[^>]*>/gi, "") // inline tags join words
+    .replace(/<\/?[a-z][^>]*>/gi, " ") // block tags separate words
+    .replace(/[`\\]|\*\*/g, "")
+    .replace(/"/g, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (text.length <= SUMMARY_LENGTH) return text;
+  return `${text.slice(0, SUMMARY_LENGTH).replace(/\s+\S*$/, "")}…`;
+}
+
 export function createMcpApiPageMD(page: ApiPageMetadata): string {
   // The OpenAPI plugin has already resolved references, inherited servers and
   // security, and merged path-level parameters into this operation.
   const { postman, proxy, jsonRequestBodyExample, info, ...operation } = page.api;
   const markdown = createApiPageMD(page).replace(
     '<Heading\n  id={"request"}',
-    ':::note Before sending a request\nRun requests from your server with the client TLS certificate. Add the token and any required HTTP signature for this product; see [authentication](/fundamentals/authentication) and the product quickstart. Generic HTTP code snippets do not configure your client certificate.\n:::\n\n<Heading\n  id={"request"}',
+    ':::note[Before sending a request]\nRun requests from your server with the client TLS certificate. Add the token and any required HTTP signature for this product; see [authentication](/fundamentals/authentication) and the product quickstart. Generic HTTP code snippets do not configure your client certificate.\n:::\n\n<Heading\n  id={"request"}',
   );
-  // Category cards and search snippets read frontmatter as plain text.
-  const summary = String(page.api.description ?? page.title).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 240);
-  const readable = markdown.replace(/^description: .*$/m, () => `description: ${JSON.stringify(summary)}`);
-  return readable + forAgents("OpenAPI definition", {
+  // Category cards, meta tags and search snippets show the frontmatter description as plain
+  // text. The plugin renders frontmatter from this object after the generator returns.
+  page.frontMatter.description = plainSummary(String(page.api.description ?? page.title));
+  return markdown + forAgents("OpenAPI definition", {
     ...operation,
     summary: page.title,
   });

@@ -75,6 +75,12 @@ for (const file of files(path.join(root, 'docs')).filter((file) => /\.mdx?$/.tes
   if (/(?<!!)\[\]\(/.test(content)) fail(`${path.relative(root, file)}: empty navigation link`);
 }
 
+// Cards and search snippets show generated frontmatter as plain text.
+for (const file of files(path.join(root, 'docs')).filter((file) => file.endsWith('.mdx') && file.includes(`${path.sep}api${path.sep}`))) {
+  const description = fs.readFileSync(file, 'utf8').match(/^description: .*$/m)?.[0] ?? '';
+  if (/<\/?[a-z][^>]*>?/i.test(description)) fail(`${path.relative(root, file)}: HTML in frontmatter description`);
+}
+
 // Verify the canonical digest and signature against the public sample key.
 const security = read('docs/fundamentals/security.md');
 const example = security.match(/```http\n([\s\S]*?)```/)?.[1];
@@ -109,6 +115,7 @@ else {
   }
   for (const [file, page] of pages) {
     if (page.redirect) continue;
+    if (/:::(?:note|tip|info|warning|danger|caution)\b/.test(page.html)) fail(`/${path.relative(build, file)}: unrendered admonition (use :::note[Title])`);
     const route = '/' + path.relative(build, file).replace(/index\.html$/, '');
     for (const tag of tags(page.html).filter((tag) => /^<(?:a|img)\b/.test(tag))) {
       const attr = attributes(tag), href = attr.href ?? attr.src;
