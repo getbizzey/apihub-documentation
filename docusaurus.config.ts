@@ -207,6 +207,8 @@ const config: Config = {
           name: "isabel-api-hub-docs",
           version: "1.0.0",
         },
+        // Integration guidance served as Agent Skills next to the built-in docs-research skill.
+        skills: { dir: "mcp-skills" },
       } satisfies McpServerPluginOptions,
     ],
   ],
