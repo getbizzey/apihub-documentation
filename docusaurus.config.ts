@@ -149,6 +149,7 @@ const config: Config = {
           title: "Documentation",
           items: [
             { label: "Getting Started", to: "/fundamentals/getting-started" },
+            { label: "Integrate with AI (MCP)", to: "/fundamentals/integrate-with-ai" },
             { label: "Go Live", to: "/fundamentals/go-live" },
             { label: "Security", to: "/fundamentals/security" },
             { label: "Webhooks", to: "/fundamentals/webhooks" },

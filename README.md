@@ -32,6 +32,8 @@ builds the searchable bundle at `build/mcp/bundle.json`. It exposes `docs_search
 The navbar's **Install MCP** button lets readers copy installation commands or
 configuration for their AI tool. It uses the MCP plugin's server name and endpoint
 URL and is also available in the mobile navigation menu.
+The reader-facing guide is `docs/fundamentals/integrate-with-ai.mdx`, promoted on the
+homepage. Update its commands if the server name or endpoint URL changes.
 Preferred clients are ordered in `src/theme/NavbarItem/ComponentTypes.tsx`; the
 remaining clients follow alphabetically. The pnpm patch in `patches/` makes the
 plugin preserve that explicit order. Revisit the patch when upgrading the plugin.

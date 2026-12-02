@@ -1,0 +1,126 @@
+---
+title: Integrate faster with the MCP server
+sidebar_label: Integrate with AI (MCP)
+description: Install the Isabel API Hub MCP server so your AI coding assistant can guide your integration using the current documentation and API definitions.
+---
+
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+
+If you use an AI coding assistant, install the Isabel API Hub MCP server before you start. Your assistant can then search this documentation, read the API definitions and guide you from choosing a product to going live, writing code that fits your project.
+
+MCP (Model Context Protocol) is an open standard that connects AI tools to external information. The server covers all products on this site.
+
+## What you gain
+
+| Without the MCP server | With the MCP server |
+| --- | --- |
+| You search the docs and paste pages into your assistant | Your assistant finds and reads the relevant pages itself |
+| Your assistant may guess endpoints and field names | It can check parameters, schemas and examples in the OpenAPI definitions |
+| You work out the order of setup steps yourself | Integration skills lay out the steps for each product |
+| You translate generic examples to your stack | Your assistant applies the documented steps to your code and HTTP client |
+
+## Install
+
+Choose your tool:
+
+<Tabs>
+<TabItem value="claude-code" label="Claude Code" default>
+
+```bash
+claude mcp add isabel-api-hub-docs https://documentation.isabel.eu/mcp --transport http --scope user
+```
+
+</TabItem>
+<TabItem value="codex" label="Codex">
+
+```bash
+codex mcp add --url https://documentation.isabel.eu/mcp isabel-api-hub-docs
+```
+
+</TabItem>
+<TabItem value="cursor" label="Cursor">
+
+Add this to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in your project:
+
+```json
+{
+  "mcpServers": {
+    "isabel-api-hub-docs": {
+      "type": "http",
+      "url": "https://documentation.isabel.eu/mcp"
+    }
+  }
+}
+```
+
+</TabItem>
+<TabItem value="vscode" label="VS Code">
+
+```bash
+code --add-mcp '{"name":"isabel-api-hub-docs","type":"http","url":"https://documentation.isabel.eu/mcp"}'
+```
+
+</TabItem>
+<TabItem value="gemini" label="Gemini CLI">
+
+```bash
+gemini mcp add --transport http isabel-api-hub-docs https://documentation.isabel.eu/mcp
+```
+
+</TabItem>
+</Tabs>
+
+Using another tool? Open **Install MCP** in the navigation bar for more clients, or add `https://documentation.isabel.eu/mcp` as a remote HTTP MCP server. The server does not require credentials.
+
+## Start your integration
+
+Open your project in your AI tool and describe what you want to build:
+
+```text
+Use the isabel-api-hub-docs MCP server to help me integrate Isabel API Hub into
+this project. Start with skill://isabel-api-hub-integration/SKILL.md and guide me
+one step at a time.
+```
+
+If you know which product you need, name it and the outcome:
+
+```text
+Use the isabel-api-hub-docs MCP server to integrate Ponto Connect. I want to
+list accounts and transactions from our backend. Start in the sandbox.
+```
+
+The skills direct your assistant to:
+
+1. Help you choose a product and identify which setup steps remain.
+2. Guide you through your Developer Portal account, sandbox application and certificate.
+3. Configure mTLS, product authorization and any required request signing in your code.
+4. Make a successful sandbox call before building further.
+5. Implement workflows and test failure and recovery scenarios.
+6. Work through the go-live checklist.
+
+You still perform the Developer Portal actions yourself.
+
+## What the server provides
+
+- **`docs_search`** searches the guides and API reference.
+- **`docs_fetch`** reads a page, one section of it, or an integration skill.
+- **Integration skills** cover the overall journey and each product: XS2A, Isabel Connect, Ponto Connect, Checkr, Kube KYC Consumer and FI Interface.
+
+## Security
+
+The MCP server provides documentation only. It does not call the Isabel API Hub APIs, sign in to your Developer Portal account, access bank data or initiate payments.
+
+:::caution[Keep secrets out of the chat]
+Never paste private keys, passphrases, client secrets or tokens into your AI assistant. Load them from environment variables or a secret store. Review generated code before using it with live credentials.
+:::
+
+Search queries are sent to the server, so do not include customer data in them. Your AI provider's terms apply to what you share with the assistant.
+
+## Troubleshooting
+
+- **The server is missing.** Restart your AI tool and check its list of MCP servers for `isabel-api-hub-docs`.
+- **The connection fails.** Check that your network allows HTTPS requests to `documentation.isabel.eu`.
+- **The assistant does not use the server.** Name `isabel-api-hub-docs` in your prompt and allow its tools when asked.
+
+Prefer to integrate manually? [Choose a product](/fundamentals/choose-a-product), then [set up your sandbox](/fundamentals/getting-started).

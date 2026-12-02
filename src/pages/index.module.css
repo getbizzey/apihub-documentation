@@ -129,3 +129,31 @@
   --ifm-button-background-color: #fff;
   color: var(--isabel-navy);
 }
+
+.mcp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  margin-bottom: 3rem;
+  padding: 2rem;
+  border: 2px solid var(--ifm-color-primary);
+  border-radius: 0.75rem;
+  background: var(--ifm-card-background-color);
+}
+
+.mcpContent {
+  flex: 1 1 20rem;
+  max-width: 46rem;
+}
+
+.mcpContent p:last-child {
+  margin-bottom: 0;
+}
+
+.mcpContent .mcpLabel {
+  margin-bottom: 0.5rem;
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+}

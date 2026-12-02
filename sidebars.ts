@@ -25,6 +25,7 @@ const apiReference = (product: string, infoDocId: string): SidebarItemConfig => 
 const sidebars: SidebarsConfig = {
   fundamentals: [
     "fundamentals/choose-a-product",
+    "fundamentals/integrate-with-ai",
     "fundamentals/getting-started",
     "fundamentals/authentication",
     "fundamentals/security",

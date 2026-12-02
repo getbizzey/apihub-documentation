@@ -71,6 +71,21 @@ export default function Home(): React.JSX.Element {
       </header>
 
       <main className="container margin-vert--xl">
+        <section className={styles.mcp} aria-labelledby="mcp-title">
+          <div className={styles.mcpContent}>
+            <p className={styles.mcpLabel}>Recommended for AI-assisted development</p>
+            <Heading as="h2" id="mcp-title">Let your AI assistant guide your integration</Heading>
+            <p>
+              Install the Isabel API Hub MCP server in Claude Code, Codex, Cursor, VS Code and
+              other AI tools. Your assistant gets these guides, the API definitions and
+              step-by-step skills for every product, from sandbox setup to going live.
+            </p>
+          </div>
+          <Link className="button button--primary button--lg" to="/fundamentals/integrate-with-ai">
+            Install the MCP server
+          </Link>
+        </section>
+
         <section className="margin-bottom--xl">
           <Heading as="h2">What do you want to build?</Heading>
           <div className={styles.grid}>

@@ -6,6 +6,10 @@ description: Configure your developer account, application and client certificat
 
 By the end of this guide you will have a sandbox application, a client certificate and a local configuration ready for a product quickstart.
 
+:::tip[Using an AI coding assistant?]
+Connect it to the Isabel API Hub documentation and it can guide you through this setup and your first sandbox call. [Install the MCP server](/fundamentals/integrate-with-ai).
+:::
+
 ## Before you begin
 
 - [Choose a product](/fundamentals/choose-a-product).

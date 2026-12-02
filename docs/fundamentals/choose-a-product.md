@@ -5,6 +5,10 @@ description: Compare Isabel API Hub products by use case, customer requirements 
 
 Choose the service that matches your users and the data or payment flow you need. Each product has its own activation and credentials in the [Developer Portal](https://developer.isabel.eu).
 
+:::tip[Using an AI coding assistant?]
+Connect it to the Isabel API Hub documentation and it can help you choose a product, then guide you through the integration. [Install the MCP server](/fundamentals/integrate-with-ai).
+:::
+
 ## Bank data and payments
 
 | Your use case | Product | Customer requirements | Production onboarding |
